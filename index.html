@@ -314,6 +314,19 @@ sky.frustumCulled = false; sky.renderOrder = -10; S.add(sky);
   const m = new THREE.Mesh(g, SM(`varying vec3 P,Q;void main(){vec3 p=position;p.z+=mod(uDist,4.);float w=p.z-uDist;float y=groundY(p.x,w);if(p.x>4.995&&p.x<5.0205)y=0.;p.y=y-.0;Q=vec3(p.x,p.y,w);P=bendP(p);P=bendP(p);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
 `varying vec3 P,Q;uniform sampler2D asp,aspN,con,soil,soilN,leaf;
 vec3 nm(vec3 t,float k){return normalize(vec3((t.rg*2.-1.)*k,1.));}
+/* retaining wall relief, p = (along the road, up) in m. x height (m), y stone id, z distance to the joint (m), w spare */
+vec4 rvS(vec2 p){vec2 C=vec2(.40,.29),s=p/C,i=floor(s),f=fract(s),q1=vec2(0.),k1=vec2(0.);float b1=9.,w1=0.;
+ for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){vec2 o=vec2(float(a),float(b)),k=i+o,q=(o+vec2(hs(k),hs(k+17.3))*.8+.1-f)*C;float wt=hs(k+5.1)*.016,d=dot(q,q)-wt;if(d<b1){b1=d;q1=q;k1=k;w1=wt;}}
+ /* smooth distance to the joints all round the stone, so the stone is a rounded cushion, not a cut pyramid */
+ float acc=0.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){if(a==0&&b==0)continue;vec2 k=k1+vec2(float(a),float(b)),q=(k-i+vec2(hs(k),hs(k+17.3))*.8+.1-f)*C;float d=dot(q,q)-hs(k+5.1)*.016;acc+=exp(-max((d-b1)/(2.*length(q-q1)+1e-4),0.)/.018);}
+ float e=-.018*log(acc+1e-6),l=length(q1),t=clamp(l/(l+max(e,0.)+1e-4),0.,1.),id=hs(k1+3.7),ph=.6+.4*hs(k1+9.1);
+ float hs_=ph*(.060*sqrt(max(1.-pow(t,2.6),0.))+.007*ns(p*23.+id*9.)*(1.-t)),hm=.016+.003*ns(p*31.);
+ return vec4(max(hs_,hm),id,hs_-hm,t);}
+vec4 kdS(vec2 p){vec2 B=vec2(.50,.335),r=vec2(p.x+p.y,p.y-p.x)*.7071/B;r.x+=.5*mod(floor(r.y),2.);vec2 id=floor(r),f=fract(r)-.5,e2=(.5-abs(f))*B;float e=min(e2.x,e2.y);
+ float h=.022*smoothstep(.006,.03,e)+(.014*sqrt(max(1.-2.*max(abs(f.x),abs(f.y)),0.))+.012*ns(p*9.+id*5.)+.007*ns(p*27.)+.003*ns(p*70.))*smoothstep(.006,.012,e);return vec4(max(h,.004),hs(id+3.),e,hs(id+8.));}
+vec4 ccS(vec2 p,float H){float sx=(.5-abs(fract(p.x/2.)-.5))*2.,sy=(.5-abs(fract((H-p.y)/.9)-.5))*.9,ej=(.5-abs(fract(p.x/10.)-.5))*10.;
+ vec2 pc=vec2(fract(p.x/.5+.5)-.5,fract((H-p.y)/.45+.5)-.5)*vec2(.5,.45);float pk=length(pc);
+ float h=.02+.005*ns(p*2.3)+.0015*ns(p*13.)-.0025*smoothstep(.006,.0,min(sx,sy))-.02*smoothstep(.012,.006,ej)-.006*smoothstep(.016,.012,pk);return vec4(h,0.,min(sx,sy),pk);}
 void main(){float x=Q.x,w=Q.z,y=Q.y;vec3 gN=normalize(cross(dFdx(Q),dFdy(Q)));vec3 V=normalize(uCam-P);if(dot(gN,V)<0.)gN=-gN;vec3 N=gN,alb;float rough=.95,retro=.0,ao=1.;vec3 QZ=vec3(x,y,w+uDist);float op=opn(QZ),zz=zk(QZ.z),wetK=uWet*op;
  float big=texture2D(soil,vec2(x,w)/37.).r;
  if(x>-1.62&&x<4.42){ /* asphalt */
@@ -336,26 +349,31 @@ void main(){float x=Q.x,w=Q.z,y=Q.y;vec3 gN=normalize(cross(dFdx(Q),dFdy(Q)));ve
   float H=mix(wallH(w),max(abs(y),2.),zz);vec2 u=vec2(w,y);if(x>5.04)u=vec2(w,x*2.);vec3 c=texture2D(con,u/2.6).rgb,c2=texture2D(con,u/9.+.4).rgb;alb=c*.62*(.55+.8*c2.r);
   float j=abs(fract(w/2.)-.5)*2.;alb*=.5+.5*smoothstep(0.,.016,1.-j);alb*=.72+.28*smoothstep(0.,.012,abs(fract((H-y)/.9)-.5)*.9);
   /* stone facing, by stretches of 58 m: diagonal block, river stone on a concrete footing, or bare concrete */
-  float kd=hs(vec2(floor(w/58.),7.)),aw=fwidth(w)+fwidth(y);vec3 sN=vec3(0.);float stone=0.;
-  if(uLand<.5)kd=9.;
-  if(x<5.04&&kd<.50){vec2 r=vec2(w+y,y-w)*.7071/vec2(.50,.335);r.x+=.5*mod(floor(r.y),2.);vec2 id=floor(r),f=fract(r)-.5,e2=(.5-abs(f))*vec2(.50,.335);float e=min(e2.x,e2.y),aa=aw*.75,m=smoothstep(.004-aa*.15,.018+aa,e);m=mix(m,.86,smoothstep(.03,.16,aa));float h1=hs(id+3.);
-   alb=c*.50*(.60+.62*h1)*(.55+.8*c2.r)*(.75+.5*ns(vec2(w,y)*7.+id*3.))*mix(.30,1.,m);alb*=mix(vec3(1.05,1.,.90),vec3(.92,1.,1.02),hs(id+8.));vec2 g=(vec2(hs(id+1.),hs(id+2.))-.5)*.22+sign(f)*smoothstep(.030,.0,e)*step(e2.yx,e2.xy)*.35*(1.-smoothstep(.01,.05,aa));sN=vec3(0.,g.x+g.y,g.x-g.y);stone=1.;}
-  else if(x<5.04&&kd<.84&&y>.66){vec2 r=vec2(w/.42,y/.31+.5*sin(w*.7)*.3),id=floor(r),f=fract(r);float d1=9.,d2=9.,hh=0.;vec2 dv=vec2(0.);
-   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec2 o=vec2(float(i),float(j)),k=id+o;vec2 q=o+vec2(hs(k),hs(k+17.3))*.72+.14-f;float d=length(q*vec2(1.,.92));if(d<d1){d2=d1;d1=d;dv=q;hh=hs(k+5.1);}else if(d<d2)d2=d;}
-   float aa=aw*2.4,m=smoothstep(.02,.20+aa*.4,d2-d1);m=mix(m,.62,smoothstep(.3,1.,aa));alb=mix(vec3(.30,.29,.26),vec3(.40,.35,.27),hh)*(.45+.75*fract(hh*7.3))*(.45+.9*c.r)*mix(.10,1.,m);sN=vec3(0.,-dv.y,-dv.x)*1.5*m*(1.-smoothstep(.3,.9,aa));stone=1.;}
+  float kd=hs(vec2(floor(w/58.),7.)),aw=fwidth(w)+fwidth(y);if(uLand<.5)kd=9.;
+  /* the face is carved as relief (height in m): 1 diagonal block, 2 river stone set in mortar on a concrete footing, 0 cast concrete */
+  vec2 pw=vec2(w,y);float ty=x<5.04?(kd<.50?1.:kd<.84&&y>.66?2.:0.):-1.,stone=step(.5,ty);
+  vec4 R0=ty>1.5?rvS(pw):ty>.5?kdS(pw):ccS(pw,H);vec3 sN=vec3(0.);
+  if(ty>-.5){float ep=.006;vec2 a1=pw+vec2(ep,0.),a2=pw+vec2(0.,ep);float hw=ty>1.5?rvS(a1).x:ty>.5?kdS(a1).x:ccS(a1,H).x,hy=ty>1.5?rvS(a2).x:ty>.5?kdS(a2).x:ccS(a2,H).x;
+   sN=vec3(0.,-(hy-R0.x)/ep,-(hw-R0.x)/ep)*(1.-smoothstep(.03,.12,aw));}
+  if(ty>.5&&ty<1.5){float m=smoothstep(.004,.012+aw,R0.z),h1=R0.y;
+   alb=c*.50*(.60+.62*h1)*(.55+.8*c2.r)*(.78+.44*ns(pw*7.+h1*31.))*(.85+.3*ns(pw*38.))*mix(.25,1.,m);alb*=mix(vec3(1.05,1.,.90),vec3(.92,1.,1.02),R0.w);}
+  else if(ty>1.5){float m=smoothstep(-.001,.003+aw*.05,R0.z),hh=R0.y;vec3 sc=mix(mix(vec3(.15,.16,.16),vec3(.30,.29,.26),smoothstep(.25,.65,fract(hh*3.1))),vec3(.33,.27,.20),step(.78,fract(hh*5.7)))*(.62+.55*fract(hh*7.3))*(.5+.8*c.r)*(.78+.44*ns(pw*41.+hh*17.));sc=mix(sc,vec3(.42,.42,.38),.5*smoothstep(.62,.8,ns(pw*9.+hh*13.)));
+   sc*=1.-.30*smoothstep(.75,1.,R0.w);alb=mix(c*.20*(.6+.6*c2.r),sc,m);alb*=.45+.55*smoothstep(.014,.034,R0.x);}
+  else if(ty>-.5){float ej=(.5-abs(fract(w/10.)-.5))*10.;alb*=.22+.78*smoothstep(.005,.013+aw,ej);
+   alb*=mix(1.,1.2,smoothstep(.017,.013,R0.w))*mix(1.,.5,smoothstep(.004+aw,0.,abs(R0.w-.016)));}
   if(uLand>.5)alb*=1.-.6*smoothstep(.10,.0,abs(fract(w/58.)-.5)*-58.+29.);
   float st=ns(vec2(w*2.6,y*.22))*ns(vec2(w*9.,y*.5+3.));alb*=1.-.75*smoothstep(.22,.6,st)*smoothstep(-.4,1.,y/H);
-  float ms=smoothstep(.45,.85,ns(vec2(w*1.3,y*1.9))*.6+.55*pow(1.-clamp(y/H,0.,1.),2.)+.35*smoothstep(.85,1.,y/H));ms=max(ms,stone*smoothstep(.40,.72,ns(vec2(w*.55+4.,y*.8))*.8+.22*ns(vec2(w*5.,y*5.))));alb=mix(alb,vec3(.045,.062,.020)*(.6+c.r),ms*.85);
+  float ms=smoothstep(.45,.85,ns(vec2(w*1.3,y*1.9))*.6+.55*pow(1.-clamp(y/H,0.,1.),2.)+.35*smoothstep(.85,1.,y/H));ms=max(ms,stone*smoothstep(.40,.72,ns(vec2(w*.55+4.,y*.8))*.8+.22*ns(vec2(w*5.,y*5.)))*(1.-.6*smoothstep(.018,.045,R0.x))*.75);alb=mix(alb,vec3(.045,.062,.020)*(.6+c.r),ms*.85);
   /* ivy hanging over the top */
   float iv=uLand*smoothstep(.0,.16,ns(vec2(w*.42,2.))*1.25+.35*ns(vec2(w*2.3,y*1.6))-.62-.55*(H-y)/H);vec3 lf=texture2D(leaf,vec2(w,y)/.8).rgb;float lm=iv*smoothstep(.16,.34,lf.g+.5*ns(vec2(w*13.,y*13.))-.18);alb=mix(alb,vec3(.040,.074,.018)*(.35+2.6*lf.g),lm);
   vec2 hp=vec2(fract(w/2.)-.5,y-.75);float ho=length(vec2(hp.x*2.,hp.y));alb*=.12+.88*smoothstep(.035,.05,ho);alb*=1.-.5*smoothstep(.06,.0,abs(hp.x*2.)-.02)*step(hp.y,0.);
-  N=x<5.04?vec3(-1,0,0):vec3(0,1,0);vec3 t=nm(texture2D(soilN,u/1.4).rgb,.25);N=normalize(N+vec3(0.,t.y,t.x)*.6+sN*(1.-.6*ms));ao=.45+.55*smoothstep(0.,.8,y);rough=mix(.9,.5,wetK);alb*=1.-.35*wetK;
+  N=x<5.04?vec3(-1,0,0):vec3(0,1,0);vec3 t=nm(texture2D(soilN,u/1.4).rgb,.25);N=normalize(N+vec3(0.,t.y,t.x)*(.6+.5*stone)+sN*(1.-.45*ms));ao=(.45+.55*smoothstep(0.,.8,y))*mix(1.,.30+.70*smoothstep(.006,.032,R0.x),stone);alb*=mix(1.,.30+.70*smoothstep(ty>1.5?.015:.005,ty>1.5?.032:.02,R0.x),stone);rough=mix(.9,.5,wetK);alb*=1.-.35*wetK;
  } else { /* soil, litter, moss */
   vec2 u=vec2(x,w)/2.6;vec3 a=texture2D(soil,u).rgb,b=texture2D(leaf,u*1.35).rgb;float k=smoothstep(.35,.65,ns(vec2(x,w)*.35)*.6+big*1.1);alb=mix(a*.55,b*.42,k);
   float gk=smoothstep(.30,.62,ns(vec2(x,w)*.55+9.)*.75+.12);float far=smoothstep(20.,90.,length(P));alb=mix(alb,vec3(.050,.068,.020)*(.5+1.6*a.g),gk*.72+far*.2);alb=mix(alb,vec3(.017,.025,.010)*(.5+1.2*ns(vec2(x,w)*.16)),smoothstep(-13.,-40.,x));vec3 t=nm(texture2D(soilN,u).rgb,1.2);N=normalize(gN+vec3(t.x,0.,-t.y)*.9);alb*=1.-.35*wetK;ao=x<-3.3?mix(.75,.5,smoothstep(-5.,-14.,x)):.62;
  }
  vec3 amb=mix(uGnd,uAmb,N.y*.5+.5)*ao*(x>4.3&&x<9.?.8:1.)*op;float nl=max(0.,dot(N,uSunD));float shade=x<5.2?smoothstep(.25,.75,ns(vec2(w*.10+x*.12,x*.1))):.5;float sl=sunLit(vec3(x,y,QZ.z),x>4.97&&x<5.37?0.:1.,0.);shade=mix(shade,1.,.45)*sl;amb*=1.-.15*(1.-sl);
- vec3 Lh=normalize(vec3(0.,.9,-2.)-P);float hN=max(dot(gN,Lh),0.);float hd=headAt(P);
+ vec3 Lh=normalize(vec3(0.,.9,-2.)-P);float hN=max(dot(x>4.98&&x<5.04?N:gN,Lh),0.);float hd=headAt(P);
  vec3 c=alb*(amb+uSunC*nl*shade*2.8*op+uHead*hd*(hN*.8+.10+retro*.55)+pointL(Q+vec3(0,0,uDist),N,.12));
  /* in the shade of a tree or a house the ground goes darker the stronger the low sun is */
  c*=1.-.62*(1.-sl)*clamp(dot(uSunC,vec3(.25))*.6,0.,1.)*op;
