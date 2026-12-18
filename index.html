@@ -94,7 +94,7 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;padding:0 10px
 [data-mode=title] #title{display:flex}
 #pro{display:none;position:fixed;inset:0;place-items:safe center;padding:28px 24px;overflow:auto;background:#050609}[data-mode=pro] #pro{display:grid}
 #pro>div{width:min(780px,100%)}#ptx p{margin:0 0 .9em;font:500 clamp(17px,2.4vw,20px)/2 'Shippori Mincho','Yu Mincho',serif;color:#ded6c6;word-break:auto-phrase;animation:in 1.8s ease both}#ptx.all p{animation:none}#pgo{margin-top:14px}#pgo.go{background:#d9822b;border-color:#d9822b;color:#170d04;font-weight:700;padding:0 26px}
-#memo #gset{float:none;margin:14px 0 0}html:fullscreen{background:#000}
+#memo #gset{float:none;margin:14px 0 0}#mclose{position:relative;z-index:3}html:fullscreen{background:#000}
 #set{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:#12141bf5;border:1px solid #ffffff26;border-radius:14px;padding:18px 20px 20px}#set h2{margin:0 0 10px;font-size:18px}#set .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}#svib,#gs{min-width:5em}#set .ln+.ln{margin-top:10px}#snote{margin:8px 0 14px;font-size:13px;line-height:1.7;color:#bdb5a5}#stry{margin:0 0 14px}#stry span{flex:1 0 100%;font-size:13px;color:#bdb5a5}
 #title{position:fixed;inset:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(34px,8vh,76px);padding:max(24px,env(safe-area-inset-top)) max(24px,8vw) 92px;background:linear-gradient(90deg,#05060ad9,#05060a80 55%,#05060a26),linear-gradient(#05060a66,#05060a00 30%,#05060ab3);overflow:hidden auto}
 #report h2{font-family:'Shippori Mincho','Yu Mincho',serif;font-weight:700;letter-spacing:.06em;line-height:1.15}
@@ -485,7 +485,7 @@ const phData = {}, phGet = k => phData[k] || (phData[k] = (async () => { const t
     const N = new Float32Array(nv * 3), Uv = new Float32Array(nv * 2); for (let i = 0; i < nv; i++) { N[i * 3] = Ni[i * 4] / 127; N[i * 3 + 1] = Ni[i * 4 + 1] / 127; N[i * 3 + 2] = Ni[i * 4 + 2] / 127; Uv[i * 2] = Ui[i * 2] / 65535; Uv[i * 2 + 1] = Ui[i * 2 + 1] / 65535; }
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(Uv, 2));
     g.setIndex(new THREE.BufferAttribute(q.big ? new Uint32Array(b, o, q.ni).slice() : new Uint16Array(b, o, q.ni).slice(), 1)); o = (o + q.ni * (q.big ? 4 : 2) + 3) & ~3; g.computeBoundingBox(); geos.push(g); }
-  return {geos, tex}; })());
+  return {geos, tex, H}; })());
 /* one model placed: standing on y, centred on x/z, turned by ry, scaled by s (sy for height) */
 const phAt = (g, x, y, z, ry = 0, s = 1, sy = s) => { const b = g.boundingBox, c = new THREE.Vector3(); b.getCenter(c);
   return [g, 0xffffff, new THREE.Matrix4().makeTranslation(-c.x, -b.min.y, -c.z).premultiply(new THREE.Matrix4().makeScale(s, sy, s)).premultiply(new THREE.Matrix4().makeRotationY(ry)).premultiply(new THREE.Matrix4().makeTranslation(x, y, z))]; };
@@ -703,9 +703,13 @@ const vehRig = (k, u, shade = .55, drv = 1) => { const g = new THREE.Group(); g.
     if (parts[2]) { const hp = new THREE.Group(); hp.position.set(...H.hinge); g.add(hp); add(parts[2], hp); g.hood = hp; if (g.open) hp.rotation.x = -g.open; } g.H = H; }).catch(() => {}); return g; };
 /* oncoming cars: a sedan, a kei truck, a kei van, in the colours such cars had */
 const onc = new THREE.Group(), oncEm = {value: 1}, oncU = {uPaint: {value: new THREE.Color()}, uHE: oncEm, uTE: {value: 0}, uLE: {value: 0}, uFace: {value: 0}}; S.add(onc);
-const onR = {sedan: vehRig('sedan', oncU), kei: vehRig('kei', oncU), van: vehRig('van', oncU)}; for (const k in onR) onc.add(onR[k]);
+const onR = {sedan: vehRig('sedan', oncU, .55, 0), kei: vehRig('kei', oncU, .55, 0), van: vehRig('van', oncU, .55, 0)}; for (const k in onR) { onc.add(onR[k]); onR[k].drv = []; }
+/* v1.9.8 the people at the wheel are the passengers: the old woman, and the old man in his work clothes (tools/oncdrv.py). Placed at the middle of the shoulders */
+const ONC_DRV = {sedan: [-.36, 1.08, -2.54], kei: [-.31, 1.30, -1.10], van: [-.31, 1.30, -1.10]};
+Promise.all([phGet('drv_granny'), phGet('drv_worker')]).then(L => { for (const k in onR) L.forEach((d, i) => { const g = d.geos[0]; if (!g.getAttribute('aF')) g.setAttribute('aF', new THREE.BufferAttribute(new Uint8Array(g.getAttribute('position').count * 4), 4)); const h = d.H.head || [0, .2, .06];
+  const m = new THREE.Mesh(g, SM(VEH_VS, VEH_FS, Object.assign({}, oncU, {map: {value: d.tex}, uHC: {value: new THREE.Vector3(h[0], h[1] - .016, h[2] - .075)}}))); m.position.set(...ONC_DRV[k]); m.frustumCulled = false; m.visible = i === (onc.who | 0); onR[k].add(m); onR[k].drv.push(m); }); }).catch(e => console.warn('drv', e));
 const PAINT = {sedan: [0xdcdbd4, 0xdcdbd4, 0xdcdbd4, 0x8f9397, 0x1b2333, 0x4a1519, 0x1c3026, 0x131313, 0x968c76], kei: [0xe6e5df, 0xe6e5df, 0xe6e5df, 0xa4a8ab], van: [0xe6e5df, 0xe6e5df, 0xa4a8ab, 0x8fa1ad]}, OLAMP = {sedan: [.50, .655], kei: [.44, .745], van: [.44, .745]};
-const oncPick = () => { const r = Math.random(), k = r < .45 ? 'sedan' : r < .75 ? 'kei' : 'van'; for (const q in onR) onR[q].visible = q === k; onc.k = k; const P = PAINT[k]; oncU.uPaint.value.set(P[Math.floor(Math.random() * P.length)]); };
+const oncPick = () => { const r = Math.random(), k = r < .45 ? 'sedan' : r < .75 ? 'kei' : 'van'; for (const q in onR) onR[q].visible = q === k; onc.k = k; onc.who = Math.random() < .5 ? 0 : 1; for (const q in onR) onR[q].drv.forEach((m, i) => { m.visible = i === onc.who; }); const P = PAINT[k]; oncU.uPaint.value.set(P[Math.floor(Math.random() * P.length)]); };
 const oncSpin = d => { const g = onR[onc.k]; if (g.H) for (const w of g.wheels) w.rotation.x += d / g.H.r * w.sg; };
 oncPick();
 /* glare sprites */
@@ -3589,17 +3593,36 @@ float hands(vec3 o,vec3 d){vec3 Y=vec3(0.,.634,-.773),n=vec3(0.,.773,.634);vec3 
 const goneT = ['a', 'b', 'c', 'd'].map(k => null); const goneLoad = () => { if (!goneT[0]) 'abcd'.split('').forEach((k, i) => { goneT[i] = IMG('gone_' + k, {}); }); return goneT; };
 /* the colour leaves a face slowly. Blue channel of the d pictures: where skin is */
 const PALE = `vec3 pale(vec3 c,float m,float k){float g=dot(c,vec3(.36,.46,.18));return mix(c,g*vec3(1.24,1.23,1.22),k*smoothstep(.25,.85,m));}
+/* v1.9.8 once it will not get out: the skin goes a dead white, and the eyes (the holes in the skin mask, the white of the eye with them) go black */
+float stH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float stN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(stH(i),stH(i+vec2(1.,0.)),f.x),mix(stH(i+vec2(0.,1.)),stH(i+vec2(1.,1.)),f.x),f.y);}
+/* the eye hole: not skin here, skin on every side */
+float stE(sampler2D M,vec2 uv,vec2 px){const float B=1.2;float m=texture2D(M,uv,B).b;
+ float l=max(texture2D(M,uv-vec2(7.,0.)*px,B).b,texture2D(M,uv-vec2(12.,0.)*px,B).b),r=max(texture2D(M,uv+vec2(7.,0.)*px,B).b,texture2D(M,uv+vec2(12.,0.)*px,B).b),u=max(texture2D(M,uv+vec2(0.,4.)*px,B).b,texture2D(M,uv+vec2(0.,8.)*px,B).b),d=max(texture2D(M,uv-vec2(0.,4.)*px,B).b,texture2D(M,uv-vec2(0.,8.)*px,B).b);
+ float m2=min(m,min(min(texture2D(M,uv-vec2(2.,0.)*px,B).b,texture2D(M,uv+vec2(2.,0.)*px,B).b),min(texture2D(M,uv-vec2(0.,1.5)*px,B).b,texture2D(M,uv+vec2(0.,1.5)*px,B).b)));return (1.-smoothstep(.25,.7,m2))*smoothstep(.45,.8,min(min(l,r),min(u,d)));}
+/* v1.9.8 can no longer be put down: the colour drained to ash, sunken bruised sockets, black eyes with black running from them, veins under the skin that throb */
+vec3 stuck(vec3 c,sampler2D M,vec2 uv,vec2 px,float k,float t){float m=texture2D(M,uv).b;float sk=smoothstep(.25,.85,m);
+ float g=dot(c,vec3(.30,.55,.15));g=pow(g,1.22)*1.02;vec3 w=vec3(g)*vec3(.95,.99,1.04);c=mix(c,w,k*sk);
+ vec2 P=uv/px;float b4=texture2D(M,uv,3.5).b,b6=texture2D(M,uv,5.5).b;float so=smoothstep(.995,.78,b4)*smoothstep(.70,.92,b6);
+ c=mix(c,c*vec3(.34,.30,.40),k*sk*so);
+ float vn=stN(P*.11)+.5*stN(P*.23+7.);float vr=1.-smoothstep(.0,.07,abs(vn-.75));float beat=.55+.45*pow(max(0.,sin(t*2.3)),8.);
+ c=mix(c,c*vec3(.55,.55,.68),k*sk*vr*.55*beat*smoothstep(.2,.6,stN(P*.035+3.)));
+ float xw=P.x+1.6*sin(P.y*.21);float col=floor(xw/5.);float keep=step(.66,stH(vec2(col,5.)));float len=22.+46.*stH(vec2(col,9.));float tr=0.;
+ for(int i=1;i<9;i++){float dy=float(i)*len/8.;tr=max(tr,stE(M,uv+vec2(0.,dy)*px,px)*(1.-float(i)/9.));}
+ float wv=smoothstep(.5,.2-.15*tr,abs(fract(xw/5.)-.5));c=mix(c,vec3(.012,.008,.008),k*sk*keep*wv*tr*.92);
+ /* now and then, for a blink, the whole face goes dark and the eyes open wide */float fl=step(.985,stH(vec2(floor(t*9.),3.)));float dd=2.+3.*fl;
+ float e=max(stE(M,uv,px),max(max(stE(M,uv+vec2(0.,dd*.5)*px,px),stE(M,uv-vec2(0.,dd*.5)*px,px)),max(stE(M,uv+vec2(0.,dd)*px,px),stE(M,uv-vec2(0.,dd)*px,px))*.85));e=smoothstep(.15,.6,e);c=mix(c,c*c*1.6,k*sk*fl);return mix(c,vec3(.004,.003,.003),k*e);}
 `;
 const otherT = {t: null}, otherLoad = () => otherT.t || (otherT.t = ['a', 'b', 'c', 'd'].map(q => IMG('m_other_d00_' + q, {clamp: 1})));
-const pM = pass(SUMU + SUMF(META.mir, 'm') + SUMF(META.mir, 'o') + PALE + `uniform sampler2D tO,tHand;varying vec2 vUv;uniform float uWetG,uTime,uHand,uPale,uTwo;
+const pM = pass(SUMU + SUMF(META.mir, 'm') + SUMF(META.mir, 'o') + PALE + `uniform sampler2D tO,tHand;varying vec2 vUv;uniform float uWetG,uTime,uHand,uPale,uTwo,uStk;
 ${HANDF}float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
-void main(){vec4 c=mL(vUv);if(uPale>0.)c.rgb=pale(c.rgb,texture2D(md,vUv).b,uPale);if(uTwo>0.){float k=uTwo*smoothstep(.452,.425,vUv.x);if(k>0.){vec4 z=oL(vUv);c=mix(c,vec4(z.rgb*.62,z.a),k);}}vec2 o=vec2(0.);if(uWetG>0.){vec2 g=vUv*vec2(150.,39.);vec2 i=floor(g),f=fract(g)-.5;float h=hs(i);vec2 d=f-(vec2(hs(i+3.),hs(i+7.))-.5)*.6;float r=.12+.22*h;float k=smoothstep(r,r*.4,length(d))*step(.55,h);o=d*k*-.10*uWetG;}
+void main(){vec4 c=mL(vUv);if(uPale>0.)c.rgb=pale(c.rgb,texture2D(md,vUv).b,uPale);if(uStk>0.)c.rgb=stuck(c.rgb,md,vUv,vec2(1./1536.,1./398.),uStk,uTime);if(uTwo>0.){float k=uTwo*smoothstep(.452,.425,vUv.x);if(k>0.){vec4 z=oL(vUv);c=mix(c,vec4(z.rgb*.62,z.a),k);}}vec2 o=vec2(0.);if(uWetG>0.){vec2 g=vUv*vec2(150.,39.);vec2 i=floor(g),f=fract(g)-.5;float h=hs(i);vec2 d=f-(vec2(hs(i+3.),hs(i+7.))-.5)*.6;float r=.12+.22*h;float k=smoothstep(r,r*.4,length(d))*step(.55,h);o=d*k*-.10*uWetG;}
  vec3 t=texture2D(tO,vUv+o).rgb;float al=c.a;
  /* hand prints on the inside of the back window */
  if(uHand>0.&&al<.98){vec3 f=normalize(vec3(-.1,-.11,1.53)),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);vec2 q=(vUv*2.-1.)*vec2(.16734*3.8593,.16734);float m=hands(vec3(0.,1.33,-.53),normalize(f+r*q.x+u*q.y));t=mix(t,amb*1.05+cd*w1.z*.085+cl*(w2.x+w2.z)*.42+t*.35,m*.82);}
  /* two pinholes beside the head rests */
  if(vUv.y<.19&&(abs(vUv.x-.172)<.026||abs(vUv.x-.718)<.024))al=1.;
- gl_FragColor=vec4(c.rgb+(1.-al)*t*.62,1.);}`, Object.assign({uPale: {value: 0}, uTwo: {value: 0}, uHand: {value: 0}, tHand: {value: handT}, tO: {value: rtMO.texture}, uWetG: {value: 0}, uTime: U.uTime}, W, t4('m', mirLoad('none', 'd00')), t4('o', mirLoad('none', 'd00'))));
+ gl_FragColor=vec4(c.rgb+(1.-al)*t*.62,1.);}`, Object.assign({uPale: {value: 0}, uStk: {value: 0}, uTwo: {value: 0}, uHand: {value: 0}, tHand: {value: handT}, tO: {value: rtMO.texture}, uWetG: {value: 0}, uTime: U.uTime}, W, t4('m', mirLoad('none', 'd00')), t4('o', mirLoad('none', 'd00'))));
 
 const liveC = document.createElement('canvas'); liveC.width = 1024; liveC.height = 512; const liveT = new THREE.CanvasTexture(liveC); liveT.generateMipmaps = false; liveT.minFilter = THREE.LinearFilter; liveT.colorSpace = THREE.NoColorSpace;
 const segs = {0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg'};
@@ -3619,7 +3642,7 @@ const cardLoad = () => { for (let i = 1; i < 5; i++) if (!cardT[i]) { const im =
 const cardSet = n => { if (!papT || n === papN || !papT.image) return; if (n && !(cardT[n] && cardT[n].complete && cardT[n].naturalWidth)) return; papN = n; papO.then(im => { if (n !== papN) return; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 2048, 1024); if (n) g.drawImage(cardT[n], 1280, 0, 768, 512); papT.image = c; papT.needsUpdate = true; }); };
 
 const pC = pass(SUMU + SUMF(META.pano, 'p') + SUMF(META.pano, 's') + PALE + `
-uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec2 uAtkS;uniform vec2 uTan;uniform sampler2D tHand;uniform float uPale,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
+uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec2 uAtkS;uniform vec2 uTan;uniform sampler2D tHand;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
 float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 EYE=vec3(.37,1.16,.06);
@@ -3638,7 +3661,7 @@ ${HANDF}void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
  if(uPap>0.&&pk<-.05&&(k0||k1||k2)){vec3 z=k0?textureGrad(tPap,a0,x0,y0).rgb:k1?textureGrad(tPap,a1,x1,y1).rgb:textureGrad(tPap,a2,x2,y2).rgb;c.rgb*=mix(vec3(1.),z*1.25,clamp(-pk*1.15,0.,1.)*uPap);}
  if(uDirt>0.){float g=pk;if(g>.06){vec2 q=uv*vec2(6144.,2450.);mat2 r1=mat2(.80,.60,-.60,.80),r2=mat2(.34,.94,-.94,.34);vec2 wq=q+vec2(ns(r1*q/19.),ns(r2*q/17.+5.))*26.;float n=ns(wq/38.)*.40+ns(r1*wq/17.+7.)*.27+ns(r2*wq/8.)*.19+ns(r1*r2*q/3.6)*.14;float k=smoothstep(.70-uDirt*.50,1.0-uDirt*.44,n);k*=.72+.28*ns(r2*q/2.6);vec3 st=mix(vec3(.50,.36,.24),vec3(.24,.045,.030),smoothstep(.30,.75,uDirt)*smoothstep(.35,.7,ns(q/41.+3.)));c.rgb*=mix(vec3(1.),st,k*g*.94);}}
  if(uGone>0.){vec2 s=vec2(fu.x,uv.y*2450./1100.);if(s.y<1.)c=mix(c,sL(s),uGone*smoothstep(1.,.97,s.y));}
- else if(uPax>.5){vec2 s=vec2(fu.x*6144./944.,(fu.y*3072.-768.)/1108.);if(s.x<1.&&s.y>0.&&s.y<1.){vec4 b=sL(s);if(uPale>0.)b.rgb=pale(b.rgb,texture2D(sd,s).b,uPale);float e=smoothstep(0.,.02,s.y)*smoothstep(1.,.98,s.y)*smoothstep(1.,.97,s.x);c=mix(c,b,e);}}
+ else if(uPax>.5){vec2 s=vec2(fu.x*6144./944.,(fu.y*3072.-768.)/1108.);if(s.x<1.&&s.y>0.&&s.y<1.){vec4 b=sL(s);if(uPale>0.)b.rgb=pale(b.rgb,texture2D(sd,s).b,uPale);if(uStk>0.)b.rgb=stuck(b.rgb,sd,s,vec2(1./944.,1./1108.),uStk,uTime);float e=smoothstep(0.,.02,s.y)*smoothstep(1.,.98,s.y)*smoothstep(1.,.97,s.x);c=mix(c,b,e);}}
  vec2 off=vec2(0.);float film=0.;
  if(c.a<.995&&uRain>0.){vec3 bd=vec3(0.);
   vec3 wn=vec3(0.,.826,-.563);vec3 wc=vec3(0.,1.20,-.66);float t=dot(wc-EYE,wn)/dot(d,wn);vec3 p=EYE+d*t-wc;
@@ -3679,7 +3702,7 @@ ${HANDF}void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
    float k=smoothstep(.30,.80,f)*.80+pow(th,3.)*.34*smoothstep(.30,.62,f)+pow(t2,5.)*.10*f;k*=exp(-rr*1.15)*smoothstep(0.,.14,q1)*pow(1.-q1,1.35)*uBrt;
    vec3 li=amb*.80+cs*w1.x*.07+cl*(w2.x+w2.y+w2.z)*.62+cd*w1.z*.040;k=min(k*1.5,1.);col=col*(1.-.30*k)+li*k*1.15;}}}
  if(uAtk.z>0.){vec3 l=d*uAtkB;if(l.z<0.){vec2 a=l.xy/(-l.z*uAtk.x*vec2(1.5,1.));vec2 e2=smoothstep(vec2(1.),vec2(.90,.93),abs(a));if(abs(a.x)<1.&&abs(a.y)<1.){vec4 t=texture2D(tAtk,(clamp(a*.5+.5,.002,.998)+uAtkS)*vec2(.25,.5))*e2.x*e2.y;vec3 q=t.rgb/max(t.a,.004);vec3 aq=pow(q,vec3(2.2))*uAtk.y;aq/=1.+1.6*max(aq.r,max(aq.g,aq.b));col=col*(1.-t.a)+aq*t.a;}}}
- gl_FragColor=vec4(max(col,0.),1.);}`, Object.assign({tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkS: {value: new THREE.Vector2()}, tHand: {value: handT}, uPale: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
+ gl_FragColor=vec4(max(col,0.),1.);}`, Object.assign({tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkS: {value: new THREE.Vector2()}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
 const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight;uniform vec2 uRes;varying vec2 vUv;
@@ -4322,8 +4345,8 @@ const play = (id, rate = 1) => { if (!A || !BGM[id]) return; if (A.bg && A.bg.id
   clip('bgm_' + id).then(b => { if (!b || me.off) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; s.loop = BGM[id].loop !== false; s.playbackRate.value = me.rate; v.gain.value = 0; set(v.gain, BGM[id].gain || 1, .7); s.connect(v).connect(A.tune); s.start(0, s.loop ? Math.random() * b.duration * .6 : 0); me.s = s; me.v = v; }); };
 /* the evening cicadas in the cedars, until it is dark. They are outside and far away: the glass takes the top off, an open door gives it back */
 const HIG = {len: 27, g: .70}, higOn = () => { if (!A || A.hig) return; const me = A.hig = {}; fetch('img/higurashi.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).then(b => { const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + HIG.len; f.type = 'lowpass'; f.frequency.value = 3100; f.Q.value = .4; v.gain.value = 0; s.connect(f).connect(v).connect(A.master); s.start(0, .3 + Math.random() * HIG.len); Object.assign(me, {s, f, v}); }).catch(() => {}); };
-const higVol = () => !G.on || !['ride', 'ask'].includes(document.body.dataset.mode) || G.atk || G.cut || G.end || G.watch ? 0 : (1 - sst(st.min, 100, 138)) * (1 - .85 * st.wet) * (1 - .93 * Math.max(U.uZc.value, zone.cover || 0)) * (.62 + .38 * Math.sin(st.dist * .011) * Math.sin(st.dist * .0043 + 1)) * (G.door ? 1.9 : 1) * (1.25 - .35 * G.vk);
-const higStep = () => { if (!A) return; if (G.on && st.min < 138) higOn(); const h = A.hig; if (!h || !h.v) return; if (st.min > 142) { if (!h.off) { h.off = 1; set(h.v.gain, 0, .5); setTimeout(() => { try { h.s.stop(); } catch (e) {} if (A.hig === h) A.hig = null; }, 3000); } return; } set(h.v.gain, HIG.g * higVol() * (G.door ? 1 : .28), G.atk ? .03 : G.door ? .25 : .9); set(h.f.frequency, G.door ? 6500 : 2200, .25); };
+const higVol = () => !G.on || !['ride', 'ask'].includes(document.body.dataset.mode) || G.atk || G.cut || G.end || G.watch ? 0 : (1 - sst(st.min, 100, 138)) * (1 - .85 * st.wet) * (1 - .93 * Math.max(U.uZc.value, zone.cover || 0)) * (.62 + .38 * Math.sin(st.dist * .011) * Math.sin(st.dist * .0043 + 1)) * (1.25 - .35 * G.vk);
+const higStep = () => { if (!A) return; if (G.on && st.min < 138) higOn(); const h = A.hig; if (!h || !h.v) return; if (st.min > 142) { if (!h.off) { h.off = 1; set(h.v.gain, 0, .5); setTimeout(() => { try { h.s.stop(); } catch (e) {} if (A.hig === h) A.hig = null; }, 3000); } return; } set(h.v.gain, HIG.g * higVol() * (G.door ? .6 : .28) /* v1.9.8 open door: about a third of before */, G.atk ? .03 : G.door ? .25 : .9); set(h.f.frequency, G.door ? 6500 : 2200, .25); };
 /* several tunes for each part of the evening; the next one comes after every talk and every fare. v1.9: only the Gemini songs (v1.7) */
 /* v1.9.7 songs with words end about nine (st.min 240); after that only music without singing */
 const TUNES = [[105, ['news', 'kayo']], [240, ['kayo', 'enka', 'bon']], [999, ['news', 'shinya', 'night']]], tuneAt = m => { const L = TUNES.find(t => m < t[0])[1].filter(k => BGM[k]); return L[(G.tn || 0) % L.length]; };
@@ -4755,10 +4778,21 @@ const SC = {
   wire:   {e: 1, c: () => !G.calling && !G.busy, go: () => { wire(2.6); buzz('radio'); say('無線', pick2(SC_WIRE), 5.5); }},
   repeat: {e: 1, c: () => !G.kaii && !G.old,    go: () => { SCR.rep = 3; SCR.repName = ''; }},
   memo:   {wait: () => SCR.memo === 2,          arm: () => { SCR.memo = 1; }, go: () => {}},
+  /* v1.9.8 something walking on the roof, front to back, at speed */
+  roof:   {c: () => (st.v0 || 0) > 6 && nf > .35,  go: () => { const id = run, n = 5 + (Math.random() * 3 | 0); let t = 0; for (let i = 0; i < n; i++) { t += 520 + Math.random() * 260; setTimeout(() => { if (id !== run || G.atk || G.over) return; side(.1 - .2 * i / n, () => roof(.34 + .22 * i / n)); st.shake = Math.max(st.shake || 0, .004); }, t); } }},
+  /* knocking on the rear window from outside, while the car is moving */
+  knock:  {e: 1, c: () => (st.v0 || 0) > 5,     go: () => { const id = run; [0, 300, 600, 2300, 2900].forEach((t, i) => setTimeout(() => { if (id !== run || G.atk || G.over || pax.visible) return; side(-.62, () => { nz('bandpass', 2100, 3.5, i > 2 ? .22 : .34, .001, .05); nz('lowpass', 520, 1, i > 2 ? .30 : .46, .001, .09); }); }, t)); }},
+  /* the dome light comes on by itself, and goes off again */
+  dome:   {e: 1, c: () => nf > .5,                go: () => { SCR.dome = 4.5 + Math.random() * 3; click(1500, .10, .008); }},
+  /* a voice from the empty back seat (written, never heard) */
+  whisper:{e: 1, c: () => !G.calling && !G.busy,  go: () => { nz('bandpass', 850, .8, .035, .35, 1.6); say('', pick2(SC_WHIS), 4.2); }},
+  /* the headlights die on a dark road; when they come back, someone is standing in it */
+  dark:   {c: () => nf > .6 && !G.old && !(zone.def && zone.def.tunnel) && (st.v0 || 0) > 5, go: () => { SCR.hl = 1.7; click(240, .14, .02); }},
 };
-const scareOff = () => { scFigOff(); SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.memo = false; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
+const SC_WHIS = ['……まだ、着きませんか', '……運転手さん。そこを、左です', '……ここで、いいです。……ここで', '……ねえ。……ねえ', '……どうして、止まってくれなかったの'];
+const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.memo = false; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
 /* v1.9.7 while something plainly wrong is going on outside (red lamps, a figure on the road, the phone box, the meter or clock acting up), the radio loses the station: only noise */
-const scLoud = () => SCR.lamp > 0 || !!SCR.fig || !!SCR.onc || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.rep > 0 || !!G.flick;
+const scLoud = () => SCR.lamp > 0 || !!SCR.fig || !!SCR.onc || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.rep > 0 || SCR.dome > 0 || SCR.hl > 0 || !!G.flick;
 const scNoise = (tune, hiss) => { if (!scLoud()) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
 const scareStep = dt => {
   if (SCR.run !== run) { scareOff(); SCR.run = run; SCR.m0 = st.min; }
@@ -4770,6 +4804,8 @@ const scareStep = dt => {
   if (f) { f.z += v * dt; const m = scFigs[f.k]; m.visible = true; m.material.uniforms.uObj.value.set(f.x, 0, f.z); m.material.uniforms.uGh.value = f.gh; m.material.uniforms.uA.value = f.a * sst(f.z, -110, -80) * (1 - sst(f.z, f.gone - 6, f.gone)); if (f.z > f.gone || quiet) scFigOff(); }
   if (SCR.lamp > 0) { SCR.lamp -= dt; const k = sst(SCR.lamp, 0, 2) * (1 - sst(SCR.lamp, 30, 38)) * (Math.sin(G.clock * 37) + Math.sin(G.clock * 23) > -1.2 ? 1 : .35); LAMP_NOW.copy(SC_LAMP).lerp(SC_RED, k); if (SCR.lamp <= 0) LAMP_NOW.copy(SC_LAMP); }
   if (SCR.belt > 0) { const ph = Math.floor(SCR.belt / .92); SCR.belt -= dt; const on = (SCR.belt % .92) > .42; if (Math.floor(SCR.belt / .92) !== ph && SCR.belt > 0) chime(); pC.u.uBelt.value = SCR.belt > 0 && pax.visible === false ? (on ? 1.5 : .15) : 0; }
+  if (SCR.dome > 0) { SCR.dome -= dt; if (SCR.dome <= 0 || pax.visible) { SCR.dome = 0; click(1500, .08, .008); } }
+  if (SCR.hl > 0) { SCR.hl -= dt; if (SCR.hl <= 0) { SCR.hl = 0; if (!quiet) SCR.fig = {k: pick2(['woman', 'granny', 'boy', 'man', 'worker']), x: -.35, z: -24, a: .95, gh: .15, gone: -6}; } }
   if (SCR.met > 0) { SCR.met -= dt; if (SCR.met <= 0 && !pax.visible) drawMeter('', false); }
   if (SCR.clk > 0) { SCR.clk -= dt; if (SCR.clk <= 0) st.clkO = null; }
   if (SCR.ring === 3 && stop.position.z > -75 && stop.position.z < 0) { SCR.ring = 0; scRing(); }
@@ -4820,7 +4856,7 @@ const step = dt => {
   const avg = U.uTop.value.clone().multiplyScalar(.55).add(U.uBot.value.clone().multiplyScalar(.38)).multiplyScalar(mix(1, .52, w)); avg.multiplyScalar(1 + .7 * st.day); U.uAmb.value.copy(avg); U.uGnd.value.copy(avg).multiplyScalar(.16);
   const tt0 = Math.max(0, st.t), sunk = Math.max(0, 1 - tt0 / .42) * (1 + 1.1 * st.day); U.uSunC.value.copy(dayMix(C3(0xffb47c, 0xff8a58, 0x000000, Math.min(1, tt0 * 1.7)), 0xffe6c2, st.day)).multiplyScalar(3.4 * sunk * (1 - w * .95));
   /* v1.9.3 headlights on through a tunnel, day or not: switched on just before the mouth, off a little after the exit */
-  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
+  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
   /* street lamps: the four nearest, and their sweep through the cabin */
   const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
   for (let i = 0; i < 6; i++) near.push(((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372); near.sort((a, b) => Math.abs(a + 12) - Math.abs(b + 12));
@@ -4832,7 +4868,7 @@ const step = dt => {
   onc.position.x = 2.95; oncEm.value = mix(6, 34, n); const oz = -onc.position.z, on = onc.visible && oz > 1.5 ? mix(.12, 1, n) * 150 / (oz * oz + 150) * sst(oz, 1.5, 7) : 0;
   W.w1.value.set(1.15 * sunk * (1 - w * .95) * (1 - inn), on * .34, mix(.35, .72, n)); W.amb.value.copy(avg).multiplyScalar(2.1 * (1 - .96 * inn)).add(new THREE.Color(.010, .0088, .0066).multiplyScalar(n * hl)); dayMix(W.cs.value.set(0xffb47c).lerp(new THREE.Color(0xff9560), Math.min(1, tt0 * 2.4)), 0xffe6c2, st.day);
   { const c = st.clkO || hm(st.min); drawClock(c[0], c[1], st.clkO && !st.clkB ? true : time % 1 < .55); }
-  W.dome.value += ((G.on && G.flick ? .16 * (Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && G.door ? .20 : 0) - W.dome.value) * Math.min(1, dt * (G.door ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
+  W.dome.value += ((G.on && G.flick ? .16 * (Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && G.door ? .20 : SCR.dome > 0 ? (SCR.dome < .25 ? .08 : .21) : 0) - W.dome.value) * Math.min(1, dt * (G.door ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
   let gi = 0; const gl = (x, y, z, s, r, g, b) => { if (gi >= GL_N) return; glPos.set([x, y, z, s], gi * 4); glCol.set([r, g, b], gi * 3); gi++; };
   for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * n, lc.g * n, lc.b * n); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
   glG.attributes.aI.needsUpdate = glG.attributes.aK.needsUpdate = true;
@@ -4846,7 +4882,7 @@ const step = dt => {
   if (st.odd) st.oddT = Math.min(1, st.oddT + dt / 7); const d = G.on ? (G.kaii ? odd2(G.seen) : G.end ? G.seen : 0) : st.oddT, human = G.on ? !G.kaii && !G.end : !st.odd;
   blinkAt -= dt; if (blinkAt < 0) { blinkAt = 2.4 + Math.random() * 4.2; blinkT = human || d < .05 && G.on && G.dread < .34 ? .13 : 0; } blinkT -= dt; altAt -= dt; if (altAt < 0 && !vis) { alt = 1 - alt; altAt = 6 + Math.random() * 8; }
   if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (d >= .15) showFrame(st.kind, frameFor(d, st.kind)); else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
-  pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; pC.u.uPax.value = pax.visible && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
+  pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; k.value += ((G.stuck && G.kaii ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; } pC.u.uPax.value = pax.visible && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
   { const m = document.body.dataset.mode, w = G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' ? 0 : 1; pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
   const want = mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5); expo += (want - expo) * Math.min(1, dt * 1.4); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
