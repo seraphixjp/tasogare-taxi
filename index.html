@@ -504,7 +504,7 @@ const vendPL = new THREE.Matrix4().makeTranslation(-3.66, 0, -4.2).multiply(new 
   stopJizo.add(prop([[bx(.5, .22, .5), 0x4b4a44, MX(-3.9, .11, 1.9)], sp(.155, -3.9, .50, 1.9, 1, 1.75), sp(.125, -3.9, .86, 1.9, 1, 1.1), [new THREE.ConeGeometry(.19, .2, 28, 1, true), 0x9b1c16, MX(-3.9, .66, 1.9)], [cy(.045, .04, .12, 12), 0xc9c5b8, MX(-3.66, .28, 2.05)]])); }
 let ghost = null; const ghosts = {}; for (const k of KINDS) { const m = cards([['p_' + k, -3.35, 1.25, 1, 0, 0, .9]], true); m.visible = false; S.add(m); ghosts[k] = m; } ghost = ghosts.woman;
 
-/* v1.5 cars built in Blender (tools/veh.py → img/veh_*.bin + .jpg): the body, one wheel used four times, the bonnet on its hinge */
+/* v1.5 cars built in Blender (tools/veh.py → img/veh_*.json + .jpg): the body, one wheel used four times, the bonnet on its hinge */
 const VEH_VS = `attribute vec4 aF;varying vec3 P,PQ,N_,f_;varying vec2 uv_;void main(){vec3 q=(modelMatrix*vec4(position,1.)).xyz;N_=mat3(modelMatrix)*normal;f_=aF.xyz;uv_=uv;PQ=q;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
 const VEH_FS = `varying vec3 P,PQ,N_,f_;varying vec2 uv_;uniform sampler2D map;uniform vec3 uPaint;uniform float uHE,uTE,uLE;
 void main(){vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 t=texture2D(map,uv_).rgb;vec3 a=t*mix(vec3(1.),uPaint,step(.5,f_.y));
@@ -515,7 +515,7 @@ void main(){vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;ve
  float e=f_.x;c+=t*(uHE*.12*step(.5,e)*step(e,1.5)+uTE*step(1.5,e)*step(e,2.5)+uLE*step(2.5,e));gl_FragColor=vec4(fogged(c,P),1.);}`;
 const BLOB_FS = `varying vec2 q;uniform float uA;void main(){vec2 d=max(abs(q)-vec2(.55,.78),0.)/vec2(.45,.22);gl_FragColor=vec4(0.,0.,0.,uA*(1.-smoothstep(0.,1.,length(d))));}`;
 const vehData = {}, vehGet = k => vehData[k] || (vehData[k] = (async () => { const tex = IMG('veh_' + k, {srgb: 1, mip: 1}); let b = null;
-  for (let i = 0; i < 4 && !b; i++) b = await fetch(`img/veh_${k}.bin`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+  for (let i = 0; i < 4 && !b; i++) b = await fetch(`img/veh_${k}.json`).then(r => r.ok ? r.json() : null).then(j => j && Uint8Array.from(atob(j.b), c => c.charCodeAt(0)).buffer).catch(() => null);
   const n = new DataView(b).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), parts = {}; let o = 4 + n;
   for (const q of H.parts) { const g = new THREE.BufferGeometry(), nv = q.nv; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b, o, nv * 3), 3)); o += nv * 12; g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(b, o, nv * 4), 4), 3, 0, true)); o += nv * 4;
     g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(b, o, nv * 2), 2, true)); o += nv * 4; g.setAttribute('aF', new THREE.BufferAttribute(new Uint8Array(b, o, nv * 4), 4)); o += nv * 4;
