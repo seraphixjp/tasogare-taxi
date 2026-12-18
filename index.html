@@ -211,7 +211,7 @@ let seed = 7;
 const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const pick = a => a[Math.floor(rnd() * a.length)];
 const font = '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
-const META = {"pano": {"amb": 0.206787109375, "sun": 0.6700560450553894, "onc": 0.9842358231544495, "dash": 0.07216688990592957, "lf": 0.6769136786460876, "lt": 1.2398265600204468, "lr": 0.24829676747322083, "dome": 1.5773382186889648}, "mir": {"amb": 0.722949206829071, "sun": 0.7423259019851685, "onc": 1.0321799516677856, "dash": 0.05371653661131859, "lf": 0.411277174949646, "lt": 0.6032187938690186, "lr": 0.38586217164993286, "dome": 2.290682077407837}, "plants": {"amb": 0.6500837802886963, "front": 0.4902760982513428, "left": 0.2948169708251953}, "ridge0": [0.04625854641199112, 0.028137944638729095], "ridge1": [0.037933349609375, 0.030471527948975563], "peak": [0.07135009765625, 0.045476481318473816], "sky0": [7.737679958343506, 1.0283976793289185], "sky1": [0.7836356163024902, 0.5625640153884888], "voice": {"n1": [0, 2.151], "n2": [2.272, 11.669], "n3": [14.06, 8.84], "n4": [23.02, 2.373], "n5": [25.513, 6.17], "r1": [31.804, 3.086], "r2": [35.01, 5.149], "r3": [40.279, 5.052], "r4": [45.451, 2.844], "r5": [48.415, 4.935], "r6": [53.47, 4.867], "r7": [58.457, 3.482], "d1": [62.059, 2.774], "d2": [64.953, 2.61], "d3": [67.683, 2.561], "d4": [70.364, 2.578], "d5": [73.062, 2.634], "d6": [75.816, 2.578], "d7": [78.514, 2.645], "d8": [81.279, 2.605], "d9": [84.004, 2.759], "d10": [86.883, 2.575], "d11": [89.578, 3.006], "d12": [92.704, 2.899], "d13": [95.723, 3.02], "d14": [98.863, 2.822], "d15": [101.805, 2.882], "dx": [104.806, 2.719], "r8": [107.645, 5.165], "r9": [112.93, 4.666], "r10": [117.716, 3.942], "r11": [121.778, 6.643], "r12": [128.541, 6.14], "r13": [134.801, 3.615], "r14": [138.536, 5.51], "r15": [144.166, 3.939], "r16": [148.225, 5.274], "r17": [153.619, 3.403], "r18": [157.143, 3.892]}, "air": [{"id": "e1", "to": 110, "bed": "evening", "l": [["h", "夕方のひととき、ゆうやけ上仁田。今日も、県境の送信所からお届けしています。"], ["h", "お便りです。「うちの茄子が、今年は百を超えました」。食べきれない分は、局までどうぞ。"]], "at": [[0, 7.37], [7.92, 8.08]]}, {"id": "e2", "to": 150, "bed": "news", "l": [["h", "県西部の、今夜の天気です。山沿いでは、ところにより、雷雨。最低気温は二十三度の見込みです。"], ["h", "川の水が、急に増えることがあります。河原には、近寄らないでください。"]], "at": [[0, 9.57], [10.12, 6.25]]}, {"id": "e3", "to": 200, "bed": "news", "l": [["i", "道路の情報です。国道五百十六号は、炭焼沢トンネルの先で、路肩が弱くなっています。"], ["i", "対向車のない夜ほど、速度は控えめに、お願いします。"]], "at": [[0, 8.99], [9.54, 5.16]]}, {"id": "e4", "to": 190, "bed": "evening", "l": [["h", "水神社の夏祭りは、二十六日までの、七日間です。盆踊りの曲は、今年も同じ、一曲だけです。"], ["h", "踊りの輪は、最後まで閉じないでください。昔からの、決まりです。"]], "at": [[0, 7.67], [8.22, 5.89]]}, {"id": "e5", "to": 100, "bed": "news", "l": [["h", "北牧村役場からのお知らせです。子供たちに帰宅を呼びかける放送は、午後六時に、一度だけ流します。"], ["h", "二度目が聞こえても、返事をしないでください。"]], "at": [[0, 9.09], [9.64, 3.04]]}, {"id": "e6", "to": 120, "bed": "evening", "l": [["i", "ゆうやけ上仁田、川柳の時間です。「バス停の、影が一つ、多い夏」。北牧村の、匿名の方。"], ["i", "……季語は、夏、でよろしいんでしょうか。"]], "at": [[0, 10.71], [11.26, 3.18]]}, {"id": "e7", "to": 190, "bed": "evening", "l": [["h", "上仁田では、ねぎの苗の、植え替えが始まりました。一本ずつ、数えながら植えるのが、習わしです。"], ["h", "数が合わない、というお便りが、今年も届いています。……一本、多いそうです。"]], "at": [[0, 8.78], [9.33, 7.05]]}, {"id": "n1", "from": 100, "to": 290, "bed": "kayo", "l": [["i", "夜のあぜ道。お相手は、いつもの私です。"], ["i", "お便りです。「廃止になった駅で、毎晩、窓明かりのついた列車を見ます」。お仕事、お疲れなんでしょう。温かいものを飲んで、休んでください。"]], "at": [[0, 4.58], [5.13, 14.78]]}, {"id": "n2", "from": 100, "to": 300, "bed": "kayo", "l": [["i", "続いては、懐かしい一曲。この歌の歌い手は、三番を録音する前に、声が出なくなったそうです。"], ["i", "ですから、三番が聞こえた方は、局までお知らせください。"]], "at": [[0, 9.4], [9.95, 4.87]]}, {"id": "n3", "from": 110, "to": 420, "bed": "kayo", "l": [["i", "峠でタクシーをしていた、という方から。「客を降ろして、ミラーを直すと、まだ座っている。だから私は、最後まで、ミラーを見ませんでした」。"], ["i", "……見なければ、居ないのと、同じことですから。"]], "at": [[0, 13.42], [13.97, 3.49]]}, {"id": "n4", "from": 100, "to": 330, "bed": "kayo", "l": [["h", "上仁田駅の、伝言板の話です。「先に行く」と書いた方。三年、消さずに、残してあります。"], ["h", "お待ち合わせの方は、まだ、お見えになりません。"]], "at": [[0, 9.28], [9.83, 3.54]]}, {"id": "n5", "from": 120, "to": 340, "bed": "bon", "l": [["i", "お聞きいただいているのは、渡瀬の盆唄。川向こうの集落で、最後に録音されたものです。"], ["i", "集落は、もう、ありません。太鼓は、今も時々、聞こえるそうです。"]], "at": [[0, 8.16], [8.71, 7.43]]}, {"id": "n6", "from": 110, "to": 400, "bed": "kayo", "l": [["i", "北牧村の、砥石の山の話です。坑道の奥から、夜中に、刃物を研ぐ音がする。"], ["i", "山は、四十年前に、閉じています。何を研いでいるのかは、お便りに、ありませんでした。"]], "at": [[0, 8.51], [9.06, 8.57]]}, {"id": "m1", "from": 245, "bed": "night", "l": [["a", "深夜の踏切。眠れない方も、眠りたくない方も、どうぞ、そのままで。"], ["a", "今夜のお題は、帰り道。皆さんは、無事に、帰れましたか。"]], "at": [[0, 8.38], [8.93, 7.34]]}, {"id": "m2", "from": 245, "bed": "night", "l": [["a", "「夜勤明けに、家の玄関を開けると、自分の靴が、もう並んでいました」。匿名の方からです。"], ["a", "今は、車で寝ているそうです。"]], "at": [[0, 10.02], [10.57, 2.9]]}, {"id": "m3", "from": 240, "bed": "news", "l": [["i", "渡瀬橋の水位を、お知らせします。三メートル、二十。三メートル、四十。三メートル、六十。"], ["i", "……橋の上には、車が一台、停まっています。"]], "at": [[0, 11.56], [12.11, 3.99]]}, {"id": "m4", "from": 300, "bed": "night", "l": [["a", "日付の変わる前に、明日、お誕生日を迎える方のご紹介です。"], ["a", "……今夜は、お一人も、いらっしゃいません。"]], "at": [[0, 6.6], [7.15, 3.74]]}, {"id": "m5", "from": 345, "bed": "night", "l": [["a", "もうすぐ、午前零時です。この放送は、零時で終わります。"], ["a", "そのあとに聞こえる声は、当局のものでは、ありません。"]], "at": [[0, 6.98], [7.53, 5.38]]}, {"id": "gg", "dest": "garage", "bed": "news", "l": [["h", "上仁田交通から、お知らせです。去年の夏から、欠番になっている車両が、一台あります。"], ["h", "車庫の奥の、覆いのかかった車には、お手を触れないよう、お願いします。"]], "at": [[0, 7.52], [8.07, 5.66]]}, {"id": "gs", "dest": "shrine", "bed": "news", "l": [["h", "水神社の由来を、ご紹介します。むかし、川にかけた橋が、三度流れ、四度目に、ようやく残りました。"], ["h", "何を納めたのかは、伝わっていません。"]], "at": [[0, 10.12], [10.67, 2.84]]}, {"id": "gr", "dest": "grave", "bed": "news", "l": [["h", "上仁田霊園から、お知らせです。お盆を前に、持ち主の分からない区画の、縁者を探しています。"], ["h", "お心当たりのある方は、日の高いうちに、お越しください。"]], "at": [[0, 8.51], [9.06, 4.5]]}, {"id": "gd", "dest": "danchi", "bed": "news", "l": [["i", "南団地の、三号棟について。空き部屋に明かりがつく、というお問い合わせが、続いています。"], ["i", "管理事務所によりますと、電気は、止めてあるそうです。"]], "at": [[0, 8.73], [9.28, 4.44]]}, {"id": "gc", "dest": "school", "bed": "news", "l": [["h", "炭焼沢分校の、思い出を募集しています。最後の年の集合写真に写っている児童は、十一人。"], ["h", "名簿では、十人です。"]], "at": [[0, 8.48], [9.03, 1.93]]}, {"id": "pw", "who": "woman", "bed": "news", "l": [["h", "尋ね人の、お知らせです。長い黒髪の、女性。黒っぽいスーツを着ています。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 7.62], [8.17, 5.54]]}, {"id": "pm", "who": "man", "bed": "news", "l": [["h", "尋ね人の、お知らせです。黒っぽい背広に、縞のネクタイの、男性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.69], [7.24, 5.54]]}, {"id": "pb", "who": "boy", "bed": "news", "l": [["h", "尋ね人の、お知らせです。白いティーシャツに、黒いズボンの、高校生。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.67], [7.22, 5.54]]}, {"id": "pg", "who": "granny", "bed": "news", "l": [["h", "尋ね人の、お知らせです。白髪を結った、縞のブラウスの、お年寄りの女性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 7.17], [7.72, 5.54]]}, {"id": "pk", "who": "worker", "bed": "news", "l": [["h", "尋ね人の、お知らせです。カーキ色の作業シャツを着た、年配の男性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.42], [6.97, 5.54]]}, {"id": "x1", "odd": 1, "bed": "wrong", "l": [["a", "お便りです。「運転手さんは、私が乗っていることに、まだ、気づいていません」。"], ["a", "……うしろの席の、方からです。"]], "at": [[0, 10.11], [11.01, 3.68]]}, {"id": "x2", "odd": 1, "bed": "wrong", "l": [["h", "国道五百十六号を、一台のタクシーが、走っています。"], ["h", "……お客さまは、乗せていません。"]], "at": [[0, 5.54], [6.44, 2.93]]}, {"id": "x3", "odd": 1, "bed": "wrong", "l": [["h", "今夜の尋ね人は、三号車の、運転手さんです。"], ["h", "ご家族が、一年、捜しています。"]], "at": [[0, 5.07], [5.97, 3.98]]}, {"id": "x4", "odd": 1, "bed": "bon", "l": [["a", "三号車の、運転手さん。聞こえますか。"], ["a", "その道は、去年の夏に、なくなりました。"]], "at": [[0, 5.78], [6.68, 5.41]]}, {"id": "x5", "odd": 1, "bed": "wrong", "l": [["i", "道路の情報です。国道五百十六号。……国道五百十六号。……国道、五百十六号。"], ["a", "まだ、走っていますね。"]], "at": [[0, 12.25], [13.15, 2.91]]}], "bgm": {"evening": {"len": 68.5714, "loop": true, "gain": 0.89}, "kayo": {"len": 156.0555, "loop": true, "gain": 0.89, "src": "gemini"}, "night": {"len": 80.6, "loop": true, "gain": 0.91}, "news": {"len": 121.7306, "loop": true, "gain": 1.6, "src": "gemini"}, "jingle": {"len": 7.6, "loop": false, "gain": 0.71, "src": "gemini"}, "wrong": {"len": 61.9047, "loop": true, "gain": 0.91}, "bon": {"len": 160.1045, "loop": true, "gain": 0.63, "src": "gemini"}, "enka": {"len": 167.8106, "loop": true, "gain": 0.83, "src": "gemini"}, "pops": {"len": 70.8197, "loop": true, "gain": 0.81}, "waltz": {"len": 72.45, "loop": true, "gain": 0.68}, "shinya": {"len": 69.5143, "loop": true, "gain": 0.67}}, "roof": ["woman", "man", "boy", "granny", "worker"], "cry": {"woman": {"f": "cry_woman", "g": 1}, "granny": {"f": "cry_granny", "g": 1}, "boy": {"f": "cry_boy", "g": 0.9}, "man": {"f": "cry_man", "g": 1}, "worker": {"f": "cry_worker", "g": 1}}, "him": {"kuma": 1, "matsuri": 1, "missing": 1, "onsen": 1, "papers": 1, "yuisho": 1}};
+const META = {"pano": {"amb": 0.206787109375, "sun": 0.6700560450553894, "onc": 0.9842358231544495, "dash": 0.07216688990592957, "lf": 0.6769136786460876, "lt": 1.2398265600204468, "lr": 0.24829676747322083, "dome": 1.5773382186889648}, "mir": {"amb": 0.722949206829071, "sun": 0.7423259019851685, "onc": 1.0321799516677856, "dash": 0.05371653661131859, "lf": 0.411277174949646, "lt": 0.6032187938690186, "lr": 0.38586217164993286, "dome": 2.290682077407837}, "plants": {"amb": 0.6500837802886963, "front": 0.4902760982513428, "left": 0.2948169708251953}, "ridge0": [0.04625854641199112, 0.028137944638729095], "ridge1": [0.037933349609375, 0.030471527948975563], "peak": [0.07135009765625, 0.045476481318473816], "sky0": [7.737679958343506, 1.0283976793289185], "sky1": [0.7836356163024902, 0.5625640153884888], "voice": {"n1": [0, 2.151], "n2": [2.272, 11.669], "n3": [14.06, 8.84], "n4": [23.02, 2.373], "n5": [25.513, 6.17], "r1": [31.804, 3.086], "r2": [35.01, 5.149], "r3": [40.279, 5.052], "r4": [45.451, 2.844], "r5": [48.415, 4.935], "r6": [53.47, 4.867], "r7": [58.457, 3.482], "d1": [62.059, 2.774], "d2": [64.953, 2.61], "d3": [67.683, 2.561], "d4": [70.364, 2.578], "d5": [73.062, 2.634], "d6": [75.816, 2.578], "d7": [78.514, 2.645], "d8": [81.279, 2.605], "d9": [84.004, 2.759], "d10": [86.883, 2.575], "d11": [89.578, 3.006], "d12": [92.704, 2.899], "d13": [95.723, 3.02], "d14": [98.863, 2.822], "d15": [101.805, 2.882], "dx": [104.806, 2.719], "r8": [107.645, 5.165], "r9": [112.93, 4.666], "r10": [117.716, 3.942], "r11": [121.778, 6.643], "r12": [128.541, 6.14], "r13": [134.801, 3.615], "r14": [138.536, 5.51], "r15": [144.166, 3.939], "r16": [148.225, 5.274], "r17": [153.619, 3.403], "r18": [157.143, 3.892]}, "air": [{"id": "e1", "to": 110, "bed": "evening", "l": [["h", "夕方のひととき、ゆうやけ上仁田。今日も、県境の送信所からお届けしています。"], ["h", "お便りです。「うちの茄子が、今年は百を超えました」。食べきれない分は、局までどうぞ。"]], "at": [[0, 7.37], [7.92, 8.08]]}, {"id": "e2", "to": 150, "bed": "news", "l": [["h", "県西部の、今夜の天気です。山沿いでは、ところにより、雷雨。最低気温は二十三度の見込みです。"], ["h", "川の水が、急に増えることがあります。河原には、近寄らないでください。"]], "at": [[0, 9.57], [10.12, 6.25]]}, {"id": "e3", "to": 200, "bed": "news", "l": [["i", "道路の情報です。国道五百十六号は、月尾トンネルの先で、路肩が弱くなっています。"], ["i", "対向車のない夜ほど、速度は控えめに、お願いします。"]], "at": [[0, 8.99], [9.54, 5.16]]}, {"id": "e4", "to": 190, "bed": "evening", "l": [["h", "水神社の夏祭りは、二十六日までの、七日間です。盆踊りの曲は、今年も同じ、一曲だけです。"], ["h", "踊りの輪は、最後まで閉じないでください。昔からの、決まりです。"]], "at": [[0, 7.67], [8.22, 5.89]]}, {"id": "e5", "to": 100, "bed": "news", "l": [["h", "北牧村役場からのお知らせです。子供たちに帰宅を呼びかける放送は、午後六時に、一度だけ流します。"], ["h", "二度目が聞こえても、返事をしないでください。"]], "at": [[0, 9.09], [9.64, 3.04]]}, {"id": "e6", "to": 120, "bed": "evening", "l": [["i", "ゆうやけ上仁田、川柳の時間です。「バス停の、影が一つ、多い夏」。北牧村の、匿名の方。"], ["i", "……季語は、夏、でよろしいんでしょうか。"]], "at": [[0, 10.71], [11.26, 3.18]]}, {"id": "e7", "to": 190, "bed": "evening", "l": [["h", "上仁田では、ねぎの苗の、植え替えが始まりました。一本ずつ、数えながら植えるのが、習わしです。"], ["h", "数が合わない、というお便りが、今年も届いています。……一本、多いそうです。"]], "at": [[0, 8.78], [9.33, 7.05]]}, {"id": "n1", "from": 100, "to": 290, "bed": "kayo", "l": [["i", "夜のあぜ道。お相手は、いつもの私です。"], ["i", "お便りです。「廃止になった駅で、毎晩、窓明かりのついた列車を見ます」。お仕事、お疲れなんでしょう。温かいものを飲んで、休んでください。"]], "at": [[0, 4.58], [5.13, 14.78]]}, {"id": "n2", "from": 100, "to": 300, "bed": "kayo", "l": [["i", "続いては、懐かしい一曲。この歌の歌い手は、三番を録音する前に、声が出なくなったそうです。"], ["i", "ですから、三番が聞こえた方は、局までお知らせください。"]], "at": [[0, 9.4], [9.95, 4.87]]}, {"id": "n3", "from": 110, "to": 420, "bed": "kayo", "l": [["i", "峠でタクシーをしていた、という方から。「客を降ろして、ミラーを直すと、まだ座っている。だから私は、最後まで、ミラーを見ませんでした」。"], ["i", "……見なければ、居ないのと、同じことですから。"]], "at": [[0, 13.42], [13.97, 3.49]]}, {"id": "n4", "from": 100, "to": 330, "bed": "kayo", "l": [["h", "上仁田駅の、伝言板の話です。「先に行く」と書いた方。三年、消さずに、残してあります。"], ["h", "お待ち合わせの方は、まだ、お見えになりません。"]], "at": [[0, 9.28], [9.83, 3.54]]}, {"id": "n5", "from": 120, "to": 340, "bed": "bon", "l": [["i", "お聞きいただいているのは、下千原の盆唄。川向こうの集落で、最後に録音されたものです。"], ["i", "集落は、もう、ありません。太鼓は、今も時々、聞こえるそうです。"]], "at": [[0, 8.16], [8.71, 7.43]]}, {"id": "n6", "from": 110, "to": 400, "bed": "kayo", "l": [["i", "北牧村の、砥石の山の話です。坑道の奥から、夜中に、刃物を研ぐ音がする。"], ["i", "山は、四十年前に、閉じています。何を研いでいるのかは、お便りに、ありませんでした。"]], "at": [[0, 8.51], [9.06, 8.57]]}, {"id": "m1", "from": 245, "bed": "night", "l": [["a", "深夜の踏切。眠れない方も、眠りたくない方も、どうぞ、そのままで。"], ["a", "今夜のお題は、帰り道。皆さんは、無事に、帰れましたか。"]], "at": [[0, 8.38], [8.93, 7.34]]}, {"id": "m2", "from": 245, "bed": "night", "l": [["a", "「夜勤明けに、家の玄関を開けると、自分の靴が、もう並んでいました」。匿名の方からです。"], ["a", "今は、車で寝ているそうです。"]], "at": [[0, 10.02], [10.57, 2.9]]}, {"id": "m3", "from": 240, "bed": "news", "l": [["i", "下千原橋の水位を、お知らせします。三メートル、二十。三メートル、四十。三メートル、六十。"], ["i", "……橋の上には、車が一台、停まっています。"]], "at": [[0, 11.56], [12.11, 3.99]]}, {"id": "m4", "from": 300, "bed": "night", "l": [["a", "日付の変わる前に、明日、お誕生日を迎える方のご紹介です。"], ["a", "……今夜は、お一人も、いらっしゃいません。"]], "at": [[0, 6.6], [7.15, 3.74]]}, {"id": "m5", "from": 345, "bed": "night", "l": [["a", "もうすぐ、午前零時です。この放送は、零時で終わります。"], ["a", "そのあとに聞こえる声は、当局のものでは、ありません。"]], "at": [[0, 6.98], [7.53, 5.38]]}, {"id": "gg", "dest": "garage", "bed": "news", "l": [["h", "上仁田交通から、お知らせです。去年の夏から、欠番になっている車両が、一台あります。"], ["h", "車庫の奥の、覆いのかかった車には、お手を触れないよう、お願いします。"]], "at": [[0, 7.52], [8.07, 5.66]]}, {"id": "gs", "dest": "shrine", "bed": "news", "l": [["h", "水神社の由来を、ご紹介します。むかし、川にかけた橋が、三度流れ、四度目に、ようやく残りました。"], ["h", "何を納めたのかは、伝わっていません。"]], "at": [[0, 10.12], [10.67, 2.84]]}, {"id": "gr", "dest": "grave", "bed": "news", "l": [["h", "上仁田霊園から、お知らせです。お盆を前に、持ち主の分からない区画の、縁者を探しています。"], ["h", "お心当たりのある方は、日の高いうちに、お越しください。"]], "at": [[0, 8.51], [9.06, 4.5]]}, {"id": "gd", "dest": "danchi", "bed": "news", "l": [["i", "小桑原団地の、三号棟について。空き部屋に明かりがつく、というお問い合わせが、続いています。"], ["i", "管理事務所によりますと、電気は、止めてあるそうです。"]], "at": [[0, 8.73], [9.28, 4.44]]}, {"id": "gc", "dest": "school", "bed": "news", "l": [["h", "月尾分校の、思い出を募集しています。最後の年の集合写真に写っている児童は、十一人。"], ["h", "名簿では、十人です。"]], "at": [[0, 8.48], [9.03, 1.93]]}, {"id": "pw", "who": "woman", "bed": "news", "l": [["h", "尋ね人の、お知らせです。長い黒髪の、女性。黒っぽいスーツを着ています。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 7.62], [8.17, 5.54]]}, {"id": "pm", "who": "man", "bed": "news", "l": [["h", "尋ね人の、お知らせです。黒っぽい背広に、縞のネクタイの、男性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.69], [7.24, 5.54]]}, {"id": "pb", "who": "boy", "bed": "news", "l": [["h", "尋ね人の、お知らせです。白いティーシャツに、黒いズボンの、高校生。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.67], [7.22, 5.54]]}, {"id": "pg", "who": "granny", "bed": "news", "l": [["h", "尋ね人の、お知らせです。白髪を結った、縞のブラウスの、お年寄りの女性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 7.17], [7.72, 5.54]]}, {"id": "pk", "who": "worker", "bed": "news", "l": [["h", "尋ね人の、お知らせです。カーキ色の作業シャツを着た、年配の男性。"], ["h", "国道五百十六号のバス停で、タクシーに乗るところを見たのが、最後です。"]], "at": [[0, 6.42], [6.97, 5.54]]}, {"id": "x1", "odd": 1, "bed": "wrong", "l": [["a", "お便りです。「運転手さんは、私が乗っていることに、まだ、気づいていません」。"], ["a", "……うしろの席の、方からです。"]], "at": [[0, 10.11], [11.01, 3.68]]}, {"id": "x2", "odd": 1, "bed": "wrong", "l": [["h", "国道五百十六号を、一台のタクシーが、走っています。"], ["h", "……お客さまは、乗せていません。"]], "at": [[0, 5.54], [6.44, 2.93]]}, {"id": "x3", "odd": 1, "bed": "wrong", "l": [["h", "今夜の尋ね人は、三号車の、運転手さんです。"], ["h", "ご家族が、一年、捜しています。"]], "at": [[0, 5.07], [5.97, 3.98]]}, {"id": "x4", "odd": 1, "bed": "bon", "l": [["a", "三号車の、運転手さん。聞こえますか。"], ["a", "その道は、去年の夏に、なくなりました。"]], "at": [[0, 5.78], [6.68, 5.41]]}, {"id": "x5", "odd": 1, "bed": "wrong", "l": [["i", "道路の情報です。国道五百十六号。……国道五百十六号。……国道、五百十六号。"], ["a", "まだ、走っていますね。"]], "at": [[0, 12.25], [13.15, 2.91]]}], "bgm": {"evening": {"len": 68.5714, "loop": true, "gain": 0.89}, "kayo": {"len": 156.0555, "loop": true, "gain": 0.89, "src": "gemini"}, "night": {"len": 80.6, "loop": true, "gain": 0.91}, "news": {"len": 121.7306, "loop": true, "gain": 1.6, "src": "gemini"}, "jingle": {"len": 7.6, "loop": false, "gain": 0.71, "src": "gemini"}, "wrong": {"len": 61.9047, "loop": true, "gain": 0.91}, "bon": {"len": 160.1045, "loop": true, "gain": 0.63, "src": "gemini"}, "enka": {"len": 167.8106, "loop": true, "gain": 0.83, "src": "gemini"}, "pops": {"len": 70.8197, "loop": true, "gain": 0.81}, "waltz": {"len": 72.45, "loop": true, "gain": 0.68}, "shinya": {"len": 69.5143, "loop": true, "gain": 0.67}}, "roof": ["woman", "man", "boy", "granny", "worker"], "cry": {"woman": {"f": "cry_woman", "g": 1}, "granny": {"f": "cry_granny", "g": 1}, "boy": {"f": "cry_boy", "g": 0.9}, "man": {"f": "cry_man", "g": 1}, "worker": {"f": "cry_worker", "g": 1}}, "him": {"kuma": 1, "matsuri": 1, "missing": 1, "onsen": 1, "papers": 1, "yuisho": 1}};
 const SKYM = {sunU: .644 + 30 / 360, l0: 1 * META.sky0[0] / META.sky0[1], l1: META.sky1[0] / META.sky1[1]};
 /* ---------- v0.4 world: everything outside the glass ---------- */
 const LOOP = 480, STOP_LOOP = 360;
@@ -536,7 +536,7 @@ const board = (w, h, tx, m4, em = 0, o) => { const b = prop([[new THREE.PlaneGeo
 const movers = [], mover = (o, len, lim, re) => { movers.push({o, len, lim, re}); S.add(o); return o; };
 const FACE = .32; let pickSign = () => {}, distNow = 0;   /* distNow: st.dist, set by the main loop (st itself is not reachable from here) */
 { const g = new THREE.Group(); g.position.z = -205; mover(g, LOOP, 20); g.add(prop([[cy(.038, .038, 3.3), 0x9c9c98, MX(-2.75, 1.5, 0)]]));
-  const t = cTex(248, 288, (c, w, h) => { c.fillStyle = '#dfe2e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#1b489a'; c.beginPath(); c.moveTo(14, 14); c.lineTo(w - 14, 14); c.lineTo(w - 14, h * .6); c.quadraticCurveTo(w - 14, h - 10, w / 2, h - 10); c.quadraticCurveTo(14, h - 10, 14, h * .6); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `bold 32px ${font}`; c.fillText('国道', w / 2, 60); c.font = 'bold 104px sans-serif'; c.fillText('516', w / 2, 172); c.font = 'bold 22px sans-serif'; c.fillText('ROUTE', w / 2, 212); grime(c, w, h); });
+  const t = cTex(248, 288, (c, w, h) => { c.fillStyle = '#dfe2e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#1b489a'; c.beginPath(); c.moveTo(14, 14); c.lineTo(w - 14, 14); c.lineTo(w - 14, h * .6); c.quadraticCurveTo(w - 14, h - 10, w / 2, h - 10); c.quadraticCurveTo(14, h - 10, 14, h * .6); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `bold 32px ${font}`; c.fillText('国道', w / 2, 60); c.font = 'bold 104px sans-serif'; c.fillText('253', w / 2, 172); c.font = 'bold 22px sans-serif'; c.fillText('ROUTE', w / 2, 212); grime(c, w, h); });
   g.add(board(.60, .70, t, MX(-2.72, 2.85, .05, 0, FACE)));
   /* v1.9.3 the warning sign shows the bend that is really coming (the road bends by uBend, which drifts with the distance): left, right, or falling rocks where it runs straight */
   const g2 = new THREE.Group(); g2.position.z = -330; mover(g2, LOOP, 20, () => pickSign()); g2.add(prop([[cy(.038, .038, 2.9), 0x9c9c98, MX(-2.75, 1.4, 0)]]));
@@ -556,7 +556,7 @@ const FACE = .32; let pickSign = () => {}, distNow = 0;   /* distNow: st.dist, s
 
 /* what stands along the real valley road: a blue guide sign, an orange curve mirror, a hand-painted konnyaku board */
 { const g = new THREE.Group(); g.position.z = -158; mover(g, LOOP, 20); const R = m => m.premultiply(new THREE.Matrix4().makeRotationY(FACE * .6)).premultiply(new THREE.Matrix4().makeTranslation(-3.55, 0, 0));
-  const t = cTex(704, 416, (c, w, h) => { c.fillStyle = '#e4e6e2'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a458f'; c.beginPath(); c.roundRect(10, 10, w - 20, h - 20, 22); c.fill(); c.fillStyle = c.strokeStyle = '#e9ebe6'; c.lineWidth = 26; c.beginPath(); c.moveTo(250, 372); c.lineTo(250, 120); c.moveTo(250, 262); c.lineTo(420, 262); c.stroke(); c.beginPath(); c.moveTo(250, 66); c.lineTo(212, 132); c.lineTo(288, 132); c.fill(); c.beginPath(); c.moveTo(476, 262); c.lineTo(412, 226); c.lineTo(412, 298); c.fill(); c.textAlign = 'center'; c.font = `bold 62px ${font}`; c.fillText('信州', 118, 92); c.fillText('上仁田', 452, 104); c.font = `bold 50px ${font}`; c.fillText('北牧村', 590, 244, 170); c.fillText('役場', 590, 304, 170); c.font = 'bold 26px sans-serif'; c.fillText('SHINSHU', 118, 126); c.fillText('KAMINITA', 452, 138); c.fillStyle = '#e9ebe6'; c.beginPath(); c.roundRect(196, 190, 108, 60, 12); c.fill(); c.fillStyle = '#1a458f'; c.font = 'bold 44px sans-serif'; c.fillText('516', 250, 236); grime(c, w, h, 420); });
+  const t = cTex(704, 416, (c, w, h) => { c.fillStyle = '#e4e6e2'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a458f'; c.beginPath(); c.roundRect(10, 10, w - 20, h - 20, 22); c.fill(); c.fillStyle = c.strokeStyle = '#e9ebe6'; c.lineWidth = 26; c.beginPath(); c.moveTo(250, 372); c.lineTo(250, 120); c.moveTo(250, 262); c.lineTo(420, 262); c.stroke(); c.beginPath(); c.moveTo(250, 66); c.lineTo(212, 132); c.lineTo(288, 132); c.fill(); c.beginPath(); c.moveTo(476, 262); c.lineTo(412, 226); c.lineTo(412, 298); c.fill(); c.textAlign = 'center'; c.font = `bold 62px ${font}`; c.fillText('信州', 118, 92); c.fillText('上仁田', 452, 104); c.font = `bold 50px ${font}`; c.fillText('北牧村', 590, 244, 170); c.fillText('役場', 590, 304, 170); c.font = 'bold 26px sans-serif'; c.fillText('SHINSHU', 118, 126); c.fillText('KAMINITA', 452, 138); c.fillStyle = '#e9ebe6'; c.beginPath(); c.roundRect(196, 190, 108, 60, 12); c.fill(); c.fillStyle = '#1a458f'; c.font = 'bold 44px sans-serif'; c.fillText('253', 250, 236); grime(c, w, h, 420); });
   g.add(prop([[cy(.055, .06, 4.6), 0x9c9c98, R(MX(-.72, 1.6, -.06))], [cy(.055, .06, 4.6), 0x9c9c98, R(MX(.72, 1.6, -.06))], [bx(2.2, 1.3, .03), 0x8c8e8b, R(MX(0, 3.1, -.02))]]), board(2.2, 1.3, t, R(MX(0, 3.1, .01)), .02)); }
 /* v1.9.5 the curve mirror stands where a real one would: on the outside of the bend that is coming, at the back of the shoulder, turned toward the driver and the hidden side.
    Round mirror on a bracket at the top of the post, an orange rim and a curved hood over it (no flat plank) */
@@ -574,7 +574,7 @@ const FACE = .32; let pickSign = () => {}, distNow = 0;   /* distNow: st.dist, s
 
 /* bus stop */
 const stop = new THREE.Group(); stop.position.set(0, 0, -60); let dressStop = () => {}; mover(stop, STOP_LOOP, 12, () => dressStop());
-const STOPS = ['南野沢', '沢口', '峠下', '炭焼沢', '水神前', '上仁田口', '車庫前'];
+const STOPS = ['小日向', '大沢', '岩戸', '月尾', '水神前', '上仁田口', '車庫前'];
 const stopVend = new THREE.Group(), stopJizo = new THREE.Group(), stopBus = new THREE.Group(); stop.add(stopVend, stopJizo, stopBus);
 const nameT = cTex(512, 640, () => {});
 const drawStop = n => { const g = nameT.image.getContext('2d'), w = 512, h = 640; g.fillStyle = '#e9e6da'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c4fa0'; g.fillRect(0, 0, w, 96); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `bold 54px ${font}`; g.fillText('上仁田バス', w / 2, 68); g.fillStyle = '#111'; g.font = `bold 128px ${font}`; g.fillText(n, w / 2, 250, 470);
@@ -745,18 +745,18 @@ const markEm = {value: 1}, MARK = {};
   for (let r = 0; r < 4; r++) gr.push([bx(1.75, 1 + r * .32, 15), 0x45423a, MX(-5.6 - r * 1.75, r * .32 - (1 + r * .32) / 2, -3.4)]);
   group('grave', [ter(-14, -4.6, -12, 5), ...gr], post('上仁田霊園', -4.75, .9, '#77766e', '#14130f'));
 
-  /* 南団地: two blocks, three windows still lit */
+  /* 小桑原団地: two blocks, three windows still lit */
   const dan = cTex(1024, 640, (g, w, h) => { g.fillStyle = '#8d8a7f'; g.fillRect(0, 0, w, h); for (let f = 0; f < 5; f++) for (let i = 0; i < 8; i++) { const x = 16 + i * 126, y = 24 + f * 122; g.fillStyle = '#14181b'; g.fillRect(x, y, 98, 62); g.fillStyle = '#5c5a52'; g.fillRect(x + 47, y, 4, 62); g.fillStyle = '#a09c90'; g.fillRect(x - 6, y + 60, 110, 42); g.fillStyle = '#6f6c63'; for (let k = 0; k < 10; k++) g.fillRect(x - 2 + k * 11, y + 64, 3, 34); if (rnd() < .4) { g.fillStyle = pick(['#6d6a78', '#8b8674', '#58626b']); g.fillRect(x + 8 + rnd() * 40, y + 22, 26, 34); } } streak(g, w, h, 320, .45); grime(g, w, h, 400); });
   const dside = cTex(512, 640, (g, w, h) => { g.fillStyle = '#85827a'; g.fillRect(0, 0, w, h); g.fillStyle = '#3c5878'; g.font = 'bold 250px sans-serif'; g.textAlign = 'center'; g.fillText('3', w / 2, 250); streak(g, w, h, 220, .5); grime(g, w, h, 300); });
   group('danchi', [ter(-26, -4.6, -42, 6), [bx(8, 14.4, 24), 0x6b6961, MX(-15, 7.2, -22)], [bx(8, 14.4, 24), 0x5f5d56, MX(-25, 7.2, -14)], [cy(.04, .05, 4.2, 10), 0x8b8b86, MX(-7, 2.1, -3)]],
     board(24, 14.2, dan, MX(-10.98, 7.1, -22, 0, Y)), board(8, 14.2, dside, MX(-15, 7.1, -9.98)), board(24, 14.2, dan, MX(-20.98, 7.1, -14, 0, Y)),
-    glow([[bx(.04, 1.15, 2.1), 0xffc778, MX(-10.95, 8.2, -13.6)], [bx(.04, 1.15, 2.1), 0xdfffe8, MX(-10.95, 2.75, -25.5)], [bx(.04, 1.15, .9), 0xffb35c, MX(-10.95, 10.9, -31.9)], [bx(.5, .1, .24), 0xdcfff0, MX(-6.8, 4.2, -3)]]), post('南団地', -4.75, .9));
+    glow([[bx(.04, 1.15, 2.1), 0xffc778, MX(-10.95, 8.2, -13.6)], [bx(.04, 1.15, 2.1), 0xdfffe8, MX(-10.95, 2.75, -25.5)], [bx(.04, 1.15, .9), 0xffb35c, MX(-10.95, 10.9, -31.9)], [bx(.5, .1, .24), 0xdcfff0, MX(-6.8, 4.2, -3)]]), post('小桑原団地', -4.75, .9));
 
   /* 分校前: the closed school. its clock still works, after a fashion */
   const sch = cTex(1024, 400, (g, w, h) => { g.fillStyle = '#4e4032'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 13) { g.fillStyle = y % 26 ? '#453829' : '#57483a'; g.fillRect(0, y, w, 10); g.fillStyle = '#231b13'; g.fillRect(0, y + 11, w, 2); } for (const y of [52, 236]) for (let i = 0; i < 11; i++) { const x = 16 + i * 92; if (i === 5) continue; g.fillStyle = '#0d1114'; g.fillRect(x, y, 70, 92); g.strokeStyle = '#8f8775'; g.lineWidth = 5; g.strokeRect(x, y, 70, 92); g.lineWidth = 3; for (const k of [1, 2]) { g.beginPath(); g.moveTo(x, y + k * 31); g.lineTo(x + 70, y + k * 31); g.stroke(); } g.beginPath(); g.moveTo(x + 35, y); g.lineTo(x + 35, y + 92); g.stroke(); } streak(g, w, h, 260, .5); grime(g, w, h, 300); });
   const clk = cTex(256, 256, (g, w) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, w); g.fillStyle = '#d9d2b4'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.strokeStyle = '#17130d'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 116, 0, 7); g.stroke(); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.lineWidth = 7; g.beginPath(); g.moveTo(128 + Math.sin(a) * 92, 128 - Math.cos(a) * 92); g.lineTo(128 + Math.sin(a) * 106, 128 - Math.cos(a) * 106); g.stroke(); } for (const [a, l, q] of [[(4 + 44 / 60) * Math.PI / 6, 56, 12], [44 * Math.PI / 30, 88, 7]]) { g.lineWidth = q; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(a) * l, 128 - Math.cos(a) * l); g.stroke(); } });
   group('school', [ter(-22, -4.6, -30, 6), [bx(7, 6.6, 20), 0x4a3d30, MX(-14, 3.3, -15)], [bx(8, .25, 21), 0x26282b, MX(-14, 6.7, -15)], [bx(1.6, 2.2, 2.6), 0x443729, MX(-11.2, 7.6, -15)], ...[-1.2, -5.2].map(z => [bx(.5, 1.9, .5), 0x58564e, MX(-5.4, .95, z)])],
-    board(20, 6.5, sch, MX(-10.48, 3.25, -15, 0, Y)), board(7, 6.5, sch, MX(-14, 3.25, -4.98)), board(1.5, 1.5, clk, MX(-10.38, 7.65, -15, 0, Y), .5, markEm), post('炭焼沢分校', -5.12, -1.2)); }
+    board(20, 6.5, sch, MX(-10.48, 3.25, -15, 0, Y)), board(7, 6.5, sch, MX(-14, 3.25, -4.98)), board(1.5, 1.5, clk, MX(-10.38, 7.65, -15, 0, Y), .5, markEm), post('月尾分校', -5.12, -1.2)); }
 const showMark = id => { for (const k in MARK) MARK[k].visible = k === id; };
 /* ---------- things made by Himari: posters and boards. Only those whose picture is there are put up ---------- */
 const SGRP = {}, SWAP = {}, keepB = (k, b) => { SWAP[k] = {b, a: b.material.uniforms.map.value}; return b; };
@@ -841,7 +841,7 @@ const SPOT = {}, carEm = {value: 0}, gateEm = {value: 1}, spotEm = {value: 1};
   /* the mouth of a forest track: a chain, a heap of logs */
   { const end = cTex(128, 128, (g, w) => { g.fillStyle = '#2a2016'; g.fillRect(0, 0, w, w); g.fillStyle = '#a3835a'; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); for (let r = 54; r > 4; r -= 5 + r0() * 3) { g.strokeStyle = `rgba(80,52,26,${.35 + r0() * .4})`; g.lineWidth = 1.6; g.beginPath(); g.arc(64 + ap(-2, 2), 64 + ap(-2, 2), r, 0, 7); g.stroke(); } g.strokeStyle = 'rgba(40,24,12,.7)'; for (let i = 0; i < 5; i++) { const a = r0() * 6.3; g.beginPath(); g.moveTo(64, 64); g.lineTo(64 + Math.cos(a) * 54, 64 + Math.sin(a) * 54); g.stroke(); } });
     const sgn = cTex(512, 320, (g, w, h) => { g.fillStyle = '#d8d3bf'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a32a1c'; g.lineWidth = 12; g.strokeRect(14, 14, w - 28, h - 28); g.textAlign = 'center'; g.fillStyle = '#a32a1c'; g.font = `900 76px ${font}`; g.fillText('立入禁止', w / 2, 118); g.fillStyle = '#26221a'; g.font = `bold 34px ${font}`; g.fillText('この先 崩落のため', w / 2, 188); g.fillText('通り抜けできません', w / 2, 234); g.font = `bold 26px ${font}`; g.fillText('北牧村役場', w / 2, 284); streak(g, 0, 0, w, h, 70, .5); dirt(g, w, h, 220); });
-    const pst = cTex(96, 640, (g, w, h) => { wood(g, 0, 0, w, h, '#7c6a4e', 32, 1); g.fillStyle = '#191309'; g.textAlign = 'center'; g.font = '900 66px "Yu Mincho",serif'; [...'林道 杉平線'].forEach((s, i) => g.fillText(s, w / 2, 84 + i * 84)); dirt(g, w, h, 120); });
+    const pst = cTex(96, 640, (g, w, h) => { wood(g, 0, 0, w, h, '#7c6a4e', 32, 1); g.fillStyle = '#191309'; g.textAlign = 'center'; g.font = '900 66px "Yu Mincho",serif'; [...'林道 仙平線'].forEach((s, i) => g.fillText(s, w / 2, 84 + i * 84)); dirt(g, w, h, 120); });
     const logs = [], caps = []; for (let r = 0; r < 4; r++) for (let i = 0; i < 6 - r; i++) { const R = ap(.14, .19), x = -5.35 - i * .36 - r * .18 + ap(-.02, .02), y = .17 + r * .30, z = -5.4 + ap(-.12, .12); logs.push([cy(R, R * ap(.9, 1), 3.6, 14), pk([0x4a3a2a, 0x3d2f22, 0x54442f]), MX(x, y, z, Y)]); caps.push([new THREE.CircleGeometry(R * .97, 18), 0xffffff, MX(x, y, z + 1.805)]); }
     spot('trail', {}, yard(-14, -2.2, -8.5, 6), prop([ter(-14, -2.2, -8.5, 6, 0x453c2c), ...logs, ...[2.6, -2.7].map(z => [cy(.07, .08, 1.0, 12), 0xb9b3a0, MX(-4.15, .5, z)]), ...Array.from({length: 14}, (_, i) => { const u = i / 13, v = (i + 1) / 13, y = t => .86 - .34 * 4 * t * (1 - t), z = t => 2.6 - 5.3 * t; return [cy(.014, .014, .42, 6), 0x7b7f7c, MX(-4.15, y(u + .035), z(u + .035), Y - Math.atan2(y(v) - y(u), .41) * 1)]; }).slice(0, 13), [bx(.14, 1.9, .14), 0x6a5a42, MX(-3.75, .95, -3.3)], [bx(.03, .5, .03), 0x555049, MX(-5.0, .25, -7.4)], ...[0, 1].map(i => [bx(.05, 1.1, .05), 0x6a5a42, MX(-7.05 - i * .1, .5, -3.55 - i * 3.7)])]),
       prop(caps, end), board(.8, .5, sgn, MX(-4.08, .60, -.05, 0, Y), .02), board(.8, .5, sgn, MX(-4.6, 1.05, 3.1, 0, .25), .02), prop([[bx(.06, 1.35, .06), 0x5d4f3b, MX(-4.95, .65, 3.05)], [bx(.06, 1.35, .06), 0x5d4f3b, MX(-4.25, .65, 2.92)]]), board(.138, 1.4, pst, MX(-3.75, 1.12, -3.225), .02), board(.138, 1.4, pst, MX(-3.675, 1.12, -3.3, 0, Y), .02)); }
@@ -1187,7 +1187,7 @@ const zoneLight = (gs, n) => { const inn = U.uZc.value, d = zone.def; U.uLampC.v
   for (let k = 0; k < 4; k++) { const i = i0 + [0, 1, 2, -1][k], z = zone.z - (i + .5) * p, q = Math.sin(i * 91.7) * 437.5, on = i >= 0 && (i + .5) * p < d.len && q - Math.floor(q) >= .06 ? U.uZp.value.w / d.lamp.power : 0; U.uLamp.value[k].set(d.lamp.x, d.lamp.y, z, d.lamp.power * .7 * on); lf += on * gs(z + 6, 3.2); lt += on * gs(z + .4, 2.4); lr += on * gs(z - 6, 3.2); }
   U.uLampC.value.copy(_cl.set(d.lamp.color)); W.cl.value.copy(_cl); W.w2.value.lerp(new THREE.Vector3(lf, lt, lr).multiplyScalar(.075), a); return inn; };
 
-/* 渡瀬橋: a two-span curved-chord Warren through truss of 1963, high over a gorge */
+/* 下千原橋: a two-span curved-chord Warren through truss of 1963, high over a gorge */
 SCN.bridge = () => {
   const L = 146, WY = -22.4, g = new THREE.Group(), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   let sd = 516; const rr = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -1349,7 +1349,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;int ty=
   /* lettering: bronze plates on the posts, height limit and maker's plate on the portal */
   const tex = cTex(1024, 512, c => { const sc = (x, y, W, H, n, a) => { for (let i = 0; i < n; i++) { const X = x + rr() * W, Y = y + rr() * H * .7, l = rr() * H * .6, q = c.createLinearGradient(0, Y, 0, Y + l); q.addColorStop(0, `rgba(16,20,14,${a * rr()})`); q.addColorStop(1, 'rgba(16,20,14,0)'); c.fillStyle = q; c.fillRect(X, Y, 2 + rr() * 7, l); } };
     const br = (x, W, H, s, fs) => { c.fillStyle = '#2d3a30'; c.fillRect(x, 0, W, H); for (let i = 0; i < 900; i++) { c.fillStyle = rr() < .5 ? `rgba(92,120,98,${rr() * .25})` : `rgba(14,16,12,${rr() * .3})`; c.fillRect(x + rr() * W, rr() * H, 2 + rr() * 9, 2 + rr() * 6); } c.strokeStyle = '#7f7a56'; c.lineWidth = 7; c.strokeRect(x + 12, 12, W - 24, H - 24); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `bold ${fs}px "Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif`; [...s].forEach((k, i) => { const X = x + W / 2, Y = 34 + (H - 68) * (i + .5) / s.length; c.fillStyle = '#0c0f0a'; c.fillText(k, X + 3, Y + 4); c.fillStyle = '#b3a873'; c.fillText(k, X, Y); }); sc(x, 0, W, H, 40, .6); };
-    br(0, 200, 512, '渡瀬橋', 140); br(200, 120, 512, '昭和三十八年竣功', 54); br(320, 200, 512, 'わたせはし', 92); br(520, 120, 512, '渡瀬川', 96);
+    br(0, 200, 512, '下千原橋', 104); br(200, 120, 512, '昭和三十八年竣功', 54); br(320, 200, 512, 'しもちはらはし', 58); br(520, 120, 512, '北牧川', 96);
     c.fillStyle = '#d9d6cb'; c.fillRect(640, 0, 384, 384); c.save(); c.translate(832, 192); c.fillStyle = '#e4e1d6'; c.beginPath(); c.arc(0, 0, 186, 0, 7); c.fill(); c.strokeStyle = '#a3201a'; c.lineWidth = 36; c.beginPath(); c.arc(0, 0, 160, 0, 7); c.stroke(); c.fillStyle = '#1a2f6b'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'bold 120px sans-serif'; c.fillText('4.5m', 0, 8, 250); c.beginPath(); c.moveTo(-22, -118); c.lineTo(22, -118); c.lineTo(0, -80); c.moveTo(-22, 118); c.lineTo(22, 118); c.lineTo(0, 80); c.fill(); c.restore(); sc(640, 0, 384, 384, 60, .35); for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(92,44,18,${.2 + rr() * .5})`; c.beginPath(); c.arc(640 + rr() * 384, rr() * 384, 1 + rr() * 6, 0, 7); c.fill(); }
     c.fillStyle = '#23302a'; c.fillRect(640, 384, 384, 128); c.strokeStyle = '#8d865f'; c.lineWidth = 5; c.strokeRect(650, 394, 364, 108); c.fillStyle = '#b3a873'; c.font = 'bold 30px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('昭和三十八年三月　県建造', 832, 424, 340); c.fillText('活荷重　ＴＬ−１４', 832, 472, 340); sc(640, 384, 384, 128, 40, .5); });
   const sub = (m, u0, v0, u1, v1) => { const u = m.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, mx(u0, u1, u.getX(i)), mx(v0, v1, u.getY(i))); return m; }, pl = (w, h, ...r) => sub(new THREE.PlaneGeometry(w, h), ...r), rd = () => sub(new THREE.CircleGeometry(.34, 36), .625, .25, 1, 1), pw = 200 / 1024, qw = 120 / 1024, zp = .235, pz = -3 - PN, py = top(1) - .46, W1 = 0xffffff, PI = Math.PI;
@@ -2730,7 +2730,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 gN
       /* someone in the gallery, keeping pace with the car */
       const f = un.uFig.value; f.y = odd > .35 ? 1 : 0; const to = Math.min(GA - 2.2, Math.max(GB + 3.2, -z - 34 + 15 * ss(60, 116, z))); f.w += Math.abs(to - fx) * 2.1; fx = to; f.x = fx; }}; };
 
-/* ---------- zone: 石切場駅, a branch-line station nobody gets off at ----------
+/* ---------- zone: 研沢駅, a branch-line station nobody gets off at ----------
    local coordinates: z = 0 at the entry, -LEN at the exit. Track at x = XT, platform between it and the station house, forecourt on the road side */
 SCN.station = () => {
   const seed0 = seed; seed = 5160444; /* own dice: the rest of the world must not move */
@@ -2783,21 +2783,21 @@ vec3 stL(vec3 P,vec3 N,float w){vec3 q=vec3(P.x,P.y,P.z-uZn.x);if(uZn.z<.5||q.x>
     const T_ = (s, x, y, px, ink, o = {}) => { c.font = `${o.w || 'bold'} ${px}px ${o.f || font}`; c.textAlign = o.a || 'center'; c.fillStyle = ink; c.fillText(s, x, y); }, cell = (k, bg) => { const [x, y, w, h] = R_[k]; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.translate(x, y); if (bg) { c.fillStyle = bg; c.fillRect(0, 0, w, h); } return [w, h]; };
     const age = (w, h, n = 60, a = .3) => { for (let i = 0; i < n; i++) { const x = rnd() * w, y = rnd() * h * .8, l = (.15 + rnd() * .6) * h, q = c.createLinearGradient(0, y, 0, y + l); q.addColorStop(0, K(62, 40, 20, a * rnd())); q.addColorStop(1, K(62, 40, 20, 0)); c.fillStyle = q; c.fillRect(x, y, 1 + rnd() * 5, l); } speck(c, w, h, w * h / 60, .12); const q = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .3, w / 2, h / 2, Math.max(w, h) * .62); q.addColorStop(0, 'rgba(60,44,24,0)'); q.addColorStop(1, 'rgba(60,44,24,.42)'); c.fillStyle = q; c.fillRect(0, 0, w, h); };
     const serif = '"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif'; let w, h;
-    [w, h] = cell('name', '#cfc8b4'); c.strokeStyle = '#2a241b'; c.lineWidth = 7; c.strokeRect(6, 6, w - 12, h - 12); [...'石切場駅'].forEach((s, i) => T_(s, 78 + i * 119, 85, 80, '#17130e', {f: serif})); age(w, h, 90, .45); c.restore();
-    [w, h] = cell('sta', '#dcd9cc'); T_('いしきりば', w / 2, 104, 82, '#15130f'); T_('石 切 場', w / 2, 158, 34, '#15130f'); T_('ISHIKIRIBA', w / 2, 192, 22, '#15130f', {f: 'sans-serif', w: 'normal'}); c.fillStyle = '#15130f'; c.fillRect(0, 214, w, 5); c.beginPath(); c.moveTo(w / 2, 222); c.lineTo(w / 2, h); c.lineWidth = 3; c.strokeStyle = '#15130f'; c.stroke(); T_('とうげした', 128, 266, 34, '#15130f'); T_('（峠下）', 128, 300, 22, '#15130f'); T_('すみやきざわ', 384, 266, 34, '#15130f'); T_('（炭焼沢）', 384, 300, 22, '#15130f'); age(w, h, 160, .5);
+    [w, h] = cell('name', '#cfc8b4'); c.strokeStyle = '#2a241b'; c.lineWidth = 7; c.strokeRect(6, 6, w - 12, h - 12); [...'研沢駅'].forEach((s, i) => T_(s, 78 + i * 119, 85, 80, '#17130e', {f: serif})); age(w, h, 90, .45); c.restore();
+    [w, h] = cell('sta', '#dcd9cc'); T_('とぎさわ', w / 2, 104, 82, '#15130f'); T_('研　沢', w / 2, 158, 34, '#15130f'); T_('TOGISAWA', w / 2, 192, 22, '#15130f', {f: 'sans-serif', w: 'normal'}); c.fillStyle = '#15130f'; c.fillRect(0, 214, w, 5); c.beginPath(); c.moveTo(w / 2, 222); c.lineTo(w / 2, h); c.lineWidth = 3; c.strokeStyle = '#15130f'; c.stroke(); T_('いわど', 128, 266, 34, '#15130f'); T_('（岩戸）', 128, 300, 22, '#15130f'); T_('つきお', 384, 266, 34, '#15130f'); T_('（月尾）', 384, 300, 22, '#15130f'); age(w, h, 160, .5);
     for (let i = 0; i < 9; i++) { const x = rnd() < .5 ? rnd() * 26 : w - rnd() * 26, y = rnd() * h, r = 6 + rnd() * 20, q = c.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, '#3d1f10'); q.addColorStop(.6, K(86, 42, 18, .8)); q.addColorStop(1, K(86, 42, 18, 0)); c.fillStyle = q; c.fillRect(x - r, y - r, 2 * r, 2 * r); } c.restore();
-    [w, h] = cell('time', '#d6d2c1'); T_('発車時刻表', w / 2, 34, 27, '#1a1814'); T_('峠下方面', 68, 64, 17, '#274b7a'); T_('炭焼沢方面', 188, 64, 17, '#8a2a20'); c.strokeStyle = '#444'; c.lineWidth = 1; for (let i = 0; i < 13; i++) { c.beginPath(); c.moveTo(10, 74 + i * 20); c.lineTo(w - 10, 74 + i * 20); c.stroke(); } for (const x of [10, 44, 128, 162, 246]) { c.beginPath(); c.moveTo(x, 74); c.lineTo(x, 314); c.stroke(); } for (let i = 0; i < 12; i++) for (const s of [0, 1]) { T_(String(6 + i + (i > 7 ? 2 : 0)), 27 + s * 118, 90 + i * 20, 13, '#222', {f: 'sans-serif'}); if ((i * 7 + s * 3) % 5 < 2) T_(['12', '47', '05', '33'][(i + s) % 4], 70 + s * 118, 90 + i * 20, 14, '#111', {f: 'sans-serif'}); } age(w, h, 60, .35); c.restore();
+    [w, h] = cell('time', '#d6d2c1'); T_('発車時刻表', w / 2, 34, 27, '#1a1814'); T_('岩戸方面', 68, 64, 17, '#274b7a'); T_('月尾方面', 188, 64, 17, '#8a2a20'); c.strokeStyle = '#444'; c.lineWidth = 1; for (let i = 0; i < 13; i++) { c.beginPath(); c.moveTo(10, 74 + i * 20); c.lineTo(w - 10, 74 + i * 20); c.stroke(); } for (const x of [10, 44, 128, 162, 246]) { c.beginPath(); c.moveTo(x, 74); c.lineTo(x, 314); c.stroke(); } for (let i = 0; i < 12; i++) for (const s of [0, 1]) { T_(String(6 + i + (i > 7 ? 2 : 0)), 27 + s * 118, 90 + i * 20, 13, '#222', {f: 'sans-serif'}); if ((i * 7 + s * 3) % 5 < 2) T_(['12', '47', '05', '33'][(i + s) % 4], 70 + s * 118, 90 + i * 20, 14, '#111', {f: 'sans-serif'}); } age(w, h, 60, .35); c.restore();
     [w, h] = cell('clk', '#4b3a28'); c.fillStyle = '#2b2018'; c.beginPath(); c.arc(128, 128, 127, 0, 7); c.fill(); c.fillStyle = '#d7cfb2'; c.beginPath(); c.arc(128, 128, 112, 0, 7); c.fill(); ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((s, i) => { c.save(); c.translate(128, 128); c.rotate(i * Math.PI / 6); T_(s, 0, -78, 24, '#1b1610', {f: 'serif'}); c.restore(); }); for (const [a, l, q] of [[(4 + 44 / 60) * Math.PI / 6, 56, 10], [44 * Math.PI / 30, 88, 6]]) { c.strokeStyle = '#14100b'; c.lineWidth = q; c.beginPath(); c.moveTo(128 - Math.sin(a) * 16, 128 + Math.cos(a) * 16); c.lineTo(128 + Math.sin(a) * l, 128 - Math.cos(a) * l); c.stroke(); } age(w, h, 30, .4); c.restore();
-    [w, h] = cell('note', '#cdc7b2'); T_('お 知 ら せ', w / 2, 50, 34, '#7c1c14', {f: serif}); ['長らくご利用いただきました', '石切場駅は　三月三十一日', 'をもちまして営業を終了', 'いたしました。', '', '列車は　まいりません。', '', '待合室は　バスをお待ちの', '方のため　開けてあります。'].forEach((s, i) => T_(s, 16, 92 + i * 26, 17, '#1d1a15', {a: 'left', f: serif})); T_('石切場駅長', w - 20, 340, 18, '#1d1a15', {a: 'right', f: serif}); age(w, h, 40, .4); c.restore();
+    [w, h] = cell('note', '#cdc7b2'); T_('お 知 ら せ', w / 2, 50, 34, '#7c1c14', {f: serif}); ['長らくご利用いただきました', '研沢駅は　三月三十一日', 'をもちまして営業を終了', 'いたしました。', '', '列車は　まいりません。', '', '待合室は　バスをお待ちの', '方のため　開けてあります。'].forEach((s, i) => T_(s, 16, 92 + i * 26, 17, '#1d1a15', {a: 'left', f: serif})); T_('研沢駅長', w - 20, 340, 18, '#1d1a15', {a: 'right', f: serif}); age(w, h, 40, .4); c.restore();
     [w, h] = cell('po1', '#6f93a0'); let q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#9fb4b0'); q.addColorStop(.55, '#c8b48e'); q.addColorStop(1, '#4f6351'); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#5b7377'; c.beginPath(); c.moveTo(0, 170); c.lineTo(62, 96); c.lineTo(100, 138); c.lineTo(148, 78); c.lineTo(200, 160); c.lineTo(200, 220); c.lineTo(0, 220); c.fill(); c.fillStyle = '#47594a'; c.fillRect(0, 200, w, 90); T_('山の湯へ', w / 2, 58, 40, '#f0ead6', {f: serif}); T_('北牧温泉', w / 2, 262, 28, '#eee6cc', {f: serif}); age(w, h, 50, .4); c.restore();
-    [w, h] = cell('po2', '#b9ae93'); c.fillStyle = '#8f2c20'; c.fillRect(0, 0, w, 66); T_('踏切注意', w / 2, 48, 42, '#e8dfc6'); T_('とまれ', w / 2, 140, 52, '#1c1813'); T_('み　よ', w / 2, 200, 52, '#1c1813'); T_('石切場駅', w / 2, 264, 22, '#1c1813'); age(w, h, 50, .45); c.restore();
+    [w, h] = cell('po2', '#b9ae93'); c.fillStyle = '#8f2c20'; c.fillRect(0, 0, w, 66); T_('踏切注意', w / 2, 48, 42, '#e8dfc6'); T_('とまれ', w / 2, 140, 52, '#1c1813'); T_('み　よ', w / 2, 200, 52, '#1c1813'); T_('研沢駅', w / 2, 264, 22, '#1c1813'); age(w, h, 50, .45); c.restore();
     [w, h] = cell('tick', '#6d5638'); for (let i = 0; i < 70; i++) { c.fillStyle = K(30, 20, 10, .05 + rnd() * .15); c.fillRect(0, rnd() * h, w, 1 + rnd() * 2); } for (const x of [22, 196]) { c.fillStyle = '#0c0f10'; c.fillRect(x, 60, 150, 140); c.fillStyle = '#9a9a86'; c.fillRect(x + 4, 64, 142, 92); c.strokeStyle = '#4d3b25'; c.lineWidth = 9; c.strokeRect(x, 60, 150, 140); c.beginPath(); c.moveTo(x + 75, 60); c.lineTo(x + 75, 160); c.stroke(); } c.fillStyle = '#4a3822'; c.fillRect(0, 206, w, 16); T_('きっぷうりば', w / 2, 44, 30, '#e2d9bf'); c.fillStyle = '#d9d3bd'; c.fillRect(214, 100, 114, 46); T_('閉鎖中', 271, 133, 30, '#8a2018'); age(w, h, 50, .4); c.restore();
-    [w, h] = cell('stop', '#c8a320'); T_('とまれ', w / 2, 62, 38, '#14110c'); T_('みよ', w / 2, 112, 38, '#14110c'); c.fillStyle = '#14110c'; c.fillRect(0, 138, w, 6); T_('石切場踏切', w / 2, 164, 20, '#14110c'); age(w, h, 30, .5); c.restore();
+    [w, h] = cell('stop', '#c8a320'); T_('とまれ', w / 2, 62, 38, '#14110c'); T_('みよ', w / 2, 112, 38, '#14110c'); c.fillStyle = '#14110c'; c.fillRect(0, 138, w, 6); T_('研沢踏切', w / 2, 164, 20, '#14110c'); age(w, h, 30, .5); c.restore();
     [w, h] = cell('zeb', '#c2a01f'); c.fillStyle = '#17140f'; for (let i = -4; i < 8; i++) { c.beginPath(); c.moveTo(i * 44, h); c.lineTo(i * 44 + 22, h); c.lineTo(i * 44 + 22 + h * .7, 0); c.lineTo(i * 44 + h * .7, 0); c.fill(); } age(w, h, 40, .4); c.restore();
     [w, h] = cell('post', '#8d2418'); T_('〒', w / 2, 66, 62, '#ddd2b8'); T_('郵便', w / 2, 120, 38, '#ddd2b8', {f: serif}); age(w, h, 30, .4); c.restore();
     [w, h] = cell('bul', '#39463c'); c.strokeStyle = '#54452f'; c.lineWidth = 18; c.strokeRect(0, 0, w, h); for (const [x, y, a, b, col] of [[28, 30, 92, 126, '#c9c4b0'], [132, 26, 120, 86, '#b7a98a'], [140, 124, 70, 104, '#a8b0a4'], [268, 34, 104, 142, '#cfc9b6'], [34, 170, 86, 66, '#bfae92'], [226, 188, 120, 56, '#c5bfaa']]) { c.save(); c.translate(x, y); c.rotate((rnd() - .5) * .07); c.fillStyle = col; c.fillRect(0, 0, a, b); c.fillStyle = K(40, 34, 26, .7); for (let k = 12; k < b - 8; k += 9) c.fillRect(8, k, (a - 16) * (.5 + rnd() * .5), 2.4); c.restore(); } age(w, h, 60, .35); c.restore();
-    [w, h] = cell('fare', '#d3cdb8'); T_('普通旅客運賃表', w / 2, 30, 24, '#1a1814'); ['峠下 ４０', '沢口 ８０', '南野沢 １２０', '炭焼沢 ４０', '水神 ８０', '上仁田 １６０'].forEach((s, i) => T_(s, 20 + (i % 3) * 118, 76 + (i / 3 | 0) * 50, 18, '#1a1814', {a: 'left'})); c.strokeStyle = '#555'; c.lineWidth = 2; c.strokeRect(8, 44, w - 16, 112); age(w, h, 40, .35); c.restore();
-    [w, h] = cell('ver', '#d2cbb7'); [...'石切場駅'].forEach((s, i) => T_(s, w / 2, 56 + i * 53, 50, '#17130e', {f: serif})); age(w, h, 60, .5); c.restore();
+    [w, h] = cell('fare', '#d3cdb8'); T_('普通旅客運賃表', w / 2, 30, 24, '#1a1814'); ['岩戸 ４０', '大沢 ８０', '小日向 １２０', '月尾 ４０', '水神 ８０', '上仁田 １６０'].forEach((s, i) => T_(s, 20 + (i % 3) * 118, 76 + (i / 3 | 0) * 50, 18, '#1a1814', {a: 'left'})); c.strokeStyle = '#555'; c.lineWidth = 2; c.strokeRect(8, 44, w - 16, 112); age(w, h, 40, .35); c.restore();
+    [w, h] = cell('ver', '#d2cbb7'); [...'研沢駅'].forEach((s, i) => T_(s, w / 2, 56 + i * 53, 50, '#17130e', {f: serif})); age(w, h, 60, .5); c.restore();
     cell('wht', '#fff'); c.restore();
     [w, h] = cell('cur', '#8d8872'); for (let x = 0; x < w; x += 13) { q = c.createLinearGradient(x, 0, x + 13, 0); q.addColorStop(0, 'rgba(0,0,0,.45)'); q.addColorStop(.5, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(0,0,0,.4)'); c.fillStyle = q; c.fillRect(x, 0, 13, h); } c.restore(); });
 
@@ -3035,7 +3035,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 a=
       HL.forEach((h, i) => { const a = i === 4 ? (tr ? .3 + 1.5 * n : 0) : i === 5 ? n * fl * .5 : .12 + .9 * n; for (let j = 0; j < 3; j++) hk[i * 3 + j] = h[4][j] * a; }); hg.attributes.aK.needsUpdate = true; for (const m of fixedC) m.material.uniforms.uObj.value.z = z; }};
 };
 
-/* ---------- zone: 炭焼沢隧道, a mountain tunnel dug in the thirties of Showa ----------
+/* ---------- zone: 月尾隧道, a mountain tunnel dug in the thirties of Showa ----------
    The mouth is built a little narrower than the bore (thicker lining), which also swallows the guardrail end and the retaining wall. */
 SCN.tunnel = () => {
   const g = new THREE.Group(), LEN = 224, PER = 16, PW = 15, LX = -1.42, LY = 4.28, NL = LEN / PER, PI = Math.PI, Y = PI / 2;
@@ -3227,7 +3227,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);float m=vT.x;if(dot(N,V)<0.
     const dirt = (x, y, w, h, n, a) => { for (let i = 0; i < n; i++) { const l = r() * h * .5; box(`rgba(38,30,20,${r() * a})`, x + r() * w, y + r() * (h - l), 1 + r() * 4, l); } };
     /* plaque: cut letters, lit from above */
     box('#77736a', 0, 0, 1024, 240); for (let i = 0; i < 5200; i++) { const v = 70 + r() * 80; box(`rgba(${v},${v * .97},${v * .89},${.25 * r()})`, r() * 1024, r() * 236, 2 + r() * 7, 1 + r() * 5); } frame('rgba(30,27,22,.75)', 5, 16, 16, 992, 208); frame('rgba(190,184,168,.35)', 2, 20, 20, 984, 200);
-    [...'炭焼沢隧道'].forEach((s, i) => { const x = 122 + i * 178, f = `900 142px ${se}`; tx(s, x + 2, 164, f, 'rgba(190,184,165,.55)'); tx(s, x - 2, 159, f, 'rgba(14,12,9,.9)'); tx(s, x, 161, f, '#25221c'); }); tx('昭和三十一年三月竣功', 985, 207, `bold 24px ${se}`, 'rgba(20,18,14,.85)', 'right'); dirt(0, 0, 1024, 240, 420, .35);
+    [...'月尾隧道'].forEach((s, i) => { const x = 122 + i * 178, f = `900 142px ${se}`; tx(s, x + 2, 164, f, 'rgba(190,184,165,.55)'); tx(s, x - 2, 159, f, 'rgba(14,12,9,.9)'); tx(s, x, 161, f, '#25221c'); }); tx('昭和三十一年三月竣功', 985, 207, `bold 24px ${se}`, 'rgba(20,18,14,.85)', 'right'); dirt(0, 0, 1024, 240, 420, .35);
     for (let i = 0; i < 240; i++) { const y = r() ** 2 * 60; box(`rgba(52,62,24,${r() * .28})`, r() * 1024, i % 2 ? y : 232 - y, 4 + r() * 20, 3 + r() * 5); }
     /* hydrant cabinet */
     box('#8e1a14', 0, 256, 384, 500); frame('#4f0d0a', 8, 10, 266, 364, 480); frame('#4f0d0a', 8, 24, 280, 336, 300); tx('消火栓', 192, 400, `bold 92px ${font}`, '#e8e2d4'); tx('FIRE HYDRANT', 192, 448, 'bold 30px sans-serif', '#e8e2d4'); box('#2a0706', 160, 520, 64, 18); box('#d8d2c2', 40, 600, 304, 120); tx('火災のとき以外', 192, 650, `bold 34px ${font}`, '#7a1612'); tx('手を触れないこと', 192, 696, `bold 32px ${font}`, '#7a1612'); dirt(0, 256, 384, 500, 420, .42);
@@ -3237,7 +3237,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);float m=vT.x;if(dot(N,V)<0.
     box('#e4e2d8', 640, 256, 256, 256); c.beginPath(); c.arc(768, 384, 108, 0, 7); c.strokeStyle = '#b01e1a'; c.lineWidth = 34; c.stroke(); tx('3.8m', 768, 406, 'bold 62px sans-serif', '#1b3f8c'); for (const d of [-1, 1]) { c.beginPath(); c.moveTo(768, 384 + d * 46); c.lineTo(746, 384 + d * 74); c.lineTo(790, 384 + d * 74); c.fill(); } dirt(640, 256, 256, 256, 90, .25);
     /* lights on / name board / bay number */
     box('#e6e4da', 0, 768, 500, 250); frame('#1c1a17', 8, 14, 782, 472, 222); tx('トンネル内', 250, 872, `bold 76px ${font}`, '#191714', 'center', 440); tx('ライト点灯', 250, 970, `bold 82px ${font}`, '#a51c17', 'center', 440); dirt(0, 768, 500, 250, 220, .3);
-    box('#1d4c97', 512, 768, 512, 200); frame('#e8ebe8', 6, 524, 780, 488, 176); tx('炭焼沢隧道', 768, 858, `bold 74px ${font}`, '#eef0ec', 'center', 440); tx('延長 224m', 768, 930, `bold 48px ${font}`, '#eef0ec'); dirt(512, 768, 512, 200, 180, .28);
+    box('#1d4c97', 512, 768, 512, 200); frame('#e8ebe8', 6, 524, 780, 488, 176); tx('月尾隧道', 768, 858, `bold 74px ${font}`, '#eef0ec', 'center', 440); tx('延長 224m', 768, 930, `bold 48px ${font}`, '#eef0ec'); dirt(512, 768, 512, 200, 180, .28);
     for (let i = 0; i < 20; i++) { const x = 640 + i % 5 * 76, y = 540 + (i / 5 | 0) * 54; box('#b9b4a4', x, y, 72, 50); tx(String(i + 1), x + 36, y + 39, 'bold 40px sans-serif', '#1a1815'); dirt(x, y, 72, 50, 26, .45); } });
   const wx = y => CX - half(A, y), signEm = {value: 0};
   { const uvR = (G, [x, y, w, h]) => { const u = G.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (x + u.getX(i) * w) / 1024, 1 - (y + (1 - u.getY(i)) * h) / 1024); return G; }, pln = (w, h, r) => uvR(new THREE.PlaneGeometry(w, h), r), W1 = 0xffffff, NM = [0, 0, 1024, 240];
@@ -3642,7 +3642,7 @@ const cardLoad = () => { for (let i = 1; i < 5; i++) if (!cardT[i]) { const im =
 const cardSet = n => { if (!papT || n === papN || !papT.image) return; if (n && !(cardT[n] && cardT[n].complete && cardT[n].naturalWidth)) return; papN = n; papO.then(im => { if (n !== papN) return; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 2048, 1024); if (n) g.drawImage(cardT[n], 1280, 0, 768, 512); papT.image = c; papT.needsUpdate = true; }); };
 
 const pC = pass(SUMU + SUMF(META.pano, 'p') + SUMF(META.pano, 's') + PALE + `
-uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec2 uAtkS;uniform vec2 uTan;uniform sampler2D tHand;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
+uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec2 uAtkS;uniform vec2 uTan;uniform sampler2D tHand;uniform float uSpd,uHaze;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
 float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 EYE=vec3(.37,1.16,.06);
@@ -3676,13 +3676,20 @@ ${HANDF}void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
    float wet=uRain*smoothstep(0.,2.0,since);bd=beads(q,.62,wet,0.);vec3 rn=runs(q,uRain*smoothstep(1.2,2.6,since));bd+=rn;film=.10*uRain*smoothstep(.0,.25,since)*smoothstep(.9,.25,since);
   }else{vec2 q=vec2(az*.8,el);bd=beads(q*1.1,.5,uRain,3.)+runs(q*vec2(1.2,1.),uRain);}
   off=-bd.xy*vec2(1./uAsp,1.)*.055/uTan.y;film+=bd.z*.06;}
- vec2 ou=clamp(vUv+off,.002,.998);vec3 o=texture2D(tO,ou).rgb;if(film>0.&&length(off)<.001)o=mix(o,(texture2D(tO,ou+vec2(.006,0.)).rgb+texture2D(tO,ou-vec2(.006,0.)).rgb+texture2D(tO,ou+vec2(0.,.012)).rgb)/3.,min(1.,film*8.));
+ /* v1.9.8 heat shimmer over the far road on a summer afternoon */
+ if(uHaze>0.&&d.z<0.){float hz=smoothstep(-.075,-.03,d.y)*smoothstep(.006,-.010,d.y);if(hz>0.)off+=vec2(ns(vec2(vUv.x*55.,vUv.y*140.-uTime*2.1))-.5,(ns(vec2(vUv.x*38.+7.,vUv.y*95.-uTime*1.6))-.5)*.6)*hz*uHaze*.0026;}
+ vec2 ou=clamp(vUv+off,.002,.998);vec3 o=texture2D(tO,ou).rgb;
+ /* v1.9.8 at speed the world outside smears along lines from the point the car is heading for */
+ if(uSpd>.02&&c.a<.99){vec3 fo=vec3(0.,0.,-1.)*uBas;fo*=sign(-fo.z+1e-4);vec2 fe=fo.xy/max(-fo.z,.08)/uTan*.5+.5;vec2 dv=(vUv-fe);float mk=smoothstep(.18,.70,length(dv*vec2(uAsp,1.)))*uSpd*.011;if(mk>.0004){vec2 st=dv*mk;o=(o+texture2D(tO,clamp(ou-st*.34,.002,.998)).rgb+texture2D(tO,clamp(ou-st*.67,.002,.998)).rgb+texture2D(tO,clamp(ou-st,.002,.998)).rgb)*.25;}}if(film>0.&&length(off)<.001)o=mix(o,(texture2D(tO,ou+vec2(.006,0.)).rgb+texture2D(tO,ou-vec2(.006,0.)).rgb+texture2D(tO,ou+vec2(0.,.012)).rgb)/3.,min(1.,film*8.));
  if(uHand>0.&&d.z>0.&&c.a<.98){float m=hands(EYE,d);o=mix(o,amb*1.05+cd*w1.z*.09+cl*(w2.x+w2.z)*.45+o*.35,m*.80);}
  if(uCold>0.&&d.z<0.&&c.a<.98){/* the windscreen mists over from its lower corners, in July */
   float t=dot(vec3(0.,1.20,-.66)-EYE,vec3(0.,.826,-.563))/dot(d,vec3(0.,.826,-.563));vec3 p=EYE+d*t-vec3(0.,1.20,-.66);vec2 g=vec2(p.x,dot(p,vec3(0.,.563,.826)));
   float n=ns(g*vec2(7.,9.))*.55+ns(g*vec2(19.,23.))*.28+ns(g*61.)*.17;float lv=-.44+uCold*(.12+.24*smoothstep(.20,.74,abs(g.x)));float k=smoothstep(lv+.10,lv-.08,g.y+(n-.5)*.16)*step(.0,t)*smoothstep(.86,.78,abs(g.x))*(.60+.40*n);
   vec3 bl=(texture2D(tO,ou+vec2(.012,.004)).rgb+texture2D(tO,ou-vec2(.011,.006)).rgb+texture2D(tO,ou+vec2(-.005,.016)).rgb)/3.;o=mix(o,bl*.55+amb*.34+cl*(w2.x+w2.y)*.25+cd*w1.z*.02,k*.62*min(1.,uCold*1.6));}
  vec3 col=c.rgb+(1.-c.a)*o*.90;
+ /* v1.9.8 the dashboard (and at night the lit meters) faintly mirrored in the windscreen */
+ float gm=0.;if(d.z<0.&&c.a<.98){vec3 nw=vec3(0.,.826,-.563);vec3 r=reflect(d,nw);if(r.y<-.05){float raz=atan(r.x,-r.z),rel=asin(clamp(r.y,-1.,1.));vec2 ru=vec2(raz/6.2831853+.5,((rel/3.14159265+.5)*3072.-200.)/2450.);ru.y=clamp(ru.y,.001,.999);
+  float fr=.035+.45*pow(1.-abs(dot(d,nw)),5.);vec3 rf=pL(ru).rgb;col+=rf*fr*(1.-c.a)*1.15;}gm=(1.-c.a);}
  vec2 q;
  if(rect(d,vec3(0.,1.33,-.545)+.0036*vec3(.29552,0.,.95534),vec3(.95534,0.,-.29552),vec3(0,1,0),vec2(.1285,.0335),q)){vec2 a=abs(q)*vec2(.1285,.0335);vec2 k=a-vec2(.1285,.0335)+.011;float sd=length(max(k,0.))+min(max(k.x,k.y),0.)-.011;float m=1.-smoothstep(-.0006,.0004,sd);vec3 r=texture2D(tM,vec2(.5-q.x*.5,.5+q.y*.5)).rgb*vec3(.86,.90,.89)*uMirB;r+=c.rgb*.10;r*=.80+.20*smoothstep(-.0005,-.0035,sd);col=mix(col,r,m);}
  for(int i=0;i<2;i++){/* fender mirrors: the road behind, from the rear-view camera's picture (convex, so a little wider) */
@@ -3702,28 +3709,40 @@ ${HANDF}void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
    float k=smoothstep(.30,.80,f)*.80+pow(th,3.)*.34*smoothstep(.30,.62,f)+pow(t2,5.)*.10*f;k*=exp(-rr*1.15)*smoothstep(0.,.14,q1)*pow(1.-q1,1.35)*uBrt;
    vec3 li=amb*.80+cs*w1.x*.07+cl*(w2.x+w2.y+w2.z)*.62+cd*w1.z*.040;k=min(k*1.5,1.);col=col*(1.-.30*k)+li*k*1.15;}}}
  if(uAtk.z>0.){vec3 l=d*uAtkB;if(l.z<0.){vec2 a=l.xy/(-l.z*uAtk.x*vec2(1.5,1.));vec2 e2=smoothstep(vec2(1.),vec2(.90,.93),abs(a));if(abs(a.x)<1.&&abs(a.y)<1.){vec4 t=texture2D(tAtk,(clamp(a*.5+.5,.002,.998)+uAtkS)*vec2(.25,.5))*e2.x*e2.y;vec3 q=t.rgb/max(t.a,.004);vec3 aq=pow(q,vec3(2.2))*uAtk.y;aq/=1.+1.6*max(aq.r,max(aq.g,aq.b));col=col*(1.-t.a)+aq*t.a;}}}
- gl_FragColor=vec4(max(col,0.),1.);}`, Object.assign({tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkS: {value: new THREE.Vector2()}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
+ gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkS: {value: new THREE.Vector2()}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
-const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight;uniform vec2 uRes;varying vec2 vUv;
+const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight;uniform vec2 uRes;uniform vec3 uSunS;varying vec2 vUv;
+float vh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233))+uTime)*43758.5453);}
 vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
-void main(){vec2 p=vUv-.5;vec3 c=texture2D(t,vUv).rgb;
+void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=c4.a;
+ /* v1.9.8 a little colour fringing toward the edges, as through any lens */
+ {vec2 co=p*dot(p,p)*.0065;c.r=texture2D(t,vUv-co).r;c.b=texture2D(t,vUv+co).b;}
  if(uPer>0.){/* degrees away from where he is looking; the field is a little wider than it is high */
   vec2 q=(vUv*2.-1.)*uTan;float ec=degrees(atan(length(q*vec2(.92,1.08))));vec3 vd=normalize(uBas*vec3((vUv*2.-1.)*uTan,-1.));vec2 ma=abs(degrees(vec2(atan(-vd.x,-vd.z),asin(vd.y))-uMirA))/vec2(13.,4.4);ma*=ma;ma*=ma;float mk=1.-smoothstep(.7,1.5,ma.x+ma.y);
   float k=mix(.52*smoothstep(20.,50.,ec),.60*smoothstep(15.,44.,ec),mk)*uPer;
   if(k>.001){float r=k*11.*uRes.y/1080.;float a0=hs(vUv*uRes)*6.2832;vec3 s=c;for(int i=0;i<12;i++){float f=float(i)+.5,a=f*2.39996+a0;s+=texture2D(t,vUv+vec2(cos(a),sin(a))*sqrt(f/12.)*r/uRes).rgb;}s/=13.;
    s=mix(s,texture2D(e0,vUv).rgb,smoothstep(.42,.95,k)*.90);float g=dot(s,vec3(.2126,.7152,.0722));c=mix(s,vec3(g),.16*k);}}
- c+=texture2D(b0,vUv).rgb*.22+texture2D(b1,vUv).rgb*.26;c*=uExp;float v=dot(p,p);c*=1.-.75*v;
+ vec3 B0=texture2D(b0,vUv).rgb,B1=texture2D(b1,vUv).rgb;c+=B0*.22+B1*.26;
+ /* v1.9.8 the late sun through the trees: shafts of light toward it */
+ if(uSunS.z>0.){vec2 dl=(uSunS.xy-vUv)*(1./18.);vec2 u=vUv;float dc=1.;vec3 gr=vec3(0.);for(int i=0;i<18;i++){u+=dl;gr+=texture2D(b0,clamp(u,.001,.999)).rgb*dc;dc*=.90;}c+=gr*(uSunS.z*.075);}
+ /* dirt and smears on the windscreen catch the light: low sun by day, headlights at night */
+ if(gm>.01){vec3 vd=normalize(uBas*vec3((vUv*2.-1.)*uTan,-1.));vec2 g=vec2(atan(vd.x,-vd.z),vd.y);float du=smoothstep(.88,.99,vn(g*340.))*.30+smoothstep(.55,.9,vn(g*vec2(22.,70.)+3.))*.30+.10;c+=(B1*1.25+B0*.40)*du*gm*.45;}
+ /* bright lamps at night streak sideways a little */
+ if(uNight>.2){vec3 sk=vec3(0.);for(int i=1;i<7;i++){float o=float(i)*.016;sk+=(texture2D(b1,vUv+vec2(o,0.)).rgb+texture2D(b1,vUv-vec2(o,0.)).rgb)*(1.-float(i)/7.);}c+=sk*.030*uNight;}
+ c*=uExp;float v=dot(p,p);c*=1.-.75*v;
  float l=dot(c,vec3(.2126,.7152,.0722));float sh=exp(-l*7.);c=mix(c,vec3(l),.10);c*=mix(vec3(1.),mix(vec3(1.02,.99,.98),vec3(.86,1.02,1.08),uNight),sh*.8);
- c=aces(c*1.25);c=pow(c,vec3(1./2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}});
-let RW = 4, RH = 4;
+ c=aces(c*1.25);c=pow(c,vec3(1./2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
+let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
   signClash(); cam.updateMatrixWorld();
   U.uCam.value.copy(mcam.position); R.setRenderTarget(rtMO); R.render(S, mcam); pM.run(rtM); pC.u.uMP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse);
   U.uCam.value.copy(cam.position); R.setRenderTarget(rtOut); R.render(S, cam);
   pC.u.uBas.value.setFromMatrix4(cam.matrixWorld); const t = Math.tan(cam.fov * Math.PI / 360); pC.u.uTan.value.set(t * cam.aspect, t); pC.run(rtC);
+  { const v = SUN_V.copy(U.uSunD.value).transformDirection(cam.matrixWorldInverse), c = U.uSunC.value, L = c.r * .3 + c.g * .6 + c.b * .1; let k = 0;
+    if (v.z < -.05) { const x = v.x / -v.z / (t * cam.aspect), y = v.y / -v.z / t; k = Math.min(1, L / 2.2) * Math.max(0, 1 - Math.max(Math.abs(x), Math.abs(y)) / 1.6); pF.u.uSunS.value.set(.5 + .5 * x, .5 + .5 * y, k); } pF.u.uSunS.value.z = k; }
   const blur = (a, b, w, h) => { for (let i = 0; i < 2; i++) { pBlur.u.t.value = a.texture; pBlur.u.px.value.set(1 / w, 0); pBlur.run(b); pBlur.u.t.value = b.texture; pBlur.u.px.value.set(0, 1 / h); pBlur.run(a); } };
   pDown.u.t.value = rtC.texture; pDown.u.px.value.set(1 / RW, 1 / RH); pDown.u.th.value = .55 / pF.u.uExp.value; pDown.run(rtB[1]); blur(rtB[1], rtB[0], RW >> 2, RH >> 2);
   pDown.u.t.value = rtB[1].texture; pDown.u.px.value.set(4 / RW, 4 / RH); pDown.u.th.value = 0; pDown.run(rtB[3]); blur(rtB[3], rtB[2], RW >> 4, RH >> 4);
@@ -3793,13 +3812,13 @@ const TALE = {
       ['お母さんは、この町の方ですか', '町の診療所で看護婦をしてました。口うるさい人で', 'ええ。いまも元気で、夕飯を作って待ってます'],
       ['民宿の夕飯、間に合いますか', '遅くなるって電話したら、おにぎりを残してくれるそうです', '民宿？ いえ、今夜は泊まりませんよ']],
       done: '民宿の玄関に、桔梗を挿した花瓶が見えた', freed: '霊園のいちばん新しい石に、桔梗が一輪。そこだけ濡れていた'},
-    danchi: {say: '南団地の、三号棟までお願いします', bye: 'あ、うちの明かり。消し忘れてました。ここで', t: [
+    danchi: {say: '小桑原団地の、三号棟までお願いします', bye: 'あ、うちの明かり。消し忘れてました。ここで', t: [
       ['三号棟は、どの辺りでしたか', '入って右です。四階なんですけど、階段がつらくて'],
       ['エレベーターは、無いんですか', '無いんです。荷物が多い日は、二回に分けて上がります'],
       ['団地の夜は、静かでしょう', '下の階のピアノが聞こえるんです。下手だけど、好きで', 'うちは一階なので、表の車の音が少し'],
       ['明かりのついてる部屋、減りましたね', 'うちの階段は、もう三軒だけです', 'エレベーターの前の電球も、切れたままなんです']],
       done: '四階の窓の明かりは、走り出してから消えた', freed: '三号棟の四階は、去年の春からずっと空き部屋だという'},
-    school: {say: '炭焼沢の、分校まで行けますか', bye: '門の前でいいです。助かりました', t: [
+    school: {say: '月尾の、分校まで行けますか', bye: '門の前でいいです。助かりました', t: [
       ['分校、まだやってるんですか', '今は集会所なんです。会合の鍵当番で'],
       ['分校の、ご出身ですか', '最後の卒業生です。同級生は、二人だけでした'],
       ['校庭の桜、まだありますか', 'あります。毛虫がひどくて、今年は誰も近づきません', 'さあ……。あの学校には、入ったことがなくて'],
@@ -3811,13 +3830,13 @@ const TALE = {
       ['面会は、まだ間に合いますか', '裏口から入れてもらえるんです。看護婦さんが同級生で', '面会？ いえ、診てもらうのは私ですけど'],
       ['お見舞いも、続くと大変でしょう', 'ええ。でも、顔を見ると安心するので', 'ええ。父は話し好きなので、帰してくれなくて']],
       done: '診療所の二階の窓で、誰かが手を振っていた', freed: '診療所の入院の名簿に、その名字の人はいなかった'},
-    shop: {say: '沢口の、商店の前までお願いします', bye: 'シャッター、半分開いてる。よかった、ここで', t: [
+    shop: {say: '大沢の、商店の前までお願いします', bye: 'シャッター、半分開いてる。よかった、ここで', t: [
       ['お買い物ですか', '実家なんです、あの店。棚卸しの手伝いに呼ばれて'],
       ['お店は、長いんですか', '祖父の代からです。最近は、電池と洗剤ばかり売れて'],
       ['跡は、継がれるんですか', '兄が継ぎました。私は口を出すだけです', 'どうでしょう。お店の人とは、話したこともなくて'],
       ['棚卸しは、何時までかかるんです', '毎年、日付が変わります。アイスが出るので頑張れます', '棚卸し？ 電球を一つ、買うだけですよ']],
       done: '店の奥で、数を読み上げる声がしていた', freed: 'あの店の二階は、物置だという。女の人が住んでいたことはない'},
-    house: {say: '沢口の、神戸さんのお宅まで', bye: '門の明かり、つけてくれてる。ここで大丈夫です', t: [
+    house: {say: '大沢の、神戸さんのお宅まで', bye: '門の明かり、つけてくれてる。ここで大丈夫です', t: [
       ['神戸さんの、お身内ですか', '友達の家なんです。赤ちゃんが生まれて、お祝いに'],
       ['それは、おめでたいですね', '女の子です。もう、首が据わったそうですよ'],
       ['お祝いは、何を', 'よだれ掛けを縫ったんです。不器用なので、曲がってます', 'お酒です。息子さんが、飲めるようになったらって'],
@@ -3843,13 +3862,13 @@ const TALE = {
       ['お父さん、この町の方でしたか', 'バスの運転手でした。この道を三十年', 'ええ。昨日も電話で、暑い暑いと言ってました'],
       ['石屋さん、待っててくれますかね', 'せっかちな人なんで、もう線香をあげてるかもしれません', 'いえ、誰とも約束はしていませんよ']],
       done: '軽トラの横で、二人が頭を下げ合っていた', freed: '霊園の隅に、掘り返されたままの区画が一つあった'},
-    danchi: {say: '南団地の三号棟まで。……遅くなってしまって', bye: 'ああ、ベランダで手を振ってる。ここで結構です', t: [
+    danchi: {say: '小桑原団地の三号棟まで。……遅くなってしまって', bye: 'ああ、ベランダで手を振ってる。ここで結構です', t: [
       ['お宅は、三号棟ですか', '単身赴任でしてね。月に二度だけ帰るんです'],
       ['お子さん、楽しみにしてるでしょう', '下の子がまだ五つで。起きててくれるといいんですが'],
       ['お土産は、何か', '駅で買った饅頭です。毎回同じで、怒られるんですよ', '毎日のことなので。土産なんて、買いませんよ'],
       ['お電話は、されましたか', '駅から。カレーを温めておくそうです', '一人暮らしなので。かける相手がいないんです']],
       done: '四階のベランダから、小さい手が振られていた', freed: '三号棟の郵便受けは、テープで全部ふさがれていた'},
-    school: {say: '炭焼沢の分校まで。場所、わかりますか', bye: 'もう始まってるな。笑い声がする。ここで', t: [
+    school: {say: '月尾の分校まで。場所、わかりますか', bye: 'もう始まってるな。笑い声がする。ここで', t: [
       ['分校に、何のご用で', '同窓会です。集まるのは四人だけですが'],
       ['何年ぶりですか', '三十年です。担任がまだ元気で、それが一番怖い'],
       ['皆さん、お変わりないでしょう', '頭が寂しくなったのが、私だけじゃないといいんですが', '先週も、みんなで集まったばかりですから'],
@@ -3861,13 +3880,13 @@ const TALE = {
       ['どんな薬ですか', '胃薬です。自分でも飲んでます', '薬は、どうも苦手でして。詳しくないんです'],
       ['先生は、厳しい方ですか', '数字には厳しいです。でも、最後にお茶が出ます', '昼間、長話をしてきたところです。もう用は済みました']],
       done: '先生が、玄関先で名刺を団扇の代わりにしていた', freed: '診療所の先生は、昨夜は早く寝たという。約束も無かった'},
-    shop: {say: '沢口の商店の前まで。近くて、すみません', bye: 'ああ、待たせてしまったな。ここで', t: [
+    shop: {say: '大沢の商店の前まで。近くて、すみません', bye: 'ああ、待たせてしまったな。ここで', t: [
       ['お店に、ご用ですか', '店の前で、迎えの車と待ち合わせなんです。釣りの'],
       ['こんな時間から、釣りですか', '夜明け前に峠を越えるんです。鮎です'],
       ['釣れますか、今年は', '去年は二匹です。家族には、買って帰りました', '釣りはしないんです。生き物が、どうも'],
       ['お仲間は、何人で', '三人です。全員、下手です', '一人ですよ。待っている人は、いません']],
       done: '店の前の軽ワゴンに、竿が三本見えた', freed: '店の前には、朝まで車は来なかったという'},
-    house: {say: '沢口の、神戸様のお宅まで', bye: '奥さんが出てきましたね。ここで結構です', t: [
+    house: {say: '大沢の、神戸様のお宅まで', bye: '奥さんが出てきましたね。ここで結構です', t: [
       ['お仕事ですか', '将棋なんです。神戸さんと、月に一度'],
       ['どちらが、お強いんですか', '向こうです。八年やって、勝ったのは二回です'],
       ['今夜は、勝てそうですか', '駅で本を読んできました。……付け焼き刃です', '駒の動かし方も、知らないんです'],
@@ -3893,13 +3912,13 @@ const TALE = {
       ['宿題は、終わったかい', '夏休み、まだ始まったばかりですよ', '家が遠いんで、電車で二時間。その間にやります'],
       ['家の人が、心配してるだろう', '母が門の前で待ってると思います', '犬が待ってるんで。すごい懐いてて']],
       done: '懐中電灯の丸い光が、二つ並んで揺れていった', freed: '霊園の新しい石の前に、よく冷えたラムネが置いてあった'},
-    danchi: {say: '南団地の三号棟まで。急いでもらえますか', bye: '窓から顔出してる、危ないな。ここで大丈夫です！', t: [
+    danchi: {say: '小桑原団地の三号棟まで。急いでもらえますか', bye: '窓から顔出してる、危ないな。ここで大丈夫です！', t: [
       ['何か、急ぎかい', '弟が一人で留守番してるんです。母が夜勤で'],
       ['弟さんは、いくつだい', '六つです。もう泣いてるかも'],
       ['夕飯は、どうするんだい', '焼きそばです。僕が作れるの、それだけなんで', '母が作って待ってます。今日は休みなんで'],
       ['偉いな、お兄ちゃんだ', 'そんなことないです。……でも、急ぎます', 'え、僕、一人っ子ですよ']],
       done: '階段を駆け上がる足音が、四階まで続いた', freed: '三号棟の壁に、古い煤の跡が残っている'},
-    school: {say: '炭焼沢の分校まで、お願いします', bye: 'あの自転車、友達のです。ここで！', t: [
+    school: {say: '月尾の分校まで、お願いします', bye: 'あの自転車、友達のです。ここで！', t: [
       ['分校、もう授業はないだろう', '裏の林に、カブトムシの罠を仕掛けたんです'],
       ['虫は、捕れるかい', '去年は十二匹。……売ってないですよ'],
       ['林は、足もとが危ないよ', '友達と二人なんで。懐中電灯も持ってます', '虫、触れないんです。見るのも駄目で'],
@@ -3911,13 +3930,13 @@ const TALE = {
       ['帰りは、どうするんだい', '叔父さんが軽トラで来ます。荷台は僕です', '今夜は僕が入院なんで、帰らないです'],
       ['おじいさんと、仲がいいんだね', '将棋の相手なんです。わざと負けると怒ります', 'じいちゃん、僕が生まれる前の人なんで、よく知らなくて']],
       done: '窓の向こうで、年寄りが大きく手を振っていた', freed: '診療所に、昨夜の検査は入っていなかった'},
-    shop: {say: '沢口の店の前まで、お願いします', bye: '自販機のとこ、友達いる。ここでいいです', t: [
+    shop: {say: '大沢の店の前まで、お願いします', bye: '自販機のとこ、友達いる。ここでいいです', t: [
       ['お使いかい', '友達と花火なんです。店のおばちゃんが、場所貸してくれて'],
       ['花火は、何を買ったんだい', '線香花火ばっかりです。金なくて'],
       ['火の始末は、気をつけなよ', 'バケツ二つ用意してます。おばちゃんがうるさいんで', '火は使わないですよ。泳ぐだけなんで'],
       ['何人、集まるんだい', '四人です。一人は絶対遅れてきます', '僕だけです。友達とか、この辺にいないんで']],
       done: '店の脇で、小さな火が四つ、しゃがんでいた', freed: '店の前のバケツに、花火が一本。水を吸って、先だけ黒かった'},
-    house: {say: '沢口の、神戸の家までお願いします', bye: 'ばあちゃん、門のとこ出てる。ここで。ありがとうございました', t: [
+    house: {say: '大沢の、神戸の家までお願いします', bye: 'ばあちゃん、門のとこ出てる。ここで。ありがとうございました', t: [
       ['神戸さんの、お孫さんかい', 'はい。夏休みは、いつもばあちゃんちです'],
       ['町から来たのかい', '高崎です。電車とバスで、三時間かかりました'],
       ['何日くらい、いるんだい', '盆までです。畑の手伝い、させられます', 'ずっとこの村なんで、出たことないです'],
@@ -3943,7 +3962,7 @@ const TALE = {
       ['お帰りは、どうされます', '隣の民宿の人が送ってくれるの。いつもそう', '主人が車で迎えに来るの。せっかちでね'],
       ['長く、お参りされるんですか', '愚痴を言うだけだから、十分もあれば', 'お参り？ いいえ、縫い物を届けるだけよ']],
       done: '民宿の人が、門の前で手を貸していた', freed: '霊園の古い石に、夫婦の名前が二つ。朱の色は、もう両方とも消えていた'},
-    danchi: {say: '南団地の、三号棟まで。孫の家なの', bye: 'ほら、あの窓。カーテンから覗いてる。ここでいいわ', t: [
+    danchi: {say: '小桑原団地の、三号棟まで。孫の家なの', bye: 'ほら、あの窓。カーテンから覗いてる。ここでいいわ', t: [
       ['お孫さん、夏休みですか', '今日からね。西瓜を切る約束なの'],
       ['お孫さんは、おいくつで', '八つ。九九が言えるのよ、七の段以外'],
       ['階段、大丈夫ですか', '四階までね、途中で二回休むの。休むとお茶が出るのよ', '孫がおぶってくれるの。もう大学生だから'],
@@ -3961,13 +3980,13 @@ const TALE = {
       ['先生とは、長いんですか', '先生のおむつを替えたこともあるの。言うと怒るわ', 'この春に来た若い人でしょう。まだ、会ったことがないの'],
       ['帰りも、お呼びくださいね', '帰りは先生が送ってくれるの。薬より、それが目当て', '薬なんて、生まれてこのかた飲んだことがないのよ']],
       done: '先生が、白衣のまま門まで迎えに出ていた', freed: '診療所の薬の棚に、三年前の日付の袋が一つ残っている'},
-    shop: {say: '沢口の、お店の前までね', bye: 'まあ、まだ開けて待ってくれてる。ここでいいわ', t: [
+    shop: {say: '大沢の、お店の前までね', bye: 'まあ、まだ開けて待ってくれてる。ここでいいわ', t: [
       ['お買い物ですか', '味噌を買い忘れたの。明日の朝のおみおつけ、どうするのって話よ'],
       ['明日でも、よかったんじゃないですか', '主人がね、朝は味噌汁がないと口をきかないの'],
       ['お店は、まだ開いてますか', '電話したら、裏から出してくれるって', '閉まっていても平気よ。私の店だもの'],
       ['ご主人、幸せですね', '五十年、一度も褒めないのよ。腹が立つでしょう', '一人分だから、味噌も減らなくてねえ']],
       done: '店の戸口で、味噌の包みを抱えて話し込んでいた', freed: '店の帳面に、味噌の掛け売りが一つ。日付は三年前のままだった'},
-    house: {say: '沢口の、神戸の家までお願いしますよ', bye: '門を開けてくれてあるわ。ここで降ろしてちょうだい', t: [
+    house: {say: '大沢の、神戸の家までお願いしますよ', bye: '門を開けてくれてあるわ。ここで降ろしてちょうだい', t: [
       ['ご自宅ですか', '妹の家なの。梅を漬けたから、届けにね'],
       ['妹さんとは、よく会われるんですか', '毎週よ。喧嘩しに行ってるようなものね'],
       ['梅は、今年はどうでした', '大きいのが採れたの。でも、塩を間違えてね', 'うちには梅の木が無いのよ。毎年、妹に貰うの'],
@@ -3986,20 +4005,20 @@ const TALE = {
       ['足場は、大丈夫ですか', '川っぺりだからな。命綱は必ずつける'],
       ['盆踊り、踊られますか', '踊らんよ。終わった後の一杯だけだ', '盆踊りは、もう何年もやってねえだろ'],
       ['昔からの、大工さんですか', '親父の代からさ。鳥居も、うちで塗ったんだ', 'いや、畑だよ。大工仕事は、からっきしでな']],
-      done: 'しばらく、木槌の音が聞こえていた', freed: '渡瀬橋の銘板に、工事で亡くなった人の名が五つ刻まれている'},
+      done: 'しばらく、木槌の音が聞こえていた', freed: '下千原橋の銘板に、工事で亡くなった人の名が五つ刻まれている'},
     grave: {say: '霊園まで。石の据え付けが残っててな', bye: '軽トラが停めてあるだろ。あそこでいい', t: [
       ['石屋さんですか', 'ああ。涼しくなってからやらんと、石が焼けてて触れん'],
       ['何基くらい、建てましたか', '数えたことはねえが、この霊園の半分はうちだな'],
       ['石は、長持ちするでしょう', '人よりはな。名前の方が、先に消えるよ', 'さあな。石のことは、さっぱりだ'],
       ['霊園の仕事は、怖くないですか', '酔っ払いの方が、よっぽど怖いさ', '霊園に行くのは、今日が初めてだよ']],
       done: '霊園の隅で、発電機の灯りが点いた', freed: '霊園に、名前の無い新しい石が一つ。日付だけが、昨夜だった'},
-    danchi: {say: '南団地の三号棟。水が漏れてるって呼ばれてな', bye: '管理人が手を振ってるな。ここだ、ここ', t: [
+    danchi: {say: '小桑原団地の三号棟。水が漏れてるって呼ばれてな', bye: '管理人が手を振ってるな。ここだ、ここ', t: [
       ['水道屋さんですか', '水道も電気もやるよ。三階の天井から水だとさ'],
       ['休みなしで、大変ですね', '水ってのは、休みの前に漏れるって決まってるんだ'],
       ['古い建物ですからね', '配管がもう寿命だ。だましだましだよ', '去年建ったばかりだろ、あそこは'],
       ['すぐ、直りそうですか', '元栓さえ閉まりゃな。まあ、三十分だ', '何がだ。俺は、寝に帰るだけだよ']],
       done: '三号棟の三階で、懐中電灯が天井を照らしていた', freed: '三号棟の四階は、三年前から水道が止めてある'},
-    school: {say: '炭焼沢の分校まで。……わかるだろ、沢の上のとこだ', bye: '鍵当番が来てるな。よし、ここで頼む', t: [
+    school: {say: '月尾の分校まで。……わかるだろ、沢の上のとこだ', bye: '鍵当番が来てるな。よし、ここで頼む', t: [
       ['分校の、修理ですか', '集会所の時計が止まったってんでな。鳴らないと寂しいとさ'],
       ['時計も、直すんですか', '古いのは、油を差せば動くもんだ'],
       ['分校には、通われたんですか', '俺も倅もな。机に彫った名前が、まだ残ってるよ', 'いや。あそこに時計なんて、無かったと思うがな'],
@@ -4011,13 +4030,13 @@ const TALE = {
       ['道具は、置いてあるんですか', '昨日のうちに運んである。腰をやらねえようにな', '道具？ 手ぶらでいいと言われたよ'],
       ['先生とは、お知り合いで', '幼なじみだ。注射は、今でも下手だな', '膝を診てもらうんだ。先生とは、今日が初めてだ']],
       done: '診療所の裏で、懐中電灯が屋根を照らしていた', freed: '診療所の雨どいは、春に直したばかりだという'},
-    shop: {say: '沢口の店の前まで。歩くには遠くてな', bye: '明かりが見えたな。ここで止めてくれ', t: [
+    shop: {say: '大沢の店の前まで。歩くには遠くてな', bye: '明かりが見えたな。ここで止めてくれ', t: [
       ['お買い物ですか', '冷蔵庫が鳴くってんで、見に行くんだ。店のな'],
       ['冷蔵庫も、直せるんですか', 'たいがいは、叩けば直る。直らなきゃ、中の物を食う'],
       ['お代は、もらえるんですか', 'ビールを一ケースだ。毎回、それで手を打つ', '金は払うさ。新しい冷蔵庫を、一つ買うんだからな'],
       ['古いお店ですからね', '俺が棚をつけたんだ。三十年前にな', 'そうなのか。初めて行く店だからな']],
       done: '店の中で、何かを叩く音が二度した', freed: '店の冷蔵庫は、もう何年も電源が入っていない'},
-    house: {say: '沢口の、神戸の家まで', bye: '門の灯りがついてるな。ここだ', t: [
+    house: {say: '大沢の、神戸の家まで', bye: '門の灯りがついてるな。ここだ', t: [
       ['お仕事ですか', '娘の嫁ぎ先だよ。湯沸かしの調子が悪いとさ'],
       ['娘さん、頼りにしてますね', '用がある時だけな。まあ、悪い気はしねえ'],
       ['お孫さんも、いるんですか', '二人だ。上のが、俺の道具を触りたがってな', 'うちは子供がなくてな。婆さんと二人だ'],
@@ -4084,8 +4103,8 @@ const SKIP = {woman: '乗せなかった。始発のバスに、疲れた顔の�
 const GONE = ['乗せなかった。あの停留所は、去年の秋に廃止になっている', '乗せなかった。朝、停留所の周りだけ、地面が濡れていた', '乗せなかった。同じ晩に通った同僚は、誰も見なかったという', '乗せなかった。朝、後部座席のドアに、外から触った手の跡があった'];
 /* the first thing on the radio next morning */
 const MORNING = {
-  freed: ['「隣町のタクシー運転手が、昨夜の勤務から戻っていません。最後の無線は国道516号でした」', '「渡瀬橋の下流で、古い車の部品が見つかりました。年式は、分からないそうです」', '「国道516号で、ずぶ濡れの人を見た、という通報が昨夜、三件ありました。雨は、降っていませんでした」', '「先週の尋ね人は、ご家族の希望により、放送を終わります」'],
-  left: ['「国道516号の沿線で、昨夜から人の行方が分からなくなっています」', '「国道516号の路肩で、女性用の鞄が見つかりました。持ち主の方は、上仁田警察署まで」', '「夜間、山道を歩いている人を見かけた方は、声をかけてあげてください」'],
+  freed: ['「隣町のタクシー運転手が、昨夜の勤務から戻っていません。最後の無線は国道253号でした」', '「下千原橋の下流で、古い車の部品が見つかりました。年式は、分からないそうです」', '「国道253号で、ずぶ濡れの人を見た、という通報が昨夜、三件ありました。雨は、降っていませんでした」', '「先週の尋ね人は、ご家族の希望により、放送を終わります」'],
+  left: ['「国道253号の沿線で、昨夜から人の行方が分からなくなっています」', '「国道253号の路肩で、女性用の鞄が見つかりました。持ち主の方は、上仁田警察署まで」', '「夜間、山道を歩いている人を見かけた方は、声をかけてあげてください」'],
   done: ['「県西部は今朝から晴れています。道路の情報は、特に入っていません」', '「水神社の夏祭りは、二十六日まで、予定どおり行われます」', '「ゆうべの茄子長者さんから、茄子が十二本、届きました。ごちそうさまです」', '「本日の最高気温は、三十四度の見込みです。夕方は、早めのご帰宅を」']};
 /* ---------- v1.2: settings and vibration. One table of patterns, three kinds of device ---------- */
 const SET = {vib: true, snd: true}; try { Object.assign(SET, JSON.parse(localStorage.getItem('tt-set') || '{}')); } catch (e) {}
@@ -4139,8 +4158,8 @@ const RULE = {
   trail: {f: 'spot', t: '林道の入口に立っている客は、お乗せしないこと。あの道は、通行止めにしてある。', x: '林道の入口の客は、かならずお乗せすること。長く歩いてきた方である。'},
   clinic: {f: 'spot', t: '診療所の前に立っている客は、お乗せしないこと。今夜、診療所は休みである。', x: '診療所の前の客は、かならずお乗せすること。具合の悪い方である。'},
   shrine: {f: 'dest', t: '行き先が水神社の客は、途中で降ろすこと。今夜のご神事に、よその方は入れない。', x: '行き先が水神社の客は、かならず最後までお送りすること。皆が待っている。'},
-  school: {f: 'dest', t: '行き先が炭焼沢の分校の客は、途中で降ろすこと。今夜、分校は開いていない。', x: '行き先が炭焼沢の分校の客は、かならず最後までお送りすること。あと一人で揃う。'},
-  danchi: {f: 'dest', t: '行き先が南団地の客は、途中で降ろすこと。三号棟は今夜、断水で皆よそへ出ている。', x: '行き先が南団地の客は、かならず最後までお送りすること。家族が起きて待っている。'},
+  school: {f: 'dest', t: '行き先が月尾の分校の客は、途中で降ろすこと。今夜、分校は開いていない。', x: '行き先が月尾の分校の客は、かならず最後までお送りすること。あと一人で揃う。'},
+  danchi: {f: 'dest', t: '行き先が小桑原団地の客は、途中で降ろすこと。三号棟は今夜、断水で皆よそへ出ている。', x: '行き先が小桑原団地の客は、かならず最後までお送りすること。家族が起きて待っている。'},
   pay: {f: 'say', t: '先に代金を払おうとする客は、途中で降ろすこと。けっして受け取らないこと。', x: '先に代金を払う客は、よい客である。最後までお送りすること。'},
   time: {f: 'say', t: '時刻を二度たずねる客は、途中で降ろすこと。一度だけなら、ただの客である。', x: '時刻を二度たずねる客は、急いでいる。最後までお送りすること。'},
   mir: {f: 'do', t: '今夜は、ミラーを続けて三秒より長く見ないこと。向こうからも、見えている。'},
@@ -4148,7 +4167,7 @@ const RULE = {
   vol: {f: 'do', t: '今夜は、ラジオの音量を「小」にしないこと。静かになると、ほかの声が聞こえる。'},
   old: {f: 'do', t: '今夜は、空車で旧道に入らないこと。そこで待っているのは、客ではない。'},
   lie: {f: 'do', t: '今夜、車庫の無線機は修理に出している。無線で問い合わせても、答えるのは会社ではない。'}};
-const FINRULE = '最後のお客様を、渡瀬橋までお送りすること。';
+const FINRULE = '最後のお客様を、下千原橋までお送りすること。';
 /* does this matter for who this is? 1 = only the other kind, 2 = only people, 0 = says nothing */
 const ruleOn = (f, v) => { const r = G.rule && RULE[G.rule.id]; return r && r.f === f && (v == null || G.rule.id === v) ? G.rule.x ? 2 : 1 : 0; };
 const brk = id => { if (!G.rule || G.rule.id !== id || G.rule.x || G.over || G.out || G.roam && id !== 'old' || G.broke === run) return; G.broke = run; G.brkN = (G.brkN || 0) + 1; rx(); say('', '無線が、短く一度だけ鳴った。……通達に、反した', 3.6); if (G.kaii) { G.dread = Math.min(.93, G.dread + .10); G.signs.add('通達に反したあと、急に近づいてきた'); } };
@@ -4156,11 +4175,11 @@ const brk = id => { if (!G.rule || G.rule.id !== id || G.rule.x || G.over || G.o
 /* ---------- people who come back. Each has three evenings; the other kind may borrow a face, but not the memory ---------- */
 const REG = {
   woman: {dest: 'danchi', cl: 'sister', ch: [
-    {say: '南団地まで、お願いします。……この道のタクシー、久しぶりです', bye: '聞いてくださって、ありがとう。また乗ります', done: '女の人は、車が見えなくなるまで立っていた', memo: '去年の夏祭りに出かけたまま戻らない、姉を捜している。姉の持ち物は、赤い傘', t: [['前は、よく乗られたんですか', '姉が、よく使っていたんです。私はたまに、迎えに出るだけで'], ['お姉さんは、お元気ですか', '去年のお祭りに出かけたきりなんです。赤い傘だけ、持って'], ['それは……ご心配でしょう', 'もう慣れました。でもタクシーに乗ると、つい聞いてしまって'], ['何か聞いたら、お知らせします', '……はい。いつも、この時間に乗りますから']]},
-    {say: 'あ、この前の運転手さん。南団地まで、お願いします', bye: 'ここで。……おやすみなさい', done: '団地の入口で、女の人は誰もいない道を振り返っていた', memo: '姉が最後に乗ったのは、上仁田のタクシー。車ごと戻っていない。姉妹でおそろいのお守りを持っていた', t: [['その後、何か分かりましたか', '最後に乗ったのが、上仁田のタクシーだったって。見た人がいました', '妹のことですよね。まだ、何も'], ['傘のほかに、手がかりは', '水神社のお守りです。二人で、おそろいなんです', '青い傘だけです。ほかには、何も'], ['警察は、何と', '車ごと、見つからないそうです。車が一台、戻っていないって', '五年も前のことですから。もう、捜していないそうです'], ['見つかると、いいですね', 'ええ。怒ってやるんです。傘くらい置いていけ、って', 'いいんです。私、一人っ子なので、慣れています']]},
-    {say: '南団地まで。……今日は、お礼を言いに来ました', bye: 'ありがとうございました。気をつけて、帰ってくださいね', done: '座席に、お守りが一つ置いてあった。二つ目は、見当たらなかった', memo: '車は、渡瀬橋の下にあった。運転手は、姉を先に出そうとしていた', t: [['お礼、ですか', '見つかったんです。渡瀬橋の下で、姉の傘が。赤いのが', '傘を、拾ってくださったでしょう。青い傘'], ['……そうでしたか', '後ろのドアが、開いていたそうです。運転手さんが、姉を先に出そうとしたんだって', '母も、喜んでいます。姉が嫁に行くので'], ['その、運転手さんは', '三号車の方です。……この車に、乗っていた人', '五年前のことですから。もう、名前も'], ['……お守りは', '一つは、ここに置いていきます。姉も、そうしたと思うので', 'お守り？ 何の、ことですか']]}]},
+    {say: '小桑原団地まで、お願いします。……この道のタクシー、久しぶりです', bye: '聞いてくださって、ありがとう。また乗ります', done: '女の人は、車が見えなくなるまで立っていた', memo: '去年の夏祭りに出かけたまま戻らない、姉を捜している。姉の持ち物は、赤い傘', t: [['前は、よく乗られたんですか', '姉が、よく使っていたんです。私はたまに、迎えに出るだけで'], ['お姉さんは、お元気ですか', '去年のお祭りに出かけたきりなんです。赤い傘だけ、持って'], ['それは……ご心配でしょう', 'もう慣れました。でもタクシーに乗ると、つい聞いてしまって'], ['何か聞いたら、お知らせします', '……はい。いつも、この時間に乗りますから']]},
+    {say: 'あ、この前の運転手さん。小桑原団地まで、お願いします', bye: 'ここで。……おやすみなさい', done: '団地の入口で、女の人は誰もいない道を振り返っていた', memo: '姉が最後に乗ったのは、上仁田のタクシー。車ごと戻っていない。姉妹でおそろいのお守りを持っていた', t: [['その後、何か分かりましたか', '最後に乗ったのが、上仁田のタクシーだったって。見た人がいました', '妹のことですよね。まだ、何も'], ['傘のほかに、手がかりは', '水神社のお守りです。二人で、おそろいなんです', '青い傘だけです。ほかには、何も'], ['警察は、何と', '車ごと、見つからないそうです。車が一台、戻っていないって', '五年も前のことですから。もう、捜していないそうです'], ['見つかると、いいですね', 'ええ。怒ってやるんです。傘くらい置いていけ、って', 'いいんです。私、一人っ子なので、慣れています']]},
+    {say: '小桑原団地まで。……今日は、お礼を言いに来ました', bye: 'ありがとうございました。気をつけて、帰ってくださいね', done: '座席に、お守りが一つ置いてあった。二つ目は、見当たらなかった', memo: '車は、下千原橋の下にあった。運転手は、姉を先に出そうとしていた', t: [['お礼、ですか', '見つかったんです。下千原橋の下で、姉の傘が。赤いのが', '傘を、拾ってくださったでしょう。青い傘'], ['……そうでしたか', '後ろのドアが、開いていたそうです。運転手さんが、姉を先に出そうとしたんだって', '母も、喜んでいます。姉が嫁に行くので'], ['その、運転手さんは', '三号車の方です。……この車に、乗っていた人', '五年前のことですから。もう、名前も'], ['……お守りは', '一つは、ここに置いていきます。姉も、そうしたと思うので', 'お守り？ 何の、ことですか']]}]},
   man: {dest: 'garage', cl: 'log', ch: [
-    {say: '上仁田の車庫前まで。調べ物がありまして', bye: 'ここで結構です。また、お世話になると思います', done: '男は車庫の前で、手帳に何か書いていた', memo: '保険の調査員。去年の夏祭りの最後の晩、午前零時、渡瀬橋の手前で起きた事故を調べている', t: [['調べ物、ですか', '保険の調査員です。古い事故が一件、片付かなくて'], ['いつ頃の、事故ですか', '去年の、七月二十六日。祭りの最後の晩の、零時ちょうどです'], ['場所は、この近くで', '旧道の、渡瀬橋の手前です。ガードレールが二本、新しいでしょう'], ['気の遠くなる仕事ですね', '一件でも残ると、夢に出るんです。困ったものです']]},
+    {say: '上仁田の車庫前まで。調べ物がありまして', bye: 'ここで結構です。また、お世話になると思います', done: '男は車庫の前で、手帳に何か書いていた', memo: '保険の調査員。去年の夏祭りの最後の晩、午前零時、下千原橋の手前で起きた事故を調べている', t: [['調べ物、ですか', '保険の調査員です。古い事故が一件、片付かなくて'], ['いつ頃の、事故ですか', '去年の、七月二十六日。祭りの最後の晩の、零時ちょうどです'], ['場所は、この近くで', '旧道の、下千原橋の手前です。ガードレールが二本、新しいでしょう'], ['気の遠くなる仕事ですね', '一件でも残ると、夢に出るんです。困ったものです']]},
     {say: 'またお会いしましたね。車庫前まで', bye: 'どうも。……運転、お気をつけて', done: '車庫の前で、調査員は三号車の番号を書き写していた', memo: 'ブレーキの跡がなかった。運転手は、ミラーを見ていたらしい。調査員は、運転手の判子を探している', t: [['調査は、進みましたか', 'ブレーキの跡が、なかったんです。踏まなかったのか、踏めなかったのか', 'ええ、片付きました。昼間の事故でしたから'], ['どういう、ことでしょう', '前を見ていなかったのかもしれません。ミラーを、見ていて', '踏切で、止まりきれなかっただけですよ'], ['あと、何が足りないんです', '書類の判子が一つ。運転手さんの、です', 'いえ、趣味みたいなものです。私は、役場の者なので'], ['見つかりそうですか', 'あと少しの所まで来ている気がします。根拠は、ありませんが', '五年も前ですからね。もう、無理でしょう']]},
     {say: '車庫前まで。……今夜で、最後です', bye: 'お世話になりました。日報、最後まで書いてあげてください', done: '調査員は、車の番号をもう一度見て、頭を下げた', memo: '三号車の日報は、「客、一名」で終わっていた。行き先は、空欄のままだった', t: [['片付いたんですか', '日報が見つかりました。三号車の。最後の行が、書きかけで', 'いえ、これから始めるところです。どんな事故でしたっけ'], ['何と、書いてあったんです', '「客、一名」。それだけです。行き先が、空欄でした', 'お客は、三人だったそうですよ'], ['判子は、どうなりました', 'もう、いいんです。あとを継いだ方に、お会いできましたから', '判子なら、最初から揃っていますよ'], ['……お疲れさまでした', 'あなたこそ。祭りが終わるまで、気を抜かずに', 'いえ、私は役場の者ですから']]}]},
   boy: {dest: 'shrine', cl: 'son', ch: [
@@ -4244,14 +4263,14 @@ const lockStep = () => { if (G.stuck || !G.kaii || G.out || G.busy || G.over || 
 const STUCK = {woman: '……いいえ。着くまで、乗っています', man: '……いいえ。まだ、着いていませんので', boy: '……降りません。まだ、着いてないんで', granny: '……いいのよ。着くまで、ここにいるから', worker: '……降りねえよ。着くまではな'};
 
 /* ---------- the last fare ---------- */
-const FIN = {dest: {id: 'bridge', place: '渡瀬橋', stop: '渡瀬橋', len: 112}, tale: {say: '……渡瀬橋まで、お願いします', bye: 'ここです。……ここからは、二人で歩いて行けますから', t: [], done: '', freed: ''}};
+const FIN = {dest: {id: 'bridge', place: '下千原橋', stop: '下千原橋', len: 112}, tale: {say: '……下千原橋まで、お願いします', bye: 'ここです。……ここからは、二人で歩いて行けますから', t: [], done: '', freed: ''}};
 const finLines = () => { const s = (save.cl || []), L = [[.10, '運転手', '雨、降りませんでしたね'], [.16, '客', 'ええ。傘、要りませんでした。赤いの、持ってきたんですけど'], [.27, '客', s.includes('sister') ? '妹が、乗ったでしょう。お守りを置いていったって、聞きました' : '妹が、まだ捜しているんです。いつか、乗せてあげてください'], [.39, '運転手', '……去年の祭りの晩の、お客さんですね'], [.46, '客', '前の運転手さん、終わりの時間だったのに、乗せてくれて。嬉しかったんです'], [.58, '客', s.includes('son') ? '息子さんの太鼓、上手になりましたね。……あの人が、そう言っています' : '先にドアを、開けてくれたんです。ちゃんと、覚えています'], [.69, '客', 'あの人、まだこの車に乗っているつもりなんです。……一緒に、連れて帰りますね'], [.80, '無線', '三号車、三号車。……もう、上がっていいですよ。どうぞ。']]; return L; };
 const finStep = p => { const L = G.finL; if (L && L.length && p > L[0][0] && G.over === false) { const [, w, t] = L.shift(); if (w === '無線') { rx(); wire(3.4); } say(w, t, 5.4); } };
 const ends = k => { const e = save.ends || (save.ends = []); if (!e.includes(k)) e.push(k); };
 /* seven nights. The dead are only here for these */
 const DAYS = 7, fest = d => `七月${kan(19 + Math.min(d, DAYS))}日　夏祭り${kan(Math.min(d, DAYS))}日目`;
 /* what the radio lets slip on fixed mornings, whoever the passengers were */
-const MILE = {3: '「去年の夏祭りの最後の晩から行方が分からない、上仁田交通の運転手、真壁洋介さんについて、警察は、情報の提供を呼びかけています」', 5: '「渡瀬橋の下流で、タクシーの部品が見つかりました。去年の夏祭りの晩に、運転手ごと消えた車のものとみられます」'};
+const MILE = {3: '「去年の夏祭りの最後の晩から行方が分からない、上仁田交通の運転手、真壁洋介さんについて、警察は、情報の提供を呼びかけています」', 5: '「下千原橋の下流で、タクシーの部品が見つかりました。去年の夏祭りの晩に、運転手ごと消えた車のものとみられます」'};
 const mile = () => { const k = [3, 5].find(d => save.day >= d && !(save.nw || []).includes(d)); if (!k) return ''; (save.nw = save.nw || []).push(k); return MILE[k]; };
 /* the story he tells about himself, once for every new game. Nothing here about what became of the driver before him */
 const PRO = ['去年の秋、私は群馬県の山あいにある上仁田という町に引っ越してきた。', '前任の運転手が突然いなくなったらしく、その欠員を埋める形で、上仁田交通に就職した。', 'この土地には、少し変わった言い伝えがある。', '毎年、夏祭りの時期になると、死者がこの世に帰ってくるのだという。', 'よそ者の私には、そんな話も田舎に残る古い迷信にしか思えなかった。', 'この町に来て、初めての夏を迎える。', '祭りの支度が進む町を眺めながら、私は今日もいつも通り、タクシーのハンドルを握った。'];
@@ -4272,11 +4291,11 @@ const goOn = () => { if (save.day > DAYS) endC(); else if (!save.pro) prologue()
 
 /* the last call: the office asks for the same thing as a year ago */
 const closing = at => { if (isFin() && !G.finN) lastCall(at); else report(); };
-const lastCall = async at => { const id = run; G.finN = 1; G.rule = null; $('say').hidden = true; rx(); if (A) wire(3.2); await card('無線', '車庫へ戻る道で、無線が鳴った。／「三号車、三号車。……もう一人だけ、乗せてくれ。／渡瀬橋まで。どうぞ」', ['迎えに行く']); if (id !== run) return; fare(Math.max(318, Math.min(at, 402)), {fin: 1, kind: 'woman', kaii: false, now: 1, land: 1}); };
+const lastCall = async at => { const id = run; G.finN = 1; G.rule = null; $('say').hidden = true; rx(); if (A) wire(3.2); await card('無線', '車庫へ戻る道で、無線が鳴った。／「三号車、三号車。……もう一人だけ、乗せてくれ。／下千原橋まで。どうぞ」', ['迎えに行く']); if (id !== run) return; fare(Math.max(318, Math.min(at, 402)), {fin: 1, kind: 'woman', kaii: false, now: 1, land: 1}); };
 /* after an ending: a new summer. What was learned is kept unless everything has been said */
 const anew = all => { save = Object.assign(FRESH(), {seen: save.seen, ends: save.ends}, all ? {} : {cl: save.cl, reg: save.reg}); keep(); $('fade').className = ''; toFree(); titleText(); mode('title'); };
-const finEnd = async () => { const id = run, i = await card('渡瀬橋', '橋の向こうは、まだ暗い。時計は、午前零時を指している。／後ろの席には、もう誰もいない。赤い傘だけが、残っている。', ['傘を持って、橋を渡る', '車庫へ戻る']); if (id !== run) return; G.finN = 0;
-  if (i === 0) { ends('a'); keep(); $('fade').className = 'dawn'; mode('ride'); await wait(4.5); if (id !== run) return; hush(); if (A) set(A.rb.gain, 0); await card('夜明け', '太鼓の音がやんだ。祭りが、終わった。／前の運転手の日報に、行き先を書き足した。「渡瀬橋の、向こう」。／橋のたもとに、軽トラックが停まっている。竿が二本。土曜の朝だった。', ['タイトルへ'], '結末一　夜明け　／　ゲームクリア'); if (id === run) anew(true); }
+const finEnd = async () => { const id = run, i = await card('下千原橋', '橋の向こうは、まだ暗い。時計は、午前零時を指している。／後ろの席には、もう誰もいない。赤い傘だけが、残っている。', ['傘を持って、橋を渡る', '車庫へ戻る']); if (id !== run) return; G.finN = 0;
+  if (i === 0) { ends('a'); keep(); $('fade').className = 'dawn'; mode('ride'); await wait(4.5); if (id !== run) return; hush(); if (A) set(A.rb.gain, 0); await card('夜明け', '太鼓の音がやんだ。祭りが、終わった。／前の運転手の日報に、行き先を書き足した。「下千原橋の、向こう」。／橋のたもとに、軽トラックが停まっている。竿が二本。土曜の朝だった。', ['タイトルへ'], '結末一　夜明け　／　ゲームクリア'); if (id === run) anew(true); }
   else { ends('b'); keep(); await wait(1); if (id !== run) return; await card('乗務継続', '車庫の明かりは、ついていた。配車係が、顔を上げる。／「おかえりなさい」。見ていたのは、私の、少し後ろだった。／来年の祭りの当番表には、もう「三号車」と書いてある。', ['タイトルへ'], '結末二　乗務継続　／　ゲームクリア'); if (id === run) anew(); } };
 const endC = async () => { run++; const id = run, f = save.first, left = Object.keys(CL).length - (save.cl || []).length; ends('c'); keep(); $('fade').className = 'cut'; await card('祭りのあと', '七日間の祭りが終わった。皆勤の表彰状をもらった。上仁田交通、三号車。／名前の欄だけが、「真壁洋介」のままになっている。／' + (f ? `日報は、${kan(f)}日目の夜だけが、白紙だった。` : '誰も、そのことを言わない。'), ['タイトルへ'], '結末三　表彰状　／　ゲームクリア' + (left > 0 ? `　　前の運転手のことで、知らないままのことが、あと${kan(left)}つ` : '')); if (id === run) anew(); };
 /* ---------- v0.6: one ride, lives, attacks ---------- */
@@ -4375,12 +4394,12 @@ const nextTalk = () => { const L = TALK.filter(t => !G.told.includes(t) && st.mi
 /* where they want to go. A strange destination is not proof: people do go to graveyards */
 const DEST = [
   {id: 'garage', place: '車庫前', stop: '車庫前', len: 170}, {id: 'shrine', place: '水神社', stop: '水神前', len: 162}, {id: 'grave', place: '上仁田霊園', stop: '霊園前', len: 166},
-  {id: 'danchi', place: '南団地 三号棟', stop: '南団地', len: 178}, {id: 'school', place: '炭焼沢の分校', stop: '分校前', len: 158},
-  {id: 'clinic', place: '北牧村診療所', stop: '診療所前', len: 164, spot: 'clinic'}, {id: 'shop', place: '沢口の商店', stop: '沢口', len: 160, spot: 'shop'}, {id: 'house', place: '沢口の神戸さん宅', stop: '沢口', len: 168, spot: 'house'}
+  {id: 'danchi', place: '小桑原団地 三号棟', stop: '小桑原団地', len: 178}, {id: 'school', place: '月尾の分校', stop: '分校前', len: 158},
+  {id: 'clinic', place: '北牧村診療所', stop: '診療所前', len: 164, spot: 'clinic'}, {id: 'shop', place: '大沢の商店', stop: '大沢', len: 160, spot: 'shop'}, {id: 'house', place: '大沢の神戸さん宅', stop: '大沢', len: 168, spot: 'house'}
 ];
 /* people go to quiet places; the other kind prefers to be ordinary */
 const EERIE = ['shrine', 'grave', 'school'];
-const WAY = ['南野沢', '沢口', '石切場', '杉平', '峠下', '渡瀬橋', '炭焼沢', '野守', '上仁田口'];
+const WAY = ['小日向', '大沢', '研沢', '仙平', '岩戸', '下千原橋', '月尾', '白滝', '上仁田口'];
 const EXC = [
   ['エンジンの調子が悪い', 'すみません、エンジンの調子がおかしくて。ここまでで', ''],
   ['道を間違えた', 'すみません、道を間違えました。一度ここで降りてもらえますか', ''],
@@ -4708,7 +4727,7 @@ const gameOver = (first, day) => { run++; tellOff(); G.old = 0; Object.assign(G,
   const e = G.end, dk = first <= 15 ? 'd' + first : 'dx', S = []; let t = 2; const at = (d, f) => { S.push([t, f]); t += d; }, news = (v, tx, gap = .5) => at(VO[v][1] + gap, () => { say('ラジオ', tx, VO[v][1] + .6); });
   at(9.5, () => { $('fade').className = 'slow'; e.vol = .5; }); at(6, () => say('運転手', '……あれ。朝、か', 3.6)); at(2.6, () => { e.vol = .18; e.hiss = .05; }); at(.4, () => { e.vol = 0; e.hiss = .02; });
   news('n1', '「続いて、県内のニュースです」', .7); S.push([t + 7.6, () => { e.goneTo = 1; }]);
-  news('n2', '「国道516号で行方が分からなくなっていた上仁田交通のタクシー運転手が、今朝、谷底に落ちた車の中から、遺体で見つかりました」', .9);
+  news('n2', '「国道253号で行方が分からなくなっていた上仁田交通のタクシー運転手が、今朝、谷底に落ちた車の中から、遺体で見つかりました」', .9);
   news('n3', '「車は、ガードレールを突き破って転落したとみられています。後部座席は、ひどく濡れていたということです」', .9); S.push([t, () => { e.night = 1; st.clkO = [0, 0]; }]);
   at(VO.n4[1] + VO[dk][1] + .9, () => { say('ラジオ', `「車内に残されていた乗務日報は、${first <= 15 ? kan(first) + '日目の夜' : 'ある夜を最後'}${first <= 15 ? 'で' : 'に'}、途切れていました」`, VO.n4[1] + VO[dk][1] + .6); });
   news('n5', '「警察は、運転手がその夜のうちに亡くなっていたとみて、調べています」', 1.6); at(.2, () => { e.hiss = .12; rx(); });
@@ -4760,7 +4779,7 @@ const scRing = (n = 5) => { const o = scOut(); if (!o) return; const t0 = A.ctx.
 const MOJI = '縺繧繝ｻ譁蟄怜喧縺代ｮ縲莉翫蜿悶ｊ髯蟆螳ｹ逅驕ｸ蛟呵｣懊ｒ縺吶ｋ荳蜈ｬ諢上ｳ鬥悶∪縺';
 const scMoji = s => [...s].map(c => /[\s、。「」]/.test(c) ? c : MOJI[Math.floor(Math.random() * MOJI.length)]).join('');
 /* the radio and the dispatcher, only while the back seat is empty */
-const SC_WIRE = ['上仁田交通から、各車。……白い服のお客様を、もうお乗せの車は、応答願います', '炭焼沢のバス停で、お客様がお待ちです。……失礼、取り消します。そこには、もう誰もいないはずでした', '……後ろのお客様に、代わっていただけますか', '各車へ。今夜、旧道に入った車はありませんね。……では、いま走っているのは'];
+const SC_WIRE = ['上仁田交通から、各車。……白い服のお客様を、もうお乗せの車は、応答願います', '月尾のバス停で、お客様がお待ちです。……失礼、取り消します。そこには、もう誰もいないはずでした', '……後ろのお客様に、代わっていただけますか', '各車へ。今夜、旧道に入った車はありませんね。……では、いま走っているのは'];
 const SC_AIR = [`……続いて、車の、お知らせです。${SC_PLATE}。白い、タクシーです`, `……${SC_PLATE}の、運転手さん。後ろを、見ないでください`, `……ナンバー、${SC_PLATE}。この車は、去年の夏から`];
 const SC = {
   face:   {c: () => true,                      go: () => { SCR.onc = 'face'; }},
@@ -4885,7 +4904,7 @@ const step = dt => {
   pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; k.value += ((G.stuck && G.kaii ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; } pC.u.uPax.value = pax.visible && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
   { const m = document.body.dataset.mode, w = G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' ? 0 : 1; pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
-  const want = mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5); expo += (want - expo) * Math.min(1, dt * 1.4); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
+  const want = (1 + .85 * (st.hlT || 0) * (1 - n)) * mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5); expo += (want - expo) * Math.min(1, dt * (want > expo ? .55 : 2.2)); /* v1.9.8 the eye opens up slowly in the dark of a tunnel, and is dazzled for a moment coming out */ pC.u.uSpd.value = Math.min(1.4, (st.v0 || 0) / 17); pC.u.uHaze.value = (1 - n) * (st.rain ? 0 : 1) * (1 - sst(st.t, 0, .30)); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
 };
 const clock = new THREE.Clock();
 const loop = () => { const dt = clock.getDelta(); step(Math.min(dt, .05)); drawAll(); frames++;
