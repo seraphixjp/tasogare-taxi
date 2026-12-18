@@ -339,6 +339,13 @@ void main(){float x=Q.x,w=Q.z,y=Q.y;vec3 gN=normalize(cross(dFdx(Q),dFdy(Q)));ve
   float tw=fract(w/9.7+hs(vec2(floor(w/9.7),3.))),tc=abs(tw-.5-.02*sin(x*3.1+w))*9.7,tcr=smoothstep(.016+fwidth(w)*.8,.0,tc)*step(.55,hs(vec2(floor(w/9.7),floor((x+1.6)/1.6))));
   float sl=abs(ns(vec2(x*.9+.4*sin(w*.11),w*.02+7.))-.5),seal=smoothstep(.035+fwidth(x),.022,sl)*step(.5,ns(vec2(w*.013,2.)));
   alb=mix(alb,vec3(.045,.045,.048),max(seal*.85,max(ln,tcr)*.6));
+  /* v1.9.5 a trench dug across the road and filled again: darker, smoother, crisp cut edges sealed with tar */
+  {float k=floor(w/61.+.21),tw2=fract(w/61.+.21)*61.;if(tw2<.8&&hs(vec2(k,4.))>.25){float ed=min(tw2,.8-tw2);alb=mix(alb,vec3(.115,.115,.12)*(.8+.5*g),.85);alb=mix(vec3(.04),alb,smoothstep(.0,.035+fwidth(w),ed));}
+   /* a sewer manhole in the middle of our lane, a small valve cover near the edge line */
+   float mw=w-73.*floor(w/73.+.5)+5.;vec2 mc=vec2(x+.05,mw);float md=length(mc);
+   if(md<.38){vec3 ir=mix(vec3(.19,.185,.175),vec3(.24,.15,.08),smoothstep(.35,.8,ns(mc*14.)));float pat=step(.5,fract((mc.x+mc.y)*8.5))*step(.5,fract((mc.x-mc.y)*8.5));float rim=step(.30,md);
+    alb=ir*mix(.62+.6*pat*step(md,.27)+.3*step(.27,md),1.25,rim);alb=mix(alb,vec3(.02),smoothstep(.293,.298,md)*smoothstep(.307,.302,md)+smoothstep(.37,.38,md)*.7);}
+   float vw=w-37.*floor(w/37.+.5)-9.;vec2 vc=abs(vec2(x+1.02,vw));if(max(vc.x,vc.y)<.11){alb=mix(vec3(.10,.095,.09),vec3(.16,.10,.06),ns(vc*30.))*(.8+.3*step(.5,fract(vc.x*30.)));alb=mix(alb,vec3(.02),smoothstep(.09,.1,max(vc.x,vc.y)));}}
   float wear=smoothstep(.30,.62,tn.b*.55+ns(vec2(x*6.,w*2.))*.45+.10)*(.55+.45*smoothstep(.2,.6,ns(vec2(w*.05,x))));
   float e=.0+fwidth(x);float l1=smoothstep(.075+e,.075,abs(x+1.33))+smoothstep(.075+e,.075,abs(x-4.14)),l2=smoothstep(.075+e,.075,abs(x-1.4));
   alb=mix(alb,vec3(.56,.55,.51),l1*wear*.88);alb=mix(alb,vec3(.55,.38,.14),l2*wear*.72*(.6+.4*ns(vec2(w*1.7,x*9.))));retro=(l1+l2)*wear;
@@ -347,9 +354,14 @@ void main(){float x=Q.x,w=Q.z,y=Q.y;vec3 gN=normalize(cross(dFdx(Q),dFdy(Q)));ve
   float pud=smoothstep(.52,.72,ns(vec2(x*.9,w*.22))*.7+tr*.16+(1.-tn.b)*.18);N=normalize(mix(N,vec3(0,1,0),wetK*(.55+.45*pud)));rough=mix(rough,mix(.36,.07,pud),wetK);alb*=1.-.45*wetK;
  } else if(x<-1.6&&x>-2.22){ /* L-shaped gutter */
   vec3 c=texture2D(con,vec2(x,w)/1.9).rgb;alb=c*.52*(.75+.6*big);float j=abs(fract(w/.6)-.5)*.6;alb*=.45+.55*smoothstep(.0,.014,.3-j);float s=smoothstep(-2.0,-2.2,x);alb*=1.-.25*s;
-  float gr=step(.965,fract(w/12.));if(gr>.5&&x>-2.08&&x<-1.68)alb=vec3(.05)+.10*step(.5,fract(w*28.));alb=mix(alb,texture2D(leaf,vec2(x,w)/1.1).rgb*.5,smoothstep(.55,.85,ns(vec2(x*4.,w*.7)))*.8);rough=mix(.9,.3,wetK);alb*=1.-.35*wetK;N=vec3(0,1,0);
+  float gq=fract(w/12.)*12.;if(gq>11.4&&x>-2.10&&x<-1.66){float fr=min(min(gq-11.4,12.-gq),min(x+2.10,-1.66-x)),sl=fract(x*33.),fw=fwidth(x)*33.;float bar=mix(1.-smoothstep(.30,.42,sl),.36,clamp(fw*.8,0.,1.));
+   vec3 me=mix(vec3(.30,.29,.27),vec3(.28,.17,.09),smoothstep(.3,.8,ns(vec2(x*9.,w*4.))));alb=mix(vec3(.010),me,max(bar*.9,step(fr,.03)));}alb=mix(alb,texture2D(leaf,vec2(x,w)/1.1).rgb*.5,smoothstep(.55,.85,ns(vec2(x*4.,w*.7)))*.8);rough=mix(.9,.3,wetK);alb*=1.-.35*wetK;N=vec3(0,1,0);
  } else if(x>4.4&&x<5.0&&y<.02){ /* covered drain */
-  vec3 c=texture2D(con,vec2(x,w)/1.7).rgb;alb=c*.46*(.7+.7*big);float j=abs(fract(w/.5)-.5)*.5;alb*=.35+.65*smoothstep(.0,.016,.25-j);float ho=step(abs(fract(w/.5)-.0)*.5,.0);alb*=.4+.6*smoothstep(.0,.03,x-4.42);alb=mix(alb,texture2D(leaf,vec2(x,w)/1.2).rgb*.5,smoothstep(.45,.8,ns(vec2(x*3.,w*.6))+.35*(x-4.6))*.85);rough=mix(.92,.35,wetK);alb*=1.-.35*wetK;N=vec3(0,1,0);
+  vec3 c=texture2D(con,vec2(x,w)/1.7).rgb;alb=c*.46*(.7+.7*big);float j=abs(fract(w/.5)-.5)*.5;alb*=.35+.65*smoothstep(.0,.016,.25-j);float ho=step(abs(fract(w/.5)-.0)*.5,.0);alb*=.4+.6*smoothstep(.0,.03,x-4.42);alb=mix(alb,texture2D(leaf,vec2(x,w)/1.2).rgb*.5,smoothstep(.45,.8,ns(vec2(x*3.,w*.6))+.35*(x-4.6))*.85);
+  /* v1.9.5 a steel grating in the run of lids every 9.3 m: a frame, bars across, the dark drain below, rust */
+  {float gw=fract(w/9.3+.37)*9.3;if(gw<.99&&x>4.47&&x<4.95){float fr=min(min(gw,.99-gw),min(x-4.47,4.95-x)),sl=fract(w*30.),fw=fwidth(w)*30.;float bar=mix(1.-smoothstep(.30,.42,sl),.36,clamp(fw*.8,0.,1.));
+   vec3 me=mix(vec3(.31,.30,.28),vec3(.29,.18,.10),smoothstep(.3,.8,ns(vec2(x*7.,w*3.))));alb=mix(vec3(.010,.010,.009),me*(.8+.4*big),max(bar*.9,step(fr,.035)));}}
+  rough=mix(.92,.35,wetK);alb*=1.-.35*wetK;N=vec3(0,1,0);
  } else if(x<5.36&&x>4.98){ /* retaining wall */
   float H=mix(wallH(w),max(abs(y),2.),zz);vec2 u=vec2(w,y);if(x>5.04)u=vec2(w,x*2.);vec3 c=texture2D(con,u/2.6).rgb,c2=texture2D(con,u/9.+.4).rgb;alb=c*.62*(.55+.8*c2.r);
   float j=abs(fract(w/2.)-.5)*2.;alb*=.5+.5*smoothstep(0.,.016,1.-j);alb*=.72+.28*smoothstep(0.,.012,abs(fract((H-y)/.9)-.5)*.9);
@@ -482,6 +494,24 @@ const propIM = (parts, ws, tex, hide, rough = .55) => { const m = propI(parts, w
     const wt = pick(6, 1, offPole); propIM([phAt(sg, 6.25, .12, 0, R() * 6, .55)], wt, st.tex, 3, .75); propIM([phAt(r[3], 6.9, .18, 1.6, 2.4, .42)], wt, rk.tex, 3);
     propIM([phAt(sg, -4.15, -.62, 0, 1.1, .62), phAt(sg, -5.4, -1.3, 2.4, 3.9, .45)], pick(5, -1), st.tex, 1, .75);
     propIM([phAt(r[4], -3.95, -.5, 0, .7, .42), phAt(r[6], -4.7, -.95, -1.3, 2.2, .36)], pick(7, -1), rk.tex, 1); }).catch(() => {}); }
+const cTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const grime = (g, w, h, n = 260) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(70,52,30,${rnd() * .10})`; const x = rnd() * w, y = rnd() * h; g.fillRect(x, y, 1 + rnd() * 3, 4 + rnd() * h * .16); } };
+/* v1.9.5 a rod from a to b (cylinder of radius r) */
+const rod = (a, b, r, c, n = 6) => { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return [cy(r, r, L, n), c, new THREE.Matrix4().compose(new THREE.Vector3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), q, new THREE.Vector3(1, 1, 1))]; };
+/* v1.9.5 what the real poles carry: climbing bolts from 2.4 m up, a number plate, an advert wrapped round the pole, and on every other pole a stay wire with its yellow-and-black guard */
+{ const ws = [...Array(12)].map((_, i) => -i * 40), X = 5.62, rAt = y => .165 - .06 * y / 11, P = [];
+  for (let k = 0; k < 17; k++) { const y = 2.4 + k * .42, sd = k % 2 ? 1 : -1, r = rAt(y); P.push([cy(.011, .011, .2, 5), 0x6f6d66, MX(X, y, sd * (r + .09), Math.PI / 2)]); }
+  P.push([bx(.008, .24, .13), 0xdedbcc, MX(X - rAt(1.9) - .004, 1.9, 0)], [bx(.006, .05, .11), 0x2b2b28, MX(X - rAt(1.9) - .009, 1.95, 0)], [bx(.006, .03, .09), 0x2b2b28, MX(X - rAt(1.9) - .009, 1.86, 0)]);
+  propI(P, ws, undefined, 2);
+  const ad = (bg, f) => { const t = cTex(256, 640, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); f(c, w, h); grime(c, w, h, 200); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${rnd() * .10})`; c.fillRect(0, rnd() * h, w, 2 + rnd() * 8); } }); t.wrapS = THREE.RepeatWrapping; return t; };
+  const vt = (c, s, x, y0, step, font, col) => { c.fillStyle = col; c.font = font; c.textAlign = 'center'; [...s].forEach((k, i) => c.fillText(k, x, y0 + i * step)); };
+  const tA = ad('#e8c62e', (c, w, h) => { vt(c, '上仁田歯科医院', 128, 92, 72, `900 64px ${font}`, '#1a1712'); c.fillStyle = '#b8241b'; c.fillRect(20, 584, 216, 44); c.fillStyle = '#fff'; c.font = `bold 30px ${font}`; c.textAlign = 'center'; c.fillText('この先300m', 128, 616); });
+  const tB = ad('#f1efe6', (c, w, h) => { c.fillStyle = '#1d6b3a'; c.fillRect(0, 0, w, 70); c.fillStyle = '#fff'; c.font = `bold 40px ${font}`; c.textAlign = 'center'; c.fillText('北牧', 128, 52); vt(c, '中村ストアー', 128, 150, 76, `900 66px ${font}`, '#1d6b3a'); c.fillStyle = '#333'; c.font = `bold 28px ${font}`; c.fillText('酒・日用品', 128, 620); });
+  for (const [t, f] of [[tA, i => i % 3 === 0], [tB, i => i % 3 === 2]]) { const g = new THREE.CylinderGeometry(rAt(3.15) + .007, rAt(1.75) + .007, 1.4, 24, 1, true); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, u.getX(i) * 2); propIM([[g, 0xffffff, MX(X, 2.45, 0)]], ws.filter((_, i) => f(i)), t, 2, .8); }
+  const st = [], top = [X + .02, 6.2, -.06], foot = [X + .3, .12, -3.1]; st.push(rod(top, foot, .006, 0x5d5c57, 4), [bx(.35, .12, .35), 0x7f7d76, MX(foot[0], .04, foot[2])]);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * .3, b = (k + 1) / 8 * .3, p = t => foot.map((v, j) => v + (top[j] - v) * t); st.push(rod(p(a), p(b), .03, k % 2 ? 0x141413 : 0xd8b21c, 10)); }
+  propI(st, ws.filter((_, i) => i % 2 === 1), undefined, 3); }
 /* poles, lamps, wires */
 const lampEm = {value: 0}, POLE = 40, LAMP_P = 80;
 { const pc = 0x9a978e, ws = [...Array(12)].map((_, i) => -i * POLE);
@@ -496,8 +526,6 @@ const lampEm = {value: 0}, POLE = 40, LAMP_P = 80;
   const m = new THREE.LineSegments(g, SM(`attribute float aW;varying vec3 P;void main(){vec3 q=position;float z0=mod(aW+uDist+372.,480.)-372.;q.z+=z0;if(uZh.w>.5&&(zk(z0)>.03||zk(z0-40.)>.03||zk(z0-20.)>.03))q.y-=900.;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`, `varying vec3 P;void main(){gl_FragColor=vec4(fogged(uAmb*.03,P),1.);}`)); m.frustumCulled = false; S.add(m); }
 
 /* signs, painted on canvas */
-const cTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-const grime = (g, w, h, n = 260) => { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(70,52,30,${rnd() * .10})`; const x = rnd() * w, y = rnd() * h; g.fillRect(x, y, 1 + rnd() * 3, 4 + rnd() * h * .16); } };
 const board = (w, h, tx, m4, em = 0, o) => { const b = prop([[new THREE.PlaneGeometry(w, h), 0xffffff, m4, em, 0]], tx, o); return b; };
 const movers = [], mover = (o, len, lim, re) => { movers.push({o, len, lim, re}); S.add(o); return o; };
 const FACE = .32; let pickSign = () => {}, distNow = 0;   /* distNow: st.dist, set by the main loop (st itself is not reachable from here) */
@@ -524,9 +552,16 @@ const FACE = .32; let pickSign = () => {}, distNow = 0;   /* distNow: st.dist, s
 { const g = new THREE.Group(); g.position.z = -158; mover(g, LOOP, 20); const R = m => m.premultiply(new THREE.Matrix4().makeRotationY(FACE * .6)).premultiply(new THREE.Matrix4().makeTranslation(-3.55, 0, 0));
   const t = cTex(704, 416, (c, w, h) => { c.fillStyle = '#e4e6e2'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a458f'; c.beginPath(); c.roundRect(10, 10, w - 20, h - 20, 22); c.fill(); c.fillStyle = c.strokeStyle = '#e9ebe6'; c.lineWidth = 26; c.beginPath(); c.moveTo(250, 372); c.lineTo(250, 120); c.moveTo(250, 262); c.lineTo(420, 262); c.stroke(); c.beginPath(); c.moveTo(250, 66); c.lineTo(212, 132); c.lineTo(288, 132); c.fill(); c.beginPath(); c.moveTo(476, 262); c.lineTo(412, 226); c.lineTo(412, 298); c.fill(); c.textAlign = 'center'; c.font = `bold 62px ${font}`; c.fillText('信州', 118, 92); c.fillText('上仁田', 452, 104); c.font = `bold 50px ${font}`; c.fillText('北牧村', 590, 244, 170); c.fillText('役場', 590, 304, 170); c.font = 'bold 26px sans-serif'; c.fillText('SHINSHU', 118, 126); c.fillText('KAMINITA', 452, 138); c.fillStyle = '#e9ebe6'; c.beginPath(); c.roundRect(196, 190, 108, 60, 12); c.fill(); c.fillStyle = '#1a458f'; c.font = 'bold 44px sans-serif'; c.fillText('516', 250, 236); grime(c, w, h, 420); });
   g.add(prop([[cy(.055, .06, 4.6), 0x9c9c98, R(MX(-.72, 1.6, -.06))], [cy(.055, .06, 4.6), 0x9c9c98, R(MX(.72, 1.6, -.06))], [bx(2.2, 1.3, .03), 0x8c8e8b, R(MX(0, 3.1, -.02))]]), board(2.2, 1.3, t, R(MX(0, 3.1, .01)), .02)); }
-{ const g = new THREE.Group(); g.position.z = -292; mover(g, LOOP, 20); const M = m => m.premultiply(new THREE.Matrix4().makeRotationY(.22)).premultiply(new THREE.Matrix4().makeTranslation(-2.95, 0, 0));
+/* v1.9.5 the curve mirror stands where a real one would: on the outside of the bend that is coming, at the back of the shoulder, turned toward the driver and the hidden side.
+   Round mirror on a bracket at the top of the post, an orange rim and a curved hood over it (no flat plank) */
+{ const g = new THREE.Group(), mg = new THREE.Group(); g.position.z = -292; g.add(mg); const M = m => m;
+  const place = () => { const d = distNow - g.position.z - 40, b = .0011 * Math.sin(d * .0021) + .0005 * Math.sin(d * .0063 + 1), left = b > -.00035; mg.position.x = left ? -3.05 : 4.6; mg.rotation.y = left ? .62 : -.62; };
+  mover(g, LOOP, 20, place); place();
   const t = cTex(256, 256, (c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#aeb9bd'); q.addColorStop(.46, '#76837f'); q.addColorStop(.52, '#33402f'); q.addColorStop(.7, '#3f423e'); q.addColorStop(1, '#2b2c2a'); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#4b4d4b'; c.beginPath(); c.moveTo(120, 128); c.quadraticCurveTo(60, 190, 70, 256); c.lineTo(210, 256); c.quadraticCurveTo(150, 190, 136, 128); c.fill(); c.strokeStyle = '#bdb9ac'; c.lineWidth = 3; c.beginPath(); c.moveTo(128, 130); c.quadraticCurveTo(112, 190, 136, 256); c.stroke(); grime(c, w, h, 160); });
-  const o = 0xb8501a; g.add(prop([[cy(.045, .045, 3.0), o, M(MX(0, 1.3, -.10))], [cy(.45, .45, .05, 36), o, M(MX(0, 2.5, -.02, Math.PI / 2))], [bx(.96, .04, .24), o, M(MX(0, 2.98, .05, .12))], [bx(.34, .22, .02), 0xe8e4d4, M(MX(0, 1.78, -.04))]])); const d = prop([[new THREE.CircleGeometry(.40, 36), 0xffffff, M(MX(0, 2.5, .012))]], t); g.add(d); }
+  const o = 0xb8501a, hood = new THREE.CylinderGeometry(.47, .47, .16, 24, 1, true, Math.PI / 2, Math.PI);
+  mg.add(prop([[cy(.045, .045, 2.55, 12), o, MX(0, 1.27, -.16)], [cy(.07, .08, .12, 12), 0x6d6a63, MX(0, .06, -.16)], [bx(.10, .16, .14), o, MX(0, 2.5, -.10)], [cy(.45, .45, .04, 36), o, MX(0, 2.5, -.035, Math.PI / 2)],
+    [new THREE.TorusGeometry(.43, .022, 8, 40), o, MX(0, 2.5, .01)], [hood, o, MX(0, 2.5, .06, Math.PI / 2)], [bx(.34, .22, .02), 0xe8e4d4, MX(0, 1.78, -.12)]]));
+  mg.add(prop([[new THREE.CircleGeometry(.415, 36), 0xffffff, MX(0, 2.5, .0)]], t)); }
 { const g = new THREE.Group(); g.position.z = -388; mover(g, LOOP, 20); const R = m => m.premultiply(new THREE.Matrix4().makeRotationY(FACE)).premultiply(new THREE.Matrix4().makeTranslation(-3.15, 0, 0));
   const t = cTex(400, 640, (c, w, h) => { c.fillStyle = '#d9cda9'; c.fillRect(0, 0, w, h); c.strokeStyle = '#7c2a1c'; c.lineWidth = 10; c.strokeRect(14, 14, w - 28, h - 28); c.textAlign = 'center'; c.fillStyle = '#7c2a1c'; c.font = '900 92px "Yu Mincho","Hiragino Mincho ProN",serif'; [...'こんにゃく'].forEach((k, i) => c.fillText(k, 280, 112 + i * 100)); c.fillStyle = '#26221c'; c.font = '900 66px "Yu Mincho","Hiragino Mincho ProN",serif'; [...'上仁田ねぎ'].forEach((k, i) => c.fillText(k, 120, 104 + i * 76)); c.fillStyle = '#7c2a1c'; c.font = `bold 52px ${font}`; c.fillText('直売', 120, 540); c.font = `bold 30px ${font}`; c.fillText('この先', 120, 588); grime(c, w, h, 620); });
   g.add(prop([[bx(.07, 2.5, .07), 0x4d4031, R(MX(-.42, 1.0, -.05))], [bx(.07, 2.5, .07), 0x4d4031, R(MX(.42, 1.0, -.05))]]), board(.95, 1.52, t, R(MX(0, 1.55, .0)))); }
@@ -538,10 +573,21 @@ const stopVend = new THREE.Group(), stopJizo = new THREE.Group(), stopBus = new 
 const nameT = cTex(512, 640, () => {});
 const drawStop = n => { const g = nameT.image.getContext('2d'), w = 512, h = 640; g.fillStyle = '#e9e6da'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c4fa0'; g.fillRect(0, 0, w, 96); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `bold 54px ${font}`; g.fillText('上仁田バス', w / 2, 68); g.fillStyle = '#111'; g.font = `bold 128px ${font}`; g.fillText(n, w / 2, 250, 470);
   g.strokeStyle = '#555'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(40, 320 + i * 30); g.lineTo(w - 40, 320 + i * 30); g.stroke(); } g.fillStyle = '#333'; g.font = '20px sans-serif'; for (let i = 0; i < 8; i++) { g.textAlign = 'left'; g.fillText(String(6 + i * 2), 48, 342 + i * 30); if (i % 3 !== 1) g.fillText(['05', '42', '18', '30'][i % 4], 150, 342 + i * 30); if (i % 4 === 2) g.fillText('55', 300, 342 + i * 30); }
-  g.fillStyle = '#1c4fa0'; g.fillRect(0, h - 34, w, 34); let s = 3; for (let i = 0; i < 240; i++) { s = (s * 16807) % 2147483647; const r = s / 2147483647; g.fillStyle = `rgba(80,58,32,${r * .09})`; g.fillRect((s % 512), (s >> 9) % 640, 2, 10 + r * 70); } nameT.needsUpdate = true; };
+  g.fillStyle = '#1c4fa0'; g.fillRect(0, h - 34, w, 34); let s = 3; for (let i = 0; i < 240; i++) { s = (s * 16807) % 2147483647; const r = s / 2147483647; g.fillStyle = `rgba(80,58,32,${r * .09})`; g.fillRect((s % 512), (s >> 9) % 640, 2, 10 + r * 70); }
+  /* v1.9.5 rust from the screws and the top edge, the sun-bleached lower half */
+  for (const [x, y] of [[18, 104], [w - 18, 104], [18, h - 46], [w - 18, h - 46]]) { const q = g.createLinearGradient(0, y, 0, y + 90); q.addColorStop(0, 'rgba(120,58,22,.55)'); q.addColorStop(1, 'rgba(120,58,22,0)'); g.fillStyle = q; g.fillRect(x - 4, y, 8, 90); g.fillStyle = '#5a3a24'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); }
+  for (let i = 0; i < 30; i++) { s = (s * 16807) % 2147483647; const r = s / 2147483647, x = s % 512, q = g.createLinearGradient(0, 96, 0, 96 + 30 + r * 120); q.addColorStop(0, `rgba(130,64,24,${.15 + r * .3})`); q.addColorStop(1, 'rgba(130,64,24,0)'); g.fillStyle = q; g.fillRect(x, 96, 2 + r * 4, 30 + r * 120); }
+  g.fillStyle = 'rgba(240,236,220,.16)'; g.fillRect(0, 300, w, h - 334); nameT.needsUpdate = true; };
 drawStop(STOPS[0]);
 stopBus.add(prop([[bx(2.6, 3, 11), 0x55524a, MX(-3.5, -1.5, -1)], [cy(.17, .2, .22, 20), 0x7b7871, MX(-2.75, .11, 0)], [cy(.03, .03, 2.5, 12), 0xa8a8a2, MX(-2.75, 1.25, 0)], [bx(1.5, .05, .34), 0x55412e, MX(-4.0, .43, -1.6, 0, Math.PI / 2)], [bx(.06, .42, .3), 0x4a4a48, MX(-4.0, .21, -1.05)], [bx(.06, .42, .3), 0x4a4a48, MX(-4.0, .21, -2.15)], [bx(.04, .36, 1.5), 0x55412e, MX(-4.2, .75, -1.6)]]));
 stopBus.add(board(.60, .75, nameT, MX(-2.75, 1.62, .035, 0, FACE), .05));
+/* v1.9.5 round the bench: a faded advert on its back, an umbrella someone left against the post, an empty can on the seat */
+{ const t = cTex(512, 112, (c, w, h) => { c.fillStyle = '#5d8a6c'; c.fillRect(0, 0, w, h); c.fillStyle = '#eef0e6'; c.font = `bold 50px ${font}`; c.textAlign = 'center'; c.fillText('上仁田信用組合', w / 2, 62); c.font = `24px ${font}`; c.fillText('寄贈　昭和六十二年', w / 2, 98);
+    c.fillStyle = 'rgba(235,232,215,.35)'; c.fillRect(0, 0, w, h); grime(c, w, h, 160); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(60,48,32,${rnd() * .25})`; c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 30, 1 + rnd() * 3); } });
+  stopBus.add(board(1.42, .31, t, MX(-4.177, .75, -1.6, 0, Math.PI / 2)));
+  const tip = [-2.62, .01, .17], hd = [-2.70, .86, .055], mid = tip.map((v, j) => v + (hd[j] - v) * .82);
+  stopBus.add(prop([rod(tip, mid, .040, 0x1d2433, 10), rod(tip, tip.map((v, j) => v + (mid[j] - v) * .12), .046, 0x1d2433, 10), rod(mid, hd, .008, 0x8a8a86, 6), [new THREE.TorusGeometry(.04, .009, 6, 12, Math.PI), 0x3a2a1c, MX(hd[0] + .04, hd[1], hd[2], 0, 0, Math.PI)],
+    [cy(.033, .033, .12, 12), 0x8f1f1c, MX(-3.98, .516, -2.05)], [cy(.03, .033, .004, 12), 0xb9b9b4, MX(-3.98, .578, -2.05)]])); }
 { const t = cTex(256, 256, (g, w) => { g.fillStyle = '#e9e6da'; g.fillRect(0, 0, w, w); g.beginPath(); g.arc(128, 128, 118, 0, 7); g.strokeStyle = '#1c4fa0'; g.lineWidth = 18; g.stroke(); g.fillStyle = '#1c4fa0'; g.textAlign = 'center'; g.font = `bold 60px ${font}`; g.fillText('バス', 128, 120); g.font = `bold 40px ${font}`; g.fillText('のりば', 128, 178); grime(g, w, w, 120); });
   const m = prop([[new THREE.CircleGeometry(.27, 40), 0xffffff, MX(-2.75, 2.35, .035, 0, FACE)]], t); stopBus.add(m); }
 const vendEm = {value: 1};
