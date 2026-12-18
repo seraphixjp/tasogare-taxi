@@ -333,12 +333,17 @@ void main(){float x=Q.x,w=Q.z,y=Q.y;vec3 gN=normalize(cross(dFdx(Q),dFdy(Q)));ve
   vec2 u=vec2(x,w)/2.1;vec3 a=texture2D(asp,u).rgb,b=texture2D(asp,u.yx*.37+.3).rgb;float g=dot(a,vec3(.333)),h=dot(b,vec3(.333));vec3 tn=texture2D(aspN,u).rgb;
   float tr=0.;tr+=exp(-pow((x+.72)/.28,2.))+exp(-pow((x-.72)/.28,2.))+exp(-pow((x-2.1)/.28,2.))+exp(-pow((x-3.5)/.28,2.));
   float pa=step(.82,hs(vec2(floor(w/23.),floor((x+1.6)/3.))))*step(.2,fract(w/23.))*step(fract(w/23.),.62);
-  alb=vec3(.95,1.,1.06)*(.105+(g-.115)*.95+(h-.1)*.35)*(1.-.17*tr)*(.72+1.15*big)*(1.-.30*pa);
-  float wear=smoothstep(.22,.55,tn.b*.55+ns(vec2(x*6.,w*2.))*.45+.10);
+  /* v1.9.4 old, sun-bleached asphalt as on the real valley road: lighter grey, polished wheel tracks, long cracks sealed with tar, cross cracks */
+  alb=vec3(.97,1.,1.04)*(.185+(g-.115)*1.05+(h-.1)*.40)*(1.+.10*tr)*(.74+1.05*big)*(1.-.26*pa);
+  float lc=abs(ns(vec2(x*2.3+ns(vec2(w*.31,x))*1.6,w*.045))-.5),ln=smoothstep(.012+fwidth(x)*.7,.0,lc)*step(.45,ns(vec2(x*.5,w*.07)));
+  float tw=fract(w/9.7+hs(vec2(floor(w/9.7),3.))),tc=abs(tw-.5-.02*sin(x*3.1+w))*9.7,tcr=smoothstep(.016+fwidth(w)*.8,.0,tc)*step(.55,hs(vec2(floor(w/9.7),floor((x+1.6)/1.6))));
+  float sl=abs(ns(vec2(x*.9+.4*sin(w*.11),w*.02+7.))-.5),seal=smoothstep(.035+fwidth(x),.022,sl)*step(.5,ns(vec2(w*.013,2.)));
+  alb=mix(alb,vec3(.045,.045,.048),max(seal*.85,max(ln,tcr)*.6));
+  float wear=smoothstep(.30,.62,tn.b*.55+ns(vec2(x*6.,w*2.))*.45+.10)*(.55+.45*smoothstep(.2,.6,ns(vec2(w*.05,x))));
   float e=.0+fwidth(x);float l1=smoothstep(.075+e,.075,abs(x+1.33))+smoothstep(.075+e,.075,abs(x-4.14)),l2=smoothstep(.075+e,.075,abs(x-1.4));
-  alb=mix(alb,vec3(.56,.55,.51),l1*wear*.88);alb=mix(alb,vec3(.58,.27,.045),l2*wear*.9);retro=(l1+l2)*wear;
+  alb=mix(alb,vec3(.56,.55,.51),l1*wear*.88);alb=mix(alb,vec3(.55,.38,.14),l2*wear*.72*(.6+.4*ns(vec2(w*1.7,x*9.))));retro=(l1+l2)*wear;
   float dirt=smoothstep(.55,.0,min(x+1.62,4.42-x))*ns(vec2(x*3.,w*1.3));alb=mix(alb,texture2D(leaf,vec2(x,w)/1.3).rgb*.45,dirt*.55);
-  N=nm(tn,1.1);N=normalize(vec3(N.x,N.z,-N.y));rough=mix(.92,.80,tr);
+  N=nm(tn,1.1);N=normalize(vec3(N.x,N.z,-N.y));rough=mix(.92,.80,tr);rough=mix(rough,.55,seal*.8);
   float pud=smoothstep(.52,.72,ns(vec2(x*.9,w*.22))*.7+tr*.16+(1.-tn.b)*.18);N=normalize(mix(N,vec3(0,1,0),wetK*(.55+.45*pud)));rough=mix(rough,mix(.36,.07,pud),wetK);alb*=1.-.45*wetK;
  } else if(x<-1.6&&x>-2.22){ /* L-shaped gutter */
   vec3 c=texture2D(con,vec2(x,w)/1.9).rgb;alb=c*.52*(.75+.6*big);float j=abs(fract(w/.6)-.5)*.6;alb*=.45+.55*smoothstep(.0,.014,.3-j);float s=smoothstep(-2.0,-2.2,x);alb*=1.-.25*s;
@@ -429,7 +434,7 @@ void main(){vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;ve
  c+=col*rr*uHead*h*14.;vec3 R=reflect(-V,N);float F=.03+.5*pow(1.-max(dot(N,V),0.),5.);c+=F*op*skyCol(normalize(vec3(R.x,abs(R.y)+.05,R.z)))*(abs(N.y)>.8&&uMap<.5?.04+.2*uWet:abs(N.y)>.3&&uMap>.5?.05+.16*uWet:.45)*mix(1.,.18*uWet,uRough);
  c+=(uMap>.5?texture2D(map,uv_).rgb:col)*em*uEm;gl_FragColor=vec4(fogged(c,P),1.);}`;
 const PROP_VS = inst => `attribute vec3 color;attribute vec2 aE;${inst ? 'attribute vec2 aW;' : ''}varying vec3 P,PQ,N_,col;varying vec2 uv_;varying float em,rr;
-void main(){vec3 q=position;N_=normal;${inst ? 'float z=mod(aW.x+uDist+372.,480.)-372.;q.z+=z;if(aW.y>.5&&aW.y<1.5&&z>uStopZ-uStopR.x-1.&&z<uStopZ+max(7.5,uStopR.y-5.))q.y-=60.;if(zk(z-1.5)>.03&&(aW.y<1.5?uZh.z:uZh.w)>.5)q.y-=900.;' : 'q=(modelMatrix*vec4(position,1.)).xyz;N_=mat3(modelMatrix)*normal;'}col=color;uv_=uv;em=aE.x;rr=aE.y;PQ=q;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
+void main(){vec3 q=position;N_=normal;${inst ? 'float z=mod(aW.x+uDist+372.,480.)-372.;q.z+=z;if(aW.y>2.5)q.y+=wallH(aW.x);if(aW.y>.5&&aW.y<1.5&&z>uStopZ-uStopR.x-1.&&z<uStopZ+max(7.5,uStopR.y-5.))q.y-=60.;if(zk(z-1.5)>.03&&(aW.y<1.5?uZh.z:uZh.w)>.5)q.y-=900.;' : 'q=(modelMatrix*vec4(position,1.)).xyz;N_=mat3(modelMatrix)*normal;'}col=color;uv_=uv;em=aE.x;rr=aE.y;PQ=q;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
 const merge = parts => { const p = [], n = [], u = [], c = [], e = []; for (const [g0, col, m4, em = 0, rt = 0] of parts) { const g = g0.index ? g0.toNonIndexed() : g0.clone(); if (m4) g.applyMatrix4(m4); const k = new THREE.Color(col); p.push(...g.attributes.position.array); n.push(...g.attributes.normal.array); u.push(...g.attributes.uv.array); for (let i = 0; i < g.attributes.position.count; i++) { c.push(k.r, k.g, k.b); e.push(em, rt); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('aE', new THREE.Float32BufferAttribute(e, 2)); return g; };
 const MX = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z);
@@ -442,8 +447,19 @@ const bx = (w, h, d) => new THREE.BoxGeometry(w, h, d), cy = (a, b, h, n = 16) =
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
   /* v1.9.3 no guardrail along the front of a house on the valley side: the yard opens onto the road */
   const HL = {A: 5.6, B: 6.4, C: 6.9}, cut = w => HOUSE_SPOTS.some(([z0, s, k]) => s < 0 && w > z0 - HL[k] && w - 4 < z0 + HL[k]); const ws = [...Array(120)].map((_, i) => -i * 4).filter(w => !cut(w));
-  propI([[g, 0xb9b7ae], [cy(.057, .057, 1.1, 14), 0x8f8f88, MX(-2.47, .22, -2)], [bx(.02, .30, .12), 0xb0aea5, MX(-2.395, .62, -.02)], [bx(.03, .05, .05), 0x6a675f, MX(-2.43, .62, -2)]], ws, undefined, 1);
+  propI([[g, 0x9c9a90], [cy(.057, .057, 1.1, 14), 0x85847b, MX(-2.47, .22, -2)], [bx(.02, .30, .12), 0x939186, MX(-2.395, .62, -.02)], [bx(.03, .05, .05), 0x5a574f, MX(-2.43, .62, -2)]], ws, undefined, 1).material.uniforms.uRough.value = .8;
+  /* v1.9.4 where the rail stops (a yard opens onto the road) it ends in a rounded end piece bent away from the road, as real ones do */
+  { const set = new Set(ws), has = x => set.has(x) || set.has(x - 480) || set.has(x + 480), ea = ws.filter(w => !has(w + 4)), eb = ws.filter(w => !has(w - 4)), cap = new THREE.CylinderGeometry(.14, .14, .28, 14, 1, true, 0, Math.PI);
+    propI([[bx(.05, .28, .55), 0x9c9a90, MX(-2.45, .62, .25, 0, -.45)], [cap, 0x9c9a90, MX(-2.62, .62, .48, 0, -1.2)]], ea, undefined, 1).material.uniforms.uRough.value = .8;
+    propI([[bx(.05, .28, .55), 0x9c9a90, MX(-2.45, .62, -4.25, 0, .45)], [cap, 0x9c9a90, MX(-2.62, .62, -4.48, 0, 1.2 + Math.PI)]], eb, undefined, 1).material.uniforms.uRough.value = .8; }
   propI([[cy(.045, .045, .03, 18), 0xff9a1a, MX(-2.40, .93, -2, Math.PI / 2), 0, 1], [cy(.055, .055, .02, 18), 0x8f8f88, MX(-2.40, .93, -2.02, Math.PI / 2)], [bx(.02, .24, .02), 0x8f8f88, MX(-2.42, .82, -2.02)]], ws.filter(w => Math.round(-w / 4) % 5 === 0), undefined, 1); }
+/* v1.9.4 a chain-link fence along the top of the retaining wall on the hill side, as on the real valley road (posts every 2 m, a top pipe, the mesh) */
+{ const ws = [...Array(240)].map((_, i) => -i * 2).filter(w => !HOUSE_SPOTS.some(([z0, s]) => s > 0 && Math.abs(w - 1 - z0) < 9));
+  propI([[cy(.024, .024, 1.62, 10), 0x8c8b84, MX(5.20, .81, 0)], [cy(.019, .019, 2.0, 8), 0x8c8b84, MX(5.20, 1.56, -1, Math.PI / 2)], [cy(.005, .005, 2.0, 4), 0x77766f, MX(5.20, .08, -1, Math.PI / 2)], [bx(.05, .03, .05), 0x6b6a63, MX(5.20, 1.62, 0)]], ws, undefined, 3).material.uniforms.uRough.value = .8;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const t = new THREE.CanvasTexture(cv); (g => { g.clearRect(0, 0, 128, 128); g.strokeStyle = 'rgba(150,150,142,1)'; g.lineWidth = 3; for (let k = -128; k <= 256; k += 32) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 128, 128); g.stroke(); g.beginPath(); g.moveTo(k, 128); g.lineTo(k + 128, 0); g.stroke(); } })(cv.getContext('2d')); t.anisotropy = 8;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace;
+  const pl = new THREE.PlaneGeometry(2, 1.46); { const u = pl.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 10, u.getY(i) * 7.3); }
+  const m = propI([[pl, 0xffffff, MX(5.20, .82, -1, 0, Math.PI / 2)]], ws, undefined, 3); m.material = SM(PROP_VS(true), PROP_FS.replace('gl_FragColor=vec4(fogged(c,P),1.);', 'gl_FragColor=vec4(fogged(c,P),texture2D(map,uv_).a);'), {map: {value: t}, uMap: {value: 1}, uEm: {value: 0}, con: {value: T.con}, uSelf: {value: 0}, uRough: {value: 1}}, {side: THREE.DoubleSide, alphaToCoverage: true}); }
 /* poles, lamps, wires */
 const lampEm = {value: 0}, POLE = 40, LAMP_P = 80;
 { const pc = 0x9a978e, ws = [...Array(12)].map((_, i) => -i * POLE);
@@ -939,6 +955,15 @@ const houseEm = {value: 0}, HOUSES = [];
   const TX = {};
   /* front at +z; ground at y=0; the footing goes down into the slope */
   const footing = (g, w, d, age) => { const k = 'ft' + w + d; TX[k] = TX[k] || [face('block', w, 7, {age}), face('block', d, 7, {age})]; g.add(wall(TX[k][0], w, 7, 0, -3.5, d / 2 + .006)); for (const e of [1, -1]) g.add(board(d, 7, TX[k][1], MX(e * (w / 2 + .006), -3.5, 0, 0, e * Y))); };
+  /* v1.9.4 what stands round a real house in these hills (seen on the street view of the valley road): a kerosene can, plastic crates,
+     old tyres in a stack, an LP gas pair against the wall, a blue sheet over the firewood weighed down with tyres, a corrugated carport */
+  const tyres = (x, z, n, y0 = 0) => [...Array(n)].map((_, i) => [new THREE.TorusGeometry(.27, .095, 8, 18), 0x1b1b1a, MX(x + (i % 2) * .03, y0 + .095 + i * .18, z, Y)]);
+  const crates = (x, z, n, c) => [...Array(n)].flatMap((_, i) => [[bx(.52, .30, .36), c, MX(x, .15 + i * .3, z, 0, (i % 2) * .08)], [bx(.30, .06, .37), 0x222222, MX(x, .22 + i * .3, z, 0, (i % 2) * .08)]]);
+  const kero = (x, z, c = 0xb3291b) => [[bx(.26, .40, .20), c, MX(x, .2, z)], [cy(.035, .035, .05, 8), c, MX(x + .07, .43, z)], [bx(.12, .04, .06), c, MX(x - .04, .43, z)]];
+  const lpg = (x, z) => [[cy(.18, .18, 1.12, 14), 0x9da2a3, MX(x, .56, z)], [new THREE.SphereGeometry(.18, 12, 6, 0, PI * 2, 0, PI / 2), 0x9da2a3, MX(x, 1.12, z)], [cy(.07, .07, .14, 10), 0x6d7072, MX(x, 1.33, z)], [cy(.008, .008, .5, 4), 0x2a2a28, MX(x, 1.0, z - .19, 0, 0, Y)]];
+  const tarp = (x, z) => [[new THREE.SphereGeometry(1, 14, 8), 0x2c5da6, S4(x, .32, z, 1.3, .55, .7)], [bx(2.2, .55, .9), 0x6b5038, MX(x + .1, .27, z - .1)], ...tyres(x - .5, z, 1, .52), ...tyres(x + .55, z + .1, 1, .5)];
+  const S4 = (x, y, z, a, b, c) => new THREE.Matrix4().makeScale(a, b, c).setPosition(x, y, z);
+  const carport = (x, z, w, l) => [...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([i, j]) => [bx(.07, 2.3, .07), 0x8c8a82, MX(x + i * w / 2, 1.15, z + j * l / 2)]), [bx(w + .3, .04, l + .3), 0xa9b8a6, MX(x, 2.36, z, 0, 0, .05)], [bx(.08, .1, l + .3), 0x8c8a82, MX(x - w / 2, 2.27, z)], [bx(.08, .1, l + .3), 0x8c8a82, MX(x + w / 2, 2.33, z)]];
   const houseA = v => { const g = new THREE.Group(), w = 8.6, d = 6.4, h1 = 2.7, w2 = 6.2, d2 = 5, age = .85, F = 0x3a2c20;
     const T = TX.A = TX.A || {front: face('wood', w, h1, {age, holes: [[.8, 1.25, 4.6, 1.9], [-3.2, 1.05, .9, 1.9], [2.35, 1.25, .5, 1.9]]}), up: face('wood', w2, 2.5, {age, base: 0, holes: [[0, 1.35, 1.8, 1], [2.2, 1.35, 1.2, 1]]}),
       endL: face('wood', d, h1, {age, holes: [[1.2, 1.45, 1.5, .9], [-1.6, 1.3, .7, .7]]}), endR: face('wood', d, h1, {age}), upL: face('wood', d2, 2.5, {age, base: 0, holes: [[.6, 1.25, 1.4, .9]]}), upR: face('wood', d2, 2.5, {age, base: 0}),
@@ -949,6 +974,7 @@ const houseEm = {value: 0}, HOUSES = [];
       [bx(.5, 1.95, .16), 0x3b3027, MX(2.35, 1.25, d / 2 + .08)], [bx(.22, .3, .12), 0x8c8e88, MX(-4.0, 1.6, d / 2 + .06)], [cy(.04, .04, .1, 8), 0x22262a, MX(-4.0, 1.62, d / 2 + .13, Y)],
       ...[-.8, -.3, 2.6, 3.0].map(x => [cy(.13, .1, .22, 10), 0x7a4a30, MX(x, .43, d / 2 + .65)]), ...[-.8, -.3, 2.6, 3.0].map(x => [new THREE.SphereGeometry(.2, 8, 6), 0x2f4220, MX(x, .66, d / 2 + .65)])];
     frame(P, 'z', d / 2, .8, 1.25, 4.6, 1.9, F, 0); frame(P, 'z', d / 2, -3.2, 1.05, .9, 1.9, F, 0); frame(P, 'z', d2 / 2 - .4, -.9, h1 + 1.35, 1.8, 1, F); frame(P, 'z', d2 / 2 - .4, 1.3, h1 + 1.35, 1.2, 1, F); hood(P, 'z', d / 2, -3.2, 2.15, .9);
+    P.push(...kero(w / 2 + .35, d / 2 - .6), ...kero(w / 2 + .35, d / 2 - .9, 0x2b55a0), ...crates(w / 2 + .5, -.6, 3, 0xc9a21a), ...crates(w / 2 + .5, -1.05, 2, 0x2b5c9c), ...lpg(w / 2 + .3, -2.2), ...lpg(w / 2 + .3, -2.6), ...tyres(w / 2 + .6, 1.2, 4));
     g.add(prop(P, null, houseEm)); footing(g, w + 1.4, d + 1.6, .9);
     gable(w, d, h1, .40, T.roof1, g, .7, {gt: T.g1, gut: 1, raft: 1}); const r2 = new THREE.Group(); r2.position.set(-.9, 0, -.4); gable(w2, d2, h1 + 2.5, .48, T.roof2, r2, .6, {gt: T.g2, gut: 2, raft: 1}); g.add(r2);
     g.add(wall(T.front, w, h1, 0, h1 / 2, d / 2 + .005), wall(T.up, w2, 2.5, -.9, h1 + 1.25, d2 / 2 - .4 + .005)); ends(g, T.endL, T.endR, w, d, h1, 0, 0, [[1.2, 1.45, 1.5, .9, v.eng ? W.cool : W.dark, v.eng], [-1.6, 1.3, .7, .7, W.dark, 0]], F);
@@ -961,6 +987,7 @@ const houseEm = {value: 0}, HOUSES = [];
     const P = [[bx(w + 1.2, 7, d + 1.4), 0x5a564d, MX(0, -3.5, 0)], [bx(w, h, d), 0x8b8577, MX(0, h / 2, 0)], [bx(2.2, 2.0, 1.8), 0x5d5a52, MX(w / 2 + 1.3, 1.0, -.8)], [cy(.17, .17, 1.1, 10), 0x9aa0a2, MX(-w / 2 - .3, .55, 1.2)], [cy(.17, .17, 1.1, 10), 0x9aa0a2, MX(-w / 2 - .3, .55, 1.65)], [bx(1.0, .7, .6), 0xc9c6bb, MX(2.6, .35, d / 2 + .35)], lamp(-1.4, 2.1, d / 2 + .08), ...ant(1.5, h + 1.2, 0),
       [bx(.22, .3, .12), 0x8c8e88, MX(3.2, 1.6, d / 2 + .06)], [bx(.7, .02, .02), 0x7d7f7a, MX(-w / 2 - .3, .9, 1.42)]];
     frame(P, 'z', d / 2, 1.6, 1.55, 1.4, .9, F); frame(P, 'z', d / 2, -1.9, 1.15, 2.4, 1.7, F, 0); frame(P, 'z', d / 2, -.15, .98, .85, 1.85, F, 0); hood(P, 'z', d / 2, 1.6, 2.12, 1.4, 0x6b3426); hood(P, 'z', d / 2, -.15, 2.05, .85, 0x6b3426);
+    P.push(...carport(-w / 2 - 1.6, .4, 2.7, 4.6), ...kero(-w / 2 - .45, -1.3), ...tyres(-w / 2 - 2.6, -1.4, 4), ...crates(w / 2 + .5, 1.4, 2, 0x2b5c9c));
     g.add(prop(P, null, houseEm)); footing(g, w + 1.2, d + 1.4, .7);
     gable(w, d, h, .28, T.roof, g, .5, {gt: T.gt, tin: 1, gut: 1}); g.add(board(2.2, 2.0 / Math.cos(.3), T.shed, MX(w / 2 + 1.3, 2.05, -.8, -Y + .3, 0, 0)));
     ends(g, T.endL, T.endR, w, d, h, 0, 0, [[.9, 1.45, 1.1, .8, v.eng ? W.cool : W.dark, v.eng]], F); g.add(wall(T.front, w, h, 0, h / 2, d / 2 + .005), board(1.4, .9, v.eng ? W.cool : W.dark, MX(1.6, 1.55, d / 2 + .02), v.eng ? 1 : 0, houseEm), board(2.4, 1.7, v.up ? (v.sil ? W.silS : W.shoji) : amado, MX(-1.9, 1.15, d / 2 + .02), v.up ? 1 : 0, houseEm), board(.85, 1.85, W.dark, MX(-.15, .98, d / 2 + .02)));
@@ -973,6 +1000,7 @@ const houseEm = {value: 0}, HOUSES = [];
     const P = [[bx(w + 1.4, 7, d + 1.6), 0x56534b, MX(0, -3.5, 0)], [bx(w, h, d), 0xa9a393, MX(0, h / 2, 0)], [bx(w + .3, .06, .75), 0x2e251d, MX(0, 2.97, d / 2 + .32, .1)], [bx(w + .3, .1, .05), 0x2e251d, MX(0, 2.9, d / 2 + .7)], [bx(3.2, 1.0, 2.2), 0x8f8878, MX(0, h + d / 2 * Math.tan(.5) - .1, 0)], lamp(-3.6, 2.4, d / 2 + .08),
       ...[-4.4, -3.9, -3.4].map(z => [cy(.03, .03, 2.4, 5), 0x6f6c66, MX(w / 2 + .6, 1.2 + z * 0, -1.5 + z * .3)]), [bx(.22, .3, .12), 0x8c8e88, MX(4.8, 1.6, d / 2 + .06)], [bx(1.2, .6, .5), 0x6b5a46, MX(-w / 2 + 1.0, .3, d / 2 + .45)]];
     for (let i = 0; i < 6; i++) frame(P, 'z', d / 2, wx(i), 4.2, 1.5, 1.1, F); frame(P, 'z', d / 2, 1.6, 1.2, 3.4, 1.9, F, 0); frame(P, 'z', d / 2, -3.6, 1.05, 1.6, 2.0, F, 0);
+    P.push(...tarp(w / 2 + 1.4, .6), ...crates(-w / 2 - .5, d / 2 - .4, 4, 0xc9a21a), ...crates(-w / 2 - .5, d / 2 - .9, 3, 0x2f7a46), ...lpg(-w / 2 - .3, -1.2), ...lpg(-w / 2 - .3, -1.6), ...kero(-w / 2 - .35, .4));
     g.add(prop(P, null, houseEm)); footing(g, w + 1.4, d + 1.6, 1);
     gable(w, d, h, .5, T.roof, g, .8, {gt: T.gt, gut: 1, raft: 1}); const top = new THREE.Group(); top.position.y = h + d / 2 * Math.tan(.5) + .4; gable(3.6, 2.2, 0, .45, T.top, top, .3, {raft: 1}); g.add(top);
     const vy = h + d / 2 * Math.tan(.5) - .1; for (const s of [1, -1]) g.add(board(3.1, .8, louvre, MX(0, vy, s * 1.105, 0, s < 0 ? PI : 0)));
