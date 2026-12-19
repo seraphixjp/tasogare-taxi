@@ -82,6 +82,7 @@ body:not([data-mode=ride]):not([data-mode=check]) #cap{display:none}
 .ckr button{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:10px}.ckr i{display:block;width:100%;aspect-ratio:3/2;background:#15171e url(img/ck.webp) 0 0/800% 700%}.ckr span{padding:8px 10px 10px;font-size:14px;line-height:1.45}
 
 #say b{font:400 13px 'Noto Sans JP',sans-serif;color:#d9a36a;margin-right:12px}
+@media(max-width:600px){#cap.yo .yl{display:block;font-size:.86em;opacity:.8}}#cap.yo{letter-spacing:.08em;color:#d8dccb;animation:yo 1.7s steps(1) infinite}@keyframes yo{0%,100%{opacity:.92}13%{opacity:.55}17%{opacity:.9}46%{opacity:.7}52%{opacity:.95}81%{opacity:.5}85%{opacity:.88}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 2.2s}
 #fade.on{opacity:1}
 #fade.cut{opacity:1;transition:none}
@@ -202,7 +203,7 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
 <button id="pax" aria-pressed="true">乗客</button>
 <button id="odd" aria-pressed="false">異変テスト</button>
 <select id="fz" aria-label="景色"><option value="">景色：山道</option><option value="tani">石垣の谷</option><option value="tunnel">トンネル</option><option value="bridge">赤い鉄橋</option><option value="station">無人駅</option><option value="village">田んぼの集落</option><option value="drivein">廃ドライブイン</option><option value="machi">上仁田の町なか</option><option value="sekkai">石灰工場</option><option value="ishigaki">石垣の集落</option><option value="keikoku">落石覆いと滝</option><optgroup label="客が待つ場所"><option value="phone">電話ボックス</option><option value="shop">閉まった商店</option><option value="house">民家の門先</option><option value="car">故障車</option><option value="trail">林道の入口</option><option value="clinic">診療所</option></optgroup></select>
-<select id="fo" aria-label="異変を見る"><option value="">異変を見る</option><option value="face">表情が違う</option><option value="cold">寒くなる</option><option value="clock">時計</option><option value="sign">看板</option><option value="card">乗務員証</option><option value="pale">顔が白くなる</option><option value="scene">風景</option><option value="near">ミラーの中だけ近い</option><option value="two">もう一人</option></select>
+<select id="fo" aria-label="異変を見る"><option value="">異変を見る</option><option value="face">表情が違う</option><option value="cold">寒くなる</option><option value="clock">時計</option><option value="pale">顔が白くなる</option><option value="scene">風景</option><option value="near">ミラーの中だけ近い</option><option value="two">もう一人</option></select>
 <select id="fa" aria-label="演出を見る"><option value="">演出を見る</option><option value="A">A 真後ろ</option><option value="B">B 目をふさぐ手</option><option value="C">C 助手席</option><option value="D">D 屋根の上から</option><option value="M">お守りが切れる</option><option value="G">ゲームオーバー</option></select>
 <button id="chk2" hidden>確認モード</button><button id="back">タイトルへ</button>
 </div>
@@ -238,7 +239,7 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
 <section id="title">
 <h1 id="logo"><img class="face" src="img/logo_face.webp" alt="" width="672" height="564"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"></h1>
 <nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button></nav>
-<div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
+<div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音、息づかい: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
 </section>
 <section id="report"><div class="desk"><div id="paper" class="sheet"><div class="ink">
 <h2>乗務日報</h2>
@@ -276,7 +277,7 @@ const U = {
   uLamp: {value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0))}, uOnc: {value: new THREE.Vector4(2.9, .68, -400, 0)}, uVend: {value: new THREE.Vector4(0, 0, 0, 0)}, uVendC: {value: new THREE.Color(.85, .94, 1)},
   uFog: {value: .004}, uCam: {value: new THREE.Vector3()}, sky0: {value: null}, sky1: {value: null}, uTail: {value: 0},
   /* the scenery zone now on the road: entry z, exit z, on, edge length / ground left, right / clearing left, right, hide rail, hide poles / lamp x, y, period, power */
-  uZn: {value: new THREE.Vector4(0, 0, 0, 1)}, uZl: {value: new THREE.Vector4()}, uZr: {value: new THREE.Vector4()}, uZh: {value: new THREE.Vector4()}, uZp: {value: new THREE.Vector4(0, 5, 16, 0)}, uZpc: {value: new THREE.Color(1, .55, .2)}, uZe: {value: 0}, uZc: {value: 0}, uRoof: {value: new THREE.Vector3()}, uLand: {value: 0}, uOld: {value: 0}, /* v2.3 uOld: 1 on the old road */ uDry: {value: 0},
+  uZn: {value: new THREE.Vector4(0, 0, 0, 1)}, uZl: {value: new THREE.Vector4()}, uZr: {value: new THREE.Vector4()}, uZh: {value: new THREE.Vector4()}, uZp: {value: new THREE.Vector4(0, 5, 16, 0)}, uZpc: {value: new THREE.Color(1, .55, .2)}, uZe: {value: 0}, uZc: {value: 0}, uRoof: {value: new THREE.Vector3()}, uLand: {value: 0}, uOld: {value: 0}, /* v2.3 uOld: 1 on the old road */ uDry: {value: 0}, /* v2.6 a flash of lightning */ uBolt: {value: 0},
   /* v1.9 the evening shadows of trees and houses (see roadside.js) */
   uShT: {value: null}, uHv: {value: new Array(10).fill(0)}
 };
@@ -284,7 +285,7 @@ const COMMON = `
 precision highp float;uniform vec3 uRoof;
 uniform float uDist,uBend,uHill,uTime,uWet,uN,uCov,uFog,uStopZ,uTail;uniform vec2 uStopR;uniform vec2 uStopD;
 uniform vec3 uTop,uBot,uGlow,uSunD,uAmb,uGnd,uSunC,uHead,uLampC,uCam;
-uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld;uniform sampler2D uShT;uniform float uHv[10];
+uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld,uBolt;uniform sampler2D uShT;uniform float uHv[10];
 uniform sampler2D sky0,sky1;
 #define TAU 6.2831853
 vec3 bendP(vec3 p){float z=min(p.z,0.);p.x+=uBend*z*z;p.y+=uHill*z*z;return p;}
@@ -309,14 +310,14 @@ float sunLit(vec3 q,float gnd,float self){vec2 uv=vec2((q.x+24.)/50.,fract((q.z-
 float headAt(vec3 P){float s=0.;for(int i=0;i<2;i++){vec3 d=P-vec3(i==0?-.62:.62,.66,-2.35);float r2=dot(d,d);if(d.z>-.2)continue;float iz=1./-d.z,ax=d.x*iz,ay=d.y*iz;
  float h=exp(-ax*ax*7.)*.80+exp(-ax*ax*.9)*.34;float c=-.012+max(0.,-ax-.02)*.2;
  float v=smoothstep(c+.022,c-.02,ay)*exp(min((ay-c)*5.,20.))+.055*exp(-ay*ay*5.);s+=h*v/(r2+42.);}return s;}
-vec3 skyCol(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,h));vec2 a=normalize(d.xz+1e-5),s=normalize(uSunD.xz);float f=max(0.,dot(a,s));f*=f;
+vec3 skyCol(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,h))+vec3(.40,.48,.70)*uBolt;vec2 a=normalize(d.xz+1e-5),s=normalize(uSunD.xz);float f=max(0.,dot(a,s));f*=f;
  b+=uGlow*exp(-h*6.5)*(.12+.88*f*f);
  float az=atan(d.x,-d.z)/TAU;vec2 uv=vec2(az+SUNU,asin(clamp(h,0.,.9999))/1.5707963);
  vec3 t=texture2D(sky0,uv).rgb;t*=t;float l=dot(t,vec3(.2126,.7152,.0722))*SKY0L;
  float o=dot(texture2D(sky1,vec2(az+.5,uv.y)).rgb,vec3(.333));o=o*o*SKY1L;
  vec3 c0=b*(.28+.80*l)+uGlow*.22*f*l*l*exp(-h*2.);vec3 c1=mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.99,1.08),mix(.45,.88,uWet))*(.10+.95*o*o);
  return mix(c0,c1,uCov);}
-vec3 skyFog(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,h));vec2 a=normalize(d.xz+1e-5),s=normalize(uSunD.xz);float f=max(0.,dot(a,s));f*=f;vec3 c=mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.98,1.14),.55)*.80+uGlow*exp(-h*6.5)*(.03+.34*f*f);return mix(c,mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.99,1.08),mix(.45,.88,uWet))*mix(.92,.62,uWet),uCov);}
+vec3 skyFog(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,h))+vec3(.40,.48,.70)*uBolt;vec2 a=normalize(d.xz+1e-5),s=normalize(uSunD.xz);float f=max(0.,dot(a,s));f*=f;vec3 c=mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.98,1.14),.55)*.80+uGlow*exp(-h*6.5)*(.03+.34*f*f);return mix(c,mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.99,1.08),mix(.45,.88,uWet))*mix(.92,.62,uWet),uCov);}
 vec3 fogged(vec3 c,vec3 P){vec3 v=P-uCam;float d=length(v);v/=d;float f=1.-exp(-pow(d*uFog,1.25));vec3 fc=skyFog(vec3(v.x,.035,v.z))*.72*(1.-.985*uZc);
  float g=0.;for(int i=0;i<4;i++){vec3 L=uLamp[i].xyz-uCam;float t=clamp(dot(L,v),0.,d);vec3 e=uLamp[i].xyz-(uCam+v*t);g+=uLamp[i].w/(dot(e,e)+.6);}
  c=mix(c,fc,f);return c+uLampC*g*.0030*(1.+2.5*uWet);}
@@ -4420,7 +4421,7 @@ float stH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec3 drain(vec3 c,float m,float p,float k,float t){c=pale(c,m,max(p,k));float fl=step(.988,stH(vec2(floor(t*9.),3.)))*k;return mix(c,c*c*1.5,fl*smoothstep(.2,.8,m));}
 `;
 const otherT = {t: null}, otherLoad = () => otherT.t || (otherT.t = ['a', 'b', 'c', 'd'].map(q => IMG('m_other_d00_' + q, {clamp: 1})));
-const pM = pass(SUMU + SUMF(META.mir, 'm') + SUMF(META.mir, 'o') + SUMF(META.mir, 'n') + PALE + `uniform sampler2D tO,tHand;varying vec2 vUv;uniform float uWetG,uTime,uHand,uPale,uTwo,uStk,uDo;
+const pM = pass(SUMU + SUMF(META.mir, 'm') + SUMF(META.mir, 'o') + SUMF(META.mir, 'n') + PALE + `uniform sampler2D tO,tHand;varying vec2 vUv;uniform float uGlr,uWetG,uTime,uHand,uPale,uTwo,uStk,uDo;
 ${HANDF}float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 /* v1.9.9 between two pictures: each is pushed along the way its points travel (tMf), so that the movement is continuous */
 uniform sampler2D tMf;uniform vec3 uMf;
@@ -4433,7 +4434,8 @@ void main(){RK=rk;vec4 c;if(uMf.z>.5){vec2 a=vUv,b=vUv;if(uMf.y>-.5){a-=uMf.x*mf
  if(uHand>0.&&al<.98){vec3 f=normalize(vec3(-.1,-.11,1.53)),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);vec2 q=(vUv*2.-1.)*vec2(.16734*3.8593,.16734);float m=hands(vec3(0.,1.33,-.53),normalize(f+r*q.x+u*q.y));t=mix(t,amb*1.05+cd*w1.z*.085+cl*(w2.x+w2.z)*.42+t*.35,m*.82);}
  /* two pinholes beside the head rests */
  if(vUv.y<.19&&(abs(vUv.x-.172)<.026||abs(vUv.x-.718)<.024))al=1.;
- gl_FragColor=vec4(c.rgb+(1.-al)*t*.62,1.);}`, Object.assign({tMf: {value: handT}, uMf: {value: new THREE.Vector3()}, uPale: {value: 0}, uStk: {value: 0}, uTwo: {value: 0}, uHand: {value: 0}, tHand: {value: handT}, tO: {value: rtMO.texture}, uWetG: {value: 0}, uTime: U.uTime}, W, t4('m', mirLoad('none', 'd00')), t4('o', mirLoad('none', 'd00')), t4('n', mirLoad('none', 'd00')), {uDo: {value: 0}}));
+ vec3 gr=vec3(0.);if(uGlr>0.){vec2 q=(vUv-vec2(.5,.42))*vec2(2.6,1.);gr=vec3(1.,.95,.86)*uGlr*((1.-al)*(.35+.9*exp(-dot(q,q)*3.))+.16*exp(-dot(q,q)*1.6));}
+ gl_FragColor=vec4(c.rgb+(1.-al)*t*.62+gr,1.);}`, Object.assign({uGlr: {value: 0}, tMf: {value: handT}, uMf: {value: new THREE.Vector3()}, uPale: {value: 0}, uStk: {value: 0}, uTwo: {value: 0}, uHand: {value: 0}, tHand: {value: handT}, tO: {value: rtMO.texture}, uWetG: {value: 0}, uTime: U.uTime}, W, t4('m', mirLoad('none', 'd00')), t4('o', mirLoad('none', 'd00')), t4('n', mirLoad('none', 'd00')), {uDo: {value: 0}}));
 
 const liveC = document.createElement('canvas'); liveC.width = 1024; liveC.height = 512; const liveT = new THREE.CanvasTexture(liveC); liveT.generateMipmaps = false; liveT.minFilter = THREE.LinearFilter; liveT.colorSpace = THREE.NoColorSpace;
 const segs = {0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg'};
@@ -4454,7 +4456,7 @@ const cardLoad = () => { for (let i = 1; i < 5; i++) if (!cardT[i]) { const im =
 const cardSet = n => { if (!papT || n === papN || !papT.image) return; if (n && !(cardT[n] && cardT[n].complete && cardT[n].naturalWidth)) return; papN = n; papO.then(im => { if (n !== papN) return; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 2048, 1024); if (n) g.drawImage(cardT[n], 1280, 0, 768, 512); papT.image = c; papT.needsUpdate = true; }); };
 
 const pC = pass(SUMU + SUMF(META.pano, 'p') + SUMF(META.pano, 's') + PALE + `
-uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec4 uAtkQ,uAtkC;uniform float uAtkF;uniform vec2 uTan;uniform sampler2D tHand;uniform float uSpd,uHaze,uDoor,uRad;uniform vec2 uNdl;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
+uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec4 uAtkQ,uAtkC;uniform float uAtkF;uniform vec2 uTan;uniform sampler2D tHand;uniform vec4 uHp;uniform float uAtkO;uniform float uSpd,uHaze,uDoor,uRad;uniform vec2 uNdl;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
 float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 EYE=vec3(.37,1.16,.06);
@@ -4483,18 +4485,18 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
   for(int i=0;i<2;i++){float R=i==0?262.:200.,f=i==0?uNdl.x:uNdl.y,an=2.3561945+4.7123890*f;vec2 v=px-(i==0?vec2(1024.,318.):vec2(1600.,330.)),dr=vec2(cos(an),sin(an));
    for(int j=0;j<2;j++){vec2 w=v-(j==0?vec2(5.,9.):vec2(0.));float al=dot(w,dr),ac=abs(dot(w,vec2(-dr.y,dr.x)));float wd=10.*(1.-(al+.18*R)/(1.04*R))+1.2;float m=smoothstep(wd+aa,wd-aa,ac)*smoothstep(-.18*R-aa,-.18*R+aa,al)*smoothstep(.86*R+aa,.86*R-aa,al)*smoothstep(24.-aa,24.+aa,length(v))*rim;
     if(j==0)c.rgb*=1.-.45*m;else c.rgb=mix(c.rgb,amb*vec3(.0283,.0050,.0036)+vec3(2.5,.50,.22)*(cs*w1.x*.0075+cd*w1.z*.105+cl*(w2.x+w2.y)*.003),m);}}}
- vec2 off=vec2(0.);float film=0.;
- if(c.a<.995&&uRain>0.){vec3 bd=vec3(0.);
+ vec2 off=vec2(0.);float film=0.,hpS=99.;
+ if(c.a<.995&&(uRain>0.||uHp.y>0.&&d.z<0.)){vec3 bd=vec3(0.);
   vec3 wn=vec3(0.,.826,-.563);vec3 wc=vec3(0.,1.20,-.66);float t=dot(wc-EYE,wn)/dot(d,wn);vec3 p=EYE+d*t-wc;
   if(d.z<0.&&t>0.&&abs(p.x)<.80&&t<3.){vec2 q=vec2(p.x,dot(p,vec3(0.,.563,.826)));
    /* tandem wipers of a right-hand-drive saloon: pivots at the driver's corner and near the middle, both parked pointing left */
-   const float WT=.70;float since=9.;float P=uWipe,ph=mod(uTime,P);for(int i=0;i<2;i++){vec2 pv=vec2(i==0?.63:-.02,-.475);float A0=.035,A1=i==0?1.66:2.02,LW=i==0?.775:.735;vec2 r=q-pv;float L=length(r),an=atan(r.y,-r.x);float f=(an-A0)/(A1-A0);
+   const float WT=.70;float since=99.;float P=uRain>0.?uWipe:99.,ph=uRain>0.?mod(uTime,P):uTime-uHp.y;for(int i=0;i<2;i++){vec2 pv=vec2(i==0?.63:-.02,-.475);float A0=.035,A1=i==0?1.66:2.02,LW=i==0?.775:.735;vec2 r=q-pv;float L=length(r),an=atan(r.y,-r.x);float f=(an-A0)/(A1-A0);
      if(L<LW&&L>.07&&f>0.&&f<1.){float a=WT*acos(1.-2.*f)/3.14159,b=2.*WT-a;float s1=ph-a,s2=ph-b;if(s1<0.)s1+=P;if(s2<0.)s2+=P;since=min(since,min(s1,s2));}
      float u=ph<2.*WT?.5-.5*cos(ph/WT*3.14159):0.;float bl=A0+(A1-A0)*u;vec2 bd2=vec2(-cos(bl),sin(bl)),bn=vec2(-bd2.y,bd2.x);float al=dot(r,bd2),ac=dot(r,bn);
      float w=mix(.0062,.0038,smoothstep(.34,LW,al)+smoothstep(.36,.08,al)*.8);float m=smoothstep(w+.0016,w-.001,abs(ac))*step(.07,al)*step(al,LW);
      vec2 e0=vec2(0.,-.020),e1=vec2(.42,-.002),pq=vec2(al,ac)-e0,ed=e1-e0;float h=clamp(dot(pq,ed)/dot(ed,ed),0.,1.);float aw=mix(.0085,.0042,h);m=max(m,smoothstep(aw+.0016,aw-.001,length(pq-ed*h)));
      float gl=smoothstep(.0022,.0,abs(ac-w*.45))*step(.07,al);c.rgb=mix(c.rgb,vec3(.0025)+c.rgb*.2+vec3(.010)*gl,m*(1.-c.a));c.a=max(c.a,m*.975);}
-   float wet=uRain*smoothstep(0.,2.0,since);bd=beads(q,.62,wet,0.);vec3 rn=runs(q,uRain*smoothstep(1.2,2.6,since));bd+=rn;film=.10*uRain*smoothstep(.0,.25,since)*smoothstep(.9,.25,since);
+   hpS=since;float wet=uRain*smoothstep(0.,2.0,since);bd=beads(q,.62,wet,0.);vec3 rn=runs(q,uRain*smoothstep(1.2,2.6,since));bd+=rn;film=.10*uRain*smoothstep(.0,.25,since)*smoothstep(.9,.25,since);
   }else{vec2 q=vec2(az*.8,el);bd=beads(q*1.1,.5,uRain,3.)+runs(q*vec2(1.2,1.),uRain);}
   off=-bd.xy*vec2(1./uAsp,1.)*.055/uTan.y;film+=bd.z*.06;}
  /* v1.9.8 heat shimmer over the far road on a summer afternoon */
@@ -4503,6 +4505,9 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
  /* v1.9.8 at speed the world outside smears along lines from the point the car is heading for */
  if(uSpd>.02&&c.a<.99){vec3 fo=vec3(0.,0.,-1.)*uBas;fo*=sign(-fo.z+1e-4);vec2 fe=fo.xy/max(-fo.z,.08)/uTan*.5+.5;vec2 dv=(vUv-fe);float mk=smoothstep(.18,.70,length(dv*vec2(uAsp,1.)))*uSpd*.008;if(mk>.0004){/* v1.9.9 eight taps, each pixel starting elsewhere: a smooth smear, not four ghosts of every pole */vec2 st=dv*mk;float j0=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));vec3 s8=vec3(0.);for(int i=0;i<8;i++)s8+=texture2D(tO,clamp(ou-st*((float(i)+j0)/8.),.002,.998)).rgb;o=s8*.125;}}if(film>0.&&length(off)<.001)o=mix(o,(texture2D(tO,ou+vec2(.006,0.)).rgb+texture2D(tO,ou-vec2(.006,0.)).rgb+texture2D(tO,ou+vec2(0.,.012)).rgb)/3.,min(1.,film*8.));
  if(uHand>0.&&d.z>0.&&c.a<.98){float m=hands(EYE,d);o=mix(o,amb*1.05+cd*w1.z*.09+cl*(w2.x+w2.z)*.45+o*.35,m*.80);}
+ /* v2.6 two palms on the outside of the windscreen, white where the skin is pressed flat; the wiper takes them off */
+ if(uHp.x>.5&&d.z<0.&&c.a<.98&&uAtk.z<=0.){float t=dot(vec3(0.,1.20,-.66)-EYE,vec3(0.,.826,-.563))/dot(d,vec3(0.,.826,-.563));vec3 p=EYE+d*t-vec3(0.,1.20,-.66);vec2 g=vec2(p.x,dot(p,vec3(0.,.563,.826)));
+  if(t>0.){float m=hand1(g,vec2(.47,0.),.16,0.,1.,1.16);if(uHp.x>1.5)m=max(m,hand1(g,vec2(.10,.035),-.14,1.,-1.,1.16));m*=mix(.07,1.,step(uTime-uHp.z,hpS));o=mix(o,vec3(.90,.97,1.)*uHp.w+o*.30,m*.90);}}
  if(uCold>0.&&d.z<0.&&c.a<.98){/* the windscreen mists over from its lower corners, in July */
   float t=dot(vec3(0.,1.20,-.66)-EYE,vec3(0.,.826,-.563))/dot(d,vec3(0.,.826,-.563));vec3 p=EYE+d*t-vec3(0.,1.20,-.66);vec2 g=vec2(p.x,dot(p,vec3(0.,.563,.826)));
   float n=ns(g*vec2(7.,9.))*.55+ns(g*vec2(19.,23.))*.28+ns(g*61.)*.17;float lv=-.44+uCold*(.12+.24*smoothstep(.20,.74,abs(g.x)));float k=smoothstep(lv+.10,lv-.08,g.y+(n-.5)*.16)*step(.0,t)*smoothstep(.86,.78,abs(g.x))*(.60+.40*n);
@@ -4531,11 +4536,11 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
    float f=ns(r*1.1)*.46+ns(r*2.3+3.)*.27+ns(r*4.7+7.)*.16+ns(r*9.5+2.)*.11;float th=1.-abs(2.*ns(r*1.9+a2*1.6+11.)-1.),t2=1.-abs(2.*ns(r*4.1+a1*2.+4.)-1.);
    float k=smoothstep(.22,.86,f)*.80+pow(th,2.)*.10*smoothstep(.30,.62,f);k*=exp(-rr*1.7)*smoothstep(0.,.26,q1)*pow(1.-q1,1.35)*uBrt;
    vec3 li=amb*.80+cs*w1.x*.07+cl*(w2.x+w2.y+w2.z)*.62+cd*w1.z*.040;k=min(k*.72,1.);col=col*(1.-.30*k)+li*k*1.15;}}}
- if(uAtk.z>0.){vec3 l=d*uAtkB;if(l.z<0.){vec2 a=l.xy/(-l.z*uAtk.x*vec2(1.5,1.));vec2 e2=smoothstep(vec2(1.),vec2(.90,.93),abs(a));if(abs(a.x)<1.&&abs(a.y)<1.){vec2 u=(a*.5+.5-uAtkC.xy)/uAtkC.zw;float w=uAtkQ.w;vec4 t=mix(acell(u-w*afl(u,2.*uAtkF),uAtkQ.z),acell(u-(1.-w)*afl(u,2.*uAtkF+1.),uAtkQ.z+1.),w)*e2.x*e2.y*uAtk.z;vec3 q=t.rgb/max(t.a,.004);vec3 aq=pow(q,vec3(2.2))*uAtk.y;/* v1.9.9 the skin is bloodless in the picture; the eye sees it a little lighter than the cloth */{float l=dot(aq,vec3(.34,.52,.14));aq=mix(aq,l*vec3(1.16,1.02,.84),.55);}aq/=1.+1.6*max(aq.r,max(aq.g,aq.b));col=col*(1.-t.a)+aq*t.a;}}}
- gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
+ if(uAtk.z>0.){vec3 l=d*uAtkB;if(l.z<0.){vec2 a=l.xy/(-l.z*uAtk.x*vec2(1.5,1.));vec2 e2=smoothstep(vec2(1.),vec2(.90,.93),abs(a));if(abs(a.x)<1.&&abs(a.y)<1.){vec2 u=(a*.5+.5-uAtkC.xy)/uAtkC.zw;float w=uAtkQ.w;vec4 t=mix(acell(u-w*afl(u,2.*uAtkF),uAtkQ.z),acell(u-(1.-w)*afl(u,2.*uAtkF+1.),uAtkQ.z+1.),w)*e2.x*e2.y*uAtk.z;t*=mix(1.,1.-c.a,uAtkO);vec3 q=t.rgb/max(t.a,.004);vec3 aq=pow(q,vec3(2.2))*uAtk.y;/* v1.9.9 the skin is bloodless in the picture; the eye sees it a little lighter than the cloth */{float l=dot(aq,vec3(.34,.52,.14));aq=mix(aq,l*vec3(1.16,1.02,.84),.55);}aq/=1.+1.6*max(aq.r,max(aq.g,aq.b));col=col*(1.-t.a)+aq*t.a;}}}
+ gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uHp: {value: new THREE.Vector4()}, uAtkO: {value: 0}, uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
-const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes;uniform vec3 uSunS;varying vec2 vUv;
+const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes,uYo;uniform vec3 uSunS;varying vec2 vUv;
 float vh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233))+uTime)*43758.5453);}
 vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
@@ -4554,9 +4559,11 @@ void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=c4.a;
  if(gm>.01){vec3 vd=normalize(uBas*vec3((vUv*2.-1.)*uTan,-1.));vec2 g=vec2(atan(vd.x,-vd.z),vd.y);float du=smoothstep(.88,.99,vn(g*340.))*.30+smoothstep(.55,.9,vn(g*vec2(22.,70.)+3.))*.30+.10;c+=(B1*1.25+B0*.40)*du*gm*.45;}
  /* bright lamps at night streak sideways a little */
  if(uNight>.2){vec3 sk=vec3(0.);for(int i=1;i<7;i++){float o=float(i)*.016;sk+=(texture2D(b1,vUv+vec2(o,0.)).rgb+texture2D(b1,vUv-vec2(o,0.)).rgb)*(1.-float(i)/7.);}c+=sk*.030*uNight;}
- c*=uExp;float v=dot(p,p);c*=1.-.75*v;
+  c*=uExp;float v=dot(p,p);c*=1.-.75*v;
+ /* v2.6 the dark that closes in from the edges while the radio calls */
+ if(uYo.x>.001){float d=length(p)*1.42+(vn(p*5.+vec2(uYo.y*.21,-uYo.y*.13))-.5)*.20+(vn(p*13.-uYo.y*.31)-.5)*.07;float r=mix(1.28,.16,uYo.x);c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722)))*vec3(.96,1.,1.03),smoothstep(0.,.62,uYo.x)*.94);c*=(1.-smoothstep(r-.52,r,d))*(1.-.30*uYo.x);}
  float l=dot(c,vec3(.2126,.7152,.0722));float sh=exp(-l*7.);c=mix(c,vec3(l),.10);c*=mix(vec3(1.),mix(vec3(1.02,.99,.98),vec3(.86,1.02,1.08),uNight),sh*.8);
- c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
+ c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uYo: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
 let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
@@ -4706,12 +4713,12 @@ const mamScene = async (id, watch) => { const ok = () => id === run; await wait(
 /* a dry thread parting, close to the ear */
 const tick = g => { if (!A) return; A.sfx.gain.value = 1; nz('bandpass', 2600, 1.2, g, .001, .035); nz('lowpass', 420, 1, g * .7, .001, .05); };
 /* he comes to at the wheel, somewhere else */
-const mamWake = async id => { const ok = () => id === run, p = save.hit > 1 ? pick2(['shrine', 'grave', 'school'].filter(k => k !== G.dest.id)) : G.dest.id === 'shrine' ? 'grave' : 'shrine', D = DEST.find(d => d.id === p), from = G.start, at = Math.min(END, Math.round(st.min + 34 + Math.random() * 18));
-  G.blank.push({from, to: at, dest: G.dest, signs: [...G.signs], hate: G.hate}); G.row = 2; tellOff(); Object.assign(G, {kaii: false, stuck: 0, dread: 0, seen: 0, late: 0, old: 0, belt: 0, fork: null, vk: 0, vt: 0, cut: false, hold: false, door: 0}); pax.visible = false; outsideOff(true); ghost.visible = false; drawMeter('', false); pM.u.uHand.value = 0; pC.u.uBelt.value = 0; pC.u.uDirt.value = dirtG(); document.body.classList.replace('atk', 'wk');
+const mamWake = async id => { const ok = () => id === run, yo = G.yoD, dn = G.dest ? G.dest.id : '', p = save.hit > 1 ? pick2(['shrine', 'grave', 'school'].filter(k => k !== dn)) : dn === 'shrine' ? 'grave' : 'shrine', D = DEST.find(d => d.id === p), from = yo && !yo.rd ? Math.round(yo.at) : G.start, at = Math.min(END, Math.round(st.min + 34 + Math.random() * 18));
+  G.blank.push({from, to: at, dest: G.dest, signs: [...G.signs], hate: G.hate, yo}); G.yoD = null; if (yo && !yo.q && G.yoL && G.yoL.length) G.yoL[G.yoL.length - 1].hit = 1; G.row = 2; tellOff(); Object.assign(G, {kaii: false, stuck: 0, dread: 0, seen: 0, late: 0, old: 0, belt: 0, fork: null, vk: 0, vt: 0, cut: false, hold: false, door: 0}); pax.visible = false; outsideOff(true); ghost.visible = false; drawMeter('', false); pM.u.uHand.value = 0; pC.u.uBelt.value = 0; pC.u.uDirt.value = dirtG(); document.body.classList.replace('atk', 'wk');
   st.rain = false; st.wet = 0; rain.visible = false; zoneOff(); U.uLand.value = G.land = {shrine: 1, school: 1}[p] || 0; setTime(at); stop.position.z = -17.5; spotShow(D.spot || 'bus'); G.name = D.stop; drawStop(G.name); showMark(p); stopVend.visible = stopJizo.visible = false;
   st.mirror = false; st.yaw = st.ty = st.yaw0; st.pitch = st.tp = -.50; if (A) { A.sfx.gain.value = 1; set(A.tune.gain, 0); set(A.hiss.gain, .02); set(A.rb.gain, .25, 1.5); set(A.breath.gain, 0); }
   await wait(.4); if (!ok()) return; $('fade').className = 'wake'; const look = (y, q) => { if (!drag) { st.ty = y; st.tp = q; } };
-  await wait(2.6); if (!ok()) return; say('', '気が付くと車は停止していた', 5.2); await wait(3.4); if (!ok()) return; look(st.yaw0, -.06); await wait(3.2); if (!ok()) return; const [y, q] = mamAt(); look(y, q + .03); await wait(.8); if (!ok()) return; say('', 'ミラーのお守りが、切れて、なくなっている', 4.2); await wait(4.2); if (!ok()) return; look(st.yaw0, -.06); await wait(1.4); if (!ok()) return;
+  await wait(2.6); if (!ok()) return; say('', '気が付くと車は停止していた', 5.2); await wait(3.4); if (!ok()) return; look(st.yaw0, -.06); await wait(3.2); if (!ok()) return; const [y, q] = mamAt(); look(y, q + .03); await wait(.8); if (!ok()) return; say('', 'ミラーのお守りが、切れて、なくなっている', 4.2); await wait(4.2); if (!ok()) return; if (yo) { look(st.yaw0, -.06); say('', (yo.q ? 'ラジオが、ひとりでに鳴っている' : 'ラジオは、止まっている') + (yo.rd ? '。うしろの客も、いない' : ''), 4); await wait(4); if (!ok()) return; } look(st.yaw0, -.06); await wait(1.4); if (!ok()) return;
   G.vt = 1; $('fade').className = 'on'; await wait(2.8); if (!ok()) return; document.body.classList.remove('wk'); showMark(''); if (at > endOf() - 62) closing(at); else fare(at); };
 
 /* ---------- a new one: from somebody who has ridden before, was brought all the way, and whose story was heard out ---------- */
@@ -5211,7 +5218,7 @@ const OLDR = ['tunnel', 'keikoku', 'bridge', 'sekkai'], NEWR = ['machi', 'villag
 /* what lies at the end of the old road. With somebody in the back there is nothing to choose: these places are there, the others are not */
 const OLDD = ['grave', 'school'], OLDP = 900;
 /* the road changes while the screen is dark */
-const roadTo = async (old, at = -190) => { const id = run, held = () => !G.roam && G.busy; if (held()) return false; G.vt = 1; $('fade').className = 'dip'; await wait(.7); if (id !== run) return false; if (held()) { if ($('fade').className === 'dip') $('fade').className = 'undip'; return false; } G.old = old; if (old) SCR.onc = null; U.uLand.value = old ? 1 : G.land || 0; zoneOff(); stopVend.visible = stopJizo.visible = false; spotShow('bus'); G.zq = (old ? OLDR : NEWR).filter(k => zoneDefs[k]).sort(() => Math.random() - .5); if (!G.arr) nextZone(at); stop.position.z = Math.max(stop.position.z, 4); if ($('fade').className === 'dip') $('fade').className = 'undip'; return true; };
+const roadTo = async (old, at = -190) => { const id = run, held = () => !G.roam && G.busy; if (held()) return false; G.vt = 1; $('fade').className = 'dip'; await wait(.7); if (id !== run) return false; if (held()) { if ($('fade').className === 'dip') $('fade').className = 'undip'; return false; } G.old = old; if (old) SCR.onc = null; U.uLand.value = old ? 1 : G.land || 0; zoneOff(); stopVend.visible = stopJizo.visible = false; spotShow('bus'); G.zq = old ? OLDR.filter(k => zoneDefs[k]).sort(() => Math.random() - .5) : null; if (!G.arr) nextZone(at); stop.position.z = Math.max(stop.position.z, 4); if ($('fade').className === 'dip') $('fade').className = 'undip'; return true; };
 const flowers = async () => { const id = run; await wait(9); if (id === run && G.old && !G.over && !G.out && !G.busy && st.min > 100 && !(save.cl || []).includes('road')) whenQuiet(() => { if (!G.old || save.cl.includes('road')) return; addCl('road'); say('', 'ガードレールが、二本だけ新しい。根もとに、花が供えてある', 6); }); };
 const blink = async () => { for (let k = 0; k < 3; k++) { click(k % 2 ? 1100 : 1500, .07); await wait(.35); } };
 /* with a rider: the sign of the old road, and the turn */
@@ -5252,7 +5259,7 @@ let proT = 0; const proAll = () => { clearTimeout(proT); $('ptx').classList.add(
 const prologue = () => { parkSnd(); let t = .8; $('ptx').className = ''; $('ptx').innerHTML = ''; for (const s of PRO) { const p = document.createElement('p'); p.textContent = s; p.style.animationDelay = t + 's'; t += 1.5 + s.length * .075; $('ptx').append(p); } $('pgo').textContent = 'とばす'; $('pgo').className = ''; clearTimeout(proT); proT = setTimeout(proAll, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : t * 1000); mode('pro'); $('pgo').focus({preventScroll: true}); };
 $('pgo').addEventListener('click', e => { e.stopPropagation(); clearTimeout(proT); rules(); }); $('pro').addEventListener('click', () => { if (!$('ptx').classList.contains('all')) proAll(); });
 /* the rules of the game are the rules of the company. Shown once, after the story and before the first notice; kept in the daily report */
-const KOK = ['勤務は午後五時から午前零時まで。空車で流し、道ばたで待つお客様をお乗せすること。停留所で待つとは限らない。', '祭りの間は、人でないものも手を挙げる。乗せるか、通り過ぎるかは、運転手が決めること。', '姿だけでは見分けがつかない。ミラーの中と、うしろの席とを見くらべること。昨日とちがうところ、話の食いちがいに気をつけること。', 'おかしいと思ったら、口実を作って途中で降ろすこと。通じない口実もある。', 'ただのお客様は、かならず行き先までお送りすること。', '見て見ぬふりを重ねないこと。しまいには、降りてもらえなくなる。', '売上がその日のノルマに届いたら、早く上がってよい。', '襲われて、戻ってきた者はいない。ただ一人、ミラーのお守りが切れていた者を除いて。', 'お守りは、外さないこと。なくしたときは、会社では代わりを渡せない。', '七日目の晩を越えれば、祭りは終わる。'];
+const KOK = ['勤務は午後五時から午前零時まで。空車で流し、道ばたで待つお客様をお乗せすること。停留所で待つとは限らない。', '祭りの間は、人でないものも手を挙げる。乗せるか、通り過ぎるかは、運転手が決めること。', '姿だけでは見分けがつかない。ミラーの中と、うしろの席とを見くらべること。昨日とちがうところ、話の食いちがいに気をつけること。', 'おかしいと思ったら、口実を作って途中で降ろすこと。通じない口実もある。', 'ただのお客様は、かならず行き先までお送りすること。', '見て見ぬふりを重ねないこと。しまいには、降りてもらえなくなる。', '日が暮れてから、ラジオが人を呼ぶ晩がある。聞き入らず、すぐに消すこと。ただし、消したままにはしないこと。', '売上がその日のノルマに届いたら、早く上がってよい。', '襲われて、戻ってきた者はいない。ただ一人、ミラーのお守りが切れていた者を除いて。', 'お守りは、外さないこと。なくしたときは、会社では代わりを渡せない。', '七日目の晩を越えれば、祭りは終わる。'];
 const kokHTML = () => KOK.map((t, i) => `<li><b>${kan(i + 1)}、</b><span>${t}</span></li>`).join('');
 const rules = () => { $('kkl').innerHTML = kokHTML(); $('kpen').textContent = 'うしろは、ゆっくり見ること。'; mode('rule'); $('rule').scrollTop = 0; $('kgo').focus({preventScroll: true}); ruleMore(); setTimeout(ruleMore, 400); };
 /* the paper is longer than a small screen: say so until its end has been reached */
@@ -5335,14 +5342,14 @@ const cryId = k => META.cry && (META.cry[k || st.kind] || META.cry.all);
 const cryLoad = k => { const c = cryId(k); if (A && c) clip(c.f); };
 /* v1.9.9 the blow itself: it starts with the lunge and goes on ringing after the picture has been cut to black */
 const sting = () => { if (!A || muted) return; const id = run; clip('attack').then(b => { if (!b || muted || !G.atk && id !== run) return; const t = A.ctx.currentTime, s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.setValueAtTime(1.15, t); v.gain.setValueAtTime(1.15, t + 1.4); v.gain.linearRampToValueAtTime(0, t + 3.9); s.connect(v).connect(A.fearD); s.start(); s.stop(t + 4); }); };
-const scream = x => { sting(); const c = cryId();
+const scream = x => { sting(); const c = cryId(G.atk && G.atk.who || st.kind);
   if (A && c) { const id = run; clip(c.f).then(b => { if (!b || id !== run) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = (c.r || 1) * (.97 + Math.random() * .06); v.gain.value = c.g || 1; p.pan.setValueAtTime(x, A.ctx.currentTime); p.pan.linearRampToValueAtTime(0, A.ctx.currentTime + .35); s.connect(v).connect(p).connect(A.fear); s.start(0, c.t || 0); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); return; } };
 /* v2.2.1 a sheet of paper is read with the engine off; a question on black, with it idling */
 const PARK = {report: 0, brief: 0, rule: 0, pro: 0, over: 0, ask: .5}, parkSnd = () => { if (A) for (const g of [A.eng, A.road, A.rain]) set(g.gain, 0, .5); };
 /* the programme: tunes and talk are small files fetched when their turn comes */
 const AIR = META.air, BGM = META.bgm, clips = {};
 const clip = f => clips[f] || (clips[f] = fetch(`img/${f}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).catch(() => { setTimeout(() => delete clips[f], 8000); return null; })); /* a sound that could not be fetched is asked for again later */
-const drop = keep => { for (const f in clips) if (!keep.includes(f) && !f.startsWith('cry') && !['accent', 'attack', 'door_op', 'door_cl', 'haunt', 'mushi'].includes(f)) delete clips[f]; };
+const drop = keep => { for (const f in clips) if (!keep.includes(f) && !f.startsWith('cry') && !['accent', 'attack', 'door_op', 'door_cl', 'haunt', 'mushi', 'breath1', 'breath2'].includes(f)) delete clips[f]; };
 /* v1.9.9 the sting under a sudden sight. It swells for half a second, so it is called a little before the thing is seen */
 const accent = (g = 3.4) => { if (!A) return; const id = run, t0 = A.ctx.currentTime; clip('accent').then(b => { if (!b || id !== run || A.ctx.currentTime - t0 > .6) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.value = g; s.connect(v).connect(A.fear); s.start(); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); };
 /* one tune at a time, crossfaded */
@@ -5386,7 +5393,7 @@ const airOn = async odd => { const id = run, a = pickAir(odd), g = G.air; g.n++;
   (me.g || g).on = null; G.tn = (G.tn || 0) + 1; (me.g || g).at = G.T + 34 + Math.random() * 14; };
 /* v2.2 once it will not get out any more the radio is dead until the next fare */
 const radioDead = () => !SET.radio || !!(G.on && G.kaii && G.stuck && !G.out);
-const radioTick = () => { const a = G.air; if (!a || G.over || G.out) return; if (radioDead()) { if (a.on) airStop(); return; } const r = G.kaii ? G.dread - G.off.radio : -1;
+const radioTick = () => { const a = G.air; if (!a || G.over || G.out || YO.on) return; if (radioDead()) { if (a.on) airStop(); return; } const r = G.kaii ? G.dread - G.off.radio : -1;
   if (!a.on) { play(r > 0 ? (a.n % 2 ? 'wrong' : 'bon') : tuneAt(st.min)); if (!G.calling && G.T > 6 && (r > 0 && r < .2 && !a.odd ? (a.odd = true) : r <= 0 && G.T > a.at && G.T < G.len * .84 && !G.arr)) airOn(r > 0); }
 };
 
@@ -5426,11 +5433,13 @@ const KAN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', 
 const canGo = () => save.day > 1 || !!save.pro;
 const titleText = () => { settle(); if (st.min > 120) setTime(70); if (A) setTimeout(titleWake, 400); const on = canGo(), E_ = ['a', 'b', 'c', 'd'].filter(k => save.ends.includes(k) || k === 'd' && save.seen).map(k => '一二三四'['abcd'.indexOf(k)]); $('cont').disabled = !on; $('left').innerHTML = [on ? (save.day > DAYS ? '祭りの翌朝' : `${kan(save.day)}日目　${mamS()}`) : '', save.cl.length ? `前の運転手のこと ${save.cl.length}／${Object.keys(CL).length}` : '', E_.length ? `見た結末 ${E_.join('・')}` : ''].filter(x => x).map(x => `<span>${x}</span>`).join(' '); };
 const ZN = ['tunnel', 'bridge', 'station', 'village', 'drivein', 'machi', 'sekkai', 'ishigaki', 'keikoku'];
-const nextZone = (at, again) => { const have = (G.old ? OLDR : ZN).filter(k => zoneDefs[k]); if (!have.length) return; if (!G.zq || !G.zq.length) G.zq = have.slice().sort(() => Math.random() - .5); G.zl = again && G.zl ? G.zl : G.zq.shift(); zoneGo(G.zl, at, G.kaii && G.tell && G.tell.scene != null && G.dread >= G.tell.scene ? Math.min(1, G.dread + .12) : 0); };
+/* v2.6 on the main road the place that has come least often comes next, counted over the whole week. What also stands on the old road counts for three, so it turns up less here */
+const zonePick = have => { const c = save.zc || Object.fromEntries(OLDR.slice().sort(() => Math.random() - .5).map((k, i) => [k, 1 + i * .7])), L = have.filter(k => k !== G.zl), m = Math.min(...L.map(k => c[k] || 0)), k = pick2(L.filter(k => (c[k] || 0) < m + 1)); both(s => { s.zc = {...c, [k]: (c[k] || 0) + (OLDR.includes(k) ? 3 : 1)}; }); return k; };
+const nextZone = (at, again) => { const have = (G.old ? OLDR : ZN).filter(k => zoneDefs[k]); if (!have.length) return; if (G.old && !(G.zq && G.zq.length)) G.zq = have.slice().sort(() => Math.random() - .5); G.zl = again && G.zl ? G.zl : G.zq && G.zq.length ? G.zq.shift() : zonePick(have); zoneGo(G.zl, at, G.kaii && G.tell && G.tell.scene != null && G.dread >= G.tell.scene ? Math.min(1, G.dread + .12) : 0); };
 
 /* a shift runs from 17:00 to midnight. Fares follow one another; the clock jumps ahead while the taxi is empty */
 const END = 420, jtime = m => { const [h, n] = hm(m), q = n ? kan(n) + '分' : ''; return h === 0 ? '午前零時' + q : `午後${kan(h - 12)}時${q}`; };
-const begin = () => { G.end = null; radioKnob(); shiftS = JSON.stringify(save); run++; initAudio(); endWatch(); if (A) { hush(); A.sfx.gain.value = 1; } G.aired = []; G.fares = []; G.passed = []; G.kq = []; G.kn = 0; G.q = 3; G.blank = []; G.gift = null; G.brkN = 0; G.broke = 0; G.rained = 0; G.wari = 0; G.newCl = []; G.home = 0; G.back = save.back || null; G.regN = 0; G.rule = save.rule || null; G.finN = 0; save.back = null; $('memo').hidden = true; G.row = 0; G.rn = 0; G.tn = Math.floor(Math.random() * 6); G.zq = null; G.zl = null; G.dest = null; $('fade').className = 'cut'; mode('ride'); $('say').hidden = $('exc').hidden = $('qs').hidden = $('fork').hidden = true; fare(0); };
+const begin = () => { G.end = null; radioKnob(); shiftS = JSON.stringify(save); run++; initAudio(); endWatch(); if (A) { hush(); A.sfx.gain.value = 1; } G.aired = []; G.fares = []; G.passed = []; G.kq = []; G.kn = 0; G.q = 3; G.blank = []; G.gift = null; G.brkN = 0; G.broke = 0; G.rained = 0; G.wari = 0; G.newCl = []; G.yoL = []; G.yoD = null; YO.day = 0; G.home = 0; G.back = save.back || null; G.regN = 0; G.rule = save.rule || null; G.finN = 0; save.back = null; $('memo').hidden = true; G.row = 0; G.rn = 0; G.tn = Math.floor(Math.random() * 6); G.zq = null; G.zl = null; G.dest = null; $('fade').className = 'cut'; mode('ride'); $('say').hidden = $('exc').hidden = $('qs').hidden = $('fork').hidden = true; fare(0); };
 /* v1.9.9 whoever rode last night, or was just left standing at the roadside, is not the next one to turn up (rodeW: 1 = anyone, less = rather not) */
 const rodeW = k => ((save.rode || {})[k] === save.day - 1 ? .3 : 1) * ((G.passed || []).some(f => f.who === k) ? .2 : 1), pickW = (L, w) => { const W = L.map(k => rodeW(k) * w(k)); let x = Math.random() * W.reduce((a, b) => a + b, 0); for (let i = 0; i < L.length; i++) if ((x -= W[i]) < 0) return L[i]; return L[L.length - 1]; };
 const regPick = () => { const L = KINDS.filter(k => (save.reg[k] || 0) < 3 && !(save.regOff && save.regOff[k] > save.day) && !G.fares.some(f => f.who === k || f.dest.id === REG[k].dest) && !(ruleOn('dest', REG[k].dest) === 1)); if (!L.length || (G.regN || 0) > 1 || Math.random() > (save.day > 1 ? G.fares.length === 1 && !G.kn ? .6 : .75 : G.fares.length ? .5 : 0)) return null; return pickW(L, k => save.reg[k] > 0 ? 5 : 1); /* a story that has begun comes first, but it stands in the same draw as everyone else */ };
@@ -5489,7 +5498,7 @@ const SPT = {
 /* people keep to places that suit them; the other kind does not always know */
 const spotPick = (kind, odd, again) => { const u = G.spq = (G.spq || []).slice(-2), rs = Object.keys(SPOT).find(k => ruleOn('spot', k)), near = G.dest && G.dest.stop === '大沢' ? ['shop', 'house'] : [G.dest && G.dest.spot], L = Object.keys(SPOT).filter(k => !u.includes(k) && k !== rs && !near.includes(k)), fit = L.filter(k => SPT[k].who[kind]), n = G.spn = (G.spn || 0) + 1; if (again === 3) return 'bus'; if (G.old) return pick2(['bus', 'car', 'trail'].filter(k => k === 'bus' || SPOT[k] && (odd || SPT[k].who[kind]))); if (rs && rs !== (G.dest && G.dest.spot) && (ruleOn('spot', rs) === 1) === odd && (odd || SPT[rs].who[kind]) && u[u.length - 1] !== rs && Math.random() < .6) { u.push(rs); return rs; } const bus = !u.includes('bus') && n > 1 && Math.random() < .28; const id = bus ? 'bus' : pick2(odd && Math.random() < .3 ? L : fit) || 'bus'; u.push(id); return id; };
 /* ---------- an empty taxi: somebody stands at the stop ahead. Stop for them, or drive past ---------- */
-const CLUE_AT = [-82, -50], roamOn = (again, z) => { if (!again && kwRoam()) return; document.body.classList.add('empty'); const odd = G.kaii && Math.random() < .36, dark = st.min > 105, L = odd ? CLUE.odd.filter(c => !c[1] || dark) : Math.random() < (G.kaii ? .4 : .55) ? CLUE.ok[st.kind].map(c => [c]) : CLUE.any.filter(c => !c[1] || dark);
+const CLUE_AT = [-82, -50], roamOn = (again, z) => { if (!again && (yoRoam() || kwRoam())) return; document.body.classList.add('empty'); const odd = G.kaii && Math.random() < .36, dark = st.min > 105, L = odd ? CLUE.odd.filter(c => !c[1] || dark) : Math.random() < (G.kaii ? .4 : .55) ? CLUE.ok[st.kind].map(c => [c]) : CLUE.any.filter(c => !c[1] || dark);
   const sid = G.forceSpot || spotPick(st.kind, G.kaii, again), sp = SPT[sid]; G.forceSpot = null; const here = sp.see ? (odd ? (Math.random() < .5 ? sp.odd : null) : sp.who[st.kind] && Math.random() < .45 ? sp.ok : null) : null, L2 = here ? here.map(c => [c]) : sp.see ? L.filter(c => !/バス|街灯|時刻表/.test(c[0])) : L;
   G.roam = {again, sp, sid, s: 0, ans: '', clue: (l => pick2(l.length ? l : [['こちらを、じっと見ている']]))(G.old ? L2.filter(c => !/街灯|明かり|灯り|販売機/.test(c[0])) : L2)[0].replace(st.min > 125 ? '蝉の声' : '　　', '虫の声'), talk: Math.random() < .6 && !again}; if (G.reg && G.reg.c > 0 && !again) G.roam.clue = `見覚えのある顔だ。${REGN[st.kind]}。こちらに気づいて、会釈した`; G.vt = 1; stop.position.z = z; stopClear(); { let i = G.rn++ % WAY.length; if (G.dest && WAY[i] === G.dest.stop) i = G.rn++ % WAY.length; if (sid === 'house' || sid === 'shop') i = WAY.indexOf('大沢'); G.name = WAY[G.wayI = i]; } drawStop(G.name); stopVend.visible = !G.old && G.rn % 3 === 1; stopJizo.visible = G.rn % 3 === 2; if (SPOT.house) SPOT.house.dead = odd && sid === 'house'; spotShow(sid); if (sid === 'house' && !again) { G.roam.talk = false; const r = G.roam; G.timers.push({at: G.clock + 2.2, r: () => { if (G.roam === r) { wire(2.6); buzz('radio'); say('無線', `${G.name}の神戸様、お迎え願います`, 5.5); } }}); } ghost.visible = again < 3; ghost.material.uniforms.uObj.value.x = [.95, 1.3, 1.85, 0][again]; ghost.material.uniforms.uSc.value.copy(scOf(st.kind)).multiplyScalar(mix(1.25, 2.6, nf)); };
 const scOf = k => ghosts[k].sc || (ghosts[k].sc = ghosts[k].material.uniforms.uSc.value.clone());
@@ -5507,7 +5516,7 @@ const LEARN = 20, learnOn = () => { document.body.classList.add('empty'); G.roam
 const roamStep = dt => { const r = G.roam, z = stop.position.z, id = run; pC.u.uDirt.value = dirtG();
   if (!r.wait) G.rt = (G.rt || 0) + dt * .8 * (r.ans === 'yes' ? .3 : 1); if (G.rt > .25) { setTime(Math.min(END, st.min + G.rt)); G.rt = 0; }
   if (!SET.radio && G.air.on) airStop(); if (r.talk && SET.radio && z > (G.fares.length || G.passed.length ? -205 : -140) && !G.air.on) { r.talk = false; G.air.n = 1; airOn(false); }
-  if (A) { const on = !!G.air.on, [tn, hs] = scNoise(on ? .55 : 1, on ? .05 : .034); set(A.tune.gain, tn); set(A.hiss.gain, hs); set(A.rb.gain, .58, .4); set(A.breath.gain, 0); } if (!G.air.on) play(G.clock < 5.5 && !G.fares.length && !G.passed.length ? 'jingle' : tuneAt(st.min));
+  if (A) { const on = !!G.air.on, [tn, hs] = scNoise(on ? .55 : 1, on ? .05 : .034); set(A.tune.gain, tn); set(A.hiss.gain, hs); set(A.rb.gain, .58, .4); set(A.breath.gain, 0, .1); } if (!G.air.on) play(G.clock < 5.5 && !G.fares.length && !G.passed.length ? 'jingle' : tuneAt(st.min));
   if (r.wait) { stop.position.z = -600; if ((r.wait -= dt) <= 0) roamOn(0, -235); return; }
   if (r.fork) { forkRoam(); return; }
   if (r.again === 3) { /* drove past three times. Now the stop is empty */
@@ -5521,7 +5530,7 @@ const roamStep = dt => { const r = G.roam, z = stop.position.z, id = run; pC.u.u
     st.ty = on ? Math.atan2(EYE.x - gx, d + EYE.z) : st.yaw0; st.tp = on ? Math.max(-.07, gy / d + .01) : -.06; st.fovT = on ? Math.max(b * .28, Math.min(b, Math.atan(6.1 / d) * 360 / Math.PI)) : 0; if (!on) r.look = false; }
   if (!r.ans && r.s === 2 && z > -13) letGo();
   if (r.ans === 'yes' && r.s < 3 && z > -(3.5 + st.v * G.vk / 1.1)) { r.s = 3; G.vt = 0; }
-  if (r.s === 3 && G.vk < .05 && !kwNone(r)) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on || G.old) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。了解しました`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
+  if (r.s === 3 && G.vk < .05 && !wfAt(r) && !kwNone(r)) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on || G.old) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。了解しました`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
   if (r.ans === 'no' && r.s < 5 && z > 3) { r.s = 5; say('', G.kaii && Math.random() < .5 ? `ミラーを見た。${r.sp.at}には、もう誰もいなかった` : 'ミラーの中で、小さくなっていった', 3.6); }
 };
 const pick2 = a => a[Math.floor(Math.random() * a.length)];
@@ -5568,17 +5577,17 @@ const finish = async kind => {
 const report = () => { shiftS = ''; parkSnd();
   G.on = true; $('memo').hidden = true; const F = G.fares, sum = sales(), qn = quota(), yen = n => n.toLocaleString('ja-JP') + '円', did = f => f.kind === 'done' ? `お送りした。${f.tale.done}` : f.kind === 'left' ? `途中で降りていただいた。${f.reg ? REGN[f.who] + 'は、しばらく、この道に立たなかった' : leftOf(f)}` : `途中で降りていただいた。後部座席が濡れていた。${f.tale.freed}`, has = k => F.some(f => f.kind === k);
   const fix = mile(), news = fix || pick2((has('freed') ? MORNING.freed : has('left') && Math.random() < .7 ? MORNING.left : MORNING.done).filter(x => x !== G.morning && !(G.rained && x.includes('雨は、降っていません')) && !(save.day >= DAYS && x.includes('二十六日まで')))); G.morning = news;
-  const note = f => f.kaii ? f.note : SKIP[f.who].replace('停留所', f.place || '停留所'), Q = G.passed.filter((f, i, a) => a.findIndex(g => note(g) === note(f)) === i).slice(0, 4), rest = G.passed.length - Q.length; const rows = [...[...F.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, `${f.dest.place}　${yen(f.yen)}`, did(f)]), ...G.blank.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, '（白紙）', '何も書かれていない。この間のことは、覚えていない']), ...Q.map(f => [f.at, hms(f.at), '見送った客', note(f)]), ...(rest > 0 ? [[END - 1, '', `ほか${kan(rest)}人を見送った`, '']] : [])].sort((a, b) => a[0] - b[0]).map(r => r.slice(1)), ...F.filter(f => f.gift).map(f => ['お守り', '水神社のお守りを、いただいた', 'ミラーに吊るした']), ...F.filter(f => f.lost).map(f => ['忘れ物', f.lost.t, lostText(f)[0]]), ...(G.brkN ? [['通達', '守れなかった', `配車係は、何も言わずに${yenS(500 * G.brkN)}を引いた`]] : []), ['売上', yen(sum), sum >= qn ? `ノルマ ${yen(qn)} を達成` : `ノルマ ${yen(qn)} に届かず。配車係の赤鉛筆。「${save.day >= DAYS ? '不足分は、結構です。お疲れさまでした' : '不足分は、明日に'}」`], ['終業', `${jtime(G.endAt ?? END)}　車庫に戻る`, !G.home && G.endAt < END ? '配車係から、上がるように言われた' : ''], ...(G.newCl.length ? [['前の運転手のこと', G.newCl.map(k => CL[k]).join('。')]] : []), ['翌朝のラジオ', news]];
+  const note = f => f.kaii ? f.note : SKIP[f.who].replace('停留所', f.place || '停留所'), Q = G.passed.filter((f, i, a) => a.findIndex(g => note(g) === note(f)) === i).slice(0, 4), rest = G.passed.length - Q.length; const rows = [...[...F.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, `${f.dest.place}　${yen(f.yen)}`, did(f)]), ...G.blank.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, '（白紙）', '何も書かれていない。この間のことは、覚えていない']), ...Q.map(f => [f.at, hms(f.at), '見送った客', note(f)]), ...(G.yoL || []).filter(f => !f.hit).map(f => [f.at, hms(f.at), 'ラジオを消した', `雑音に、${f.g === 'w' ? '女' : '男'}の声が混じっていた`]), ...(rest > 0 ? [[END - 1, '', `ほか${kan(rest)}人を見送った`, '']] : [])].sort((a, b) => a[0] - b[0]).map(r => r.slice(1)), ...F.filter(f => f.gift).map(f => ['お守り', '水神社のお守りを、いただいた', 'ミラーに吊るした']), ...F.filter(f => f.lost).map(f => ['忘れ物', f.lost.t, lostText(f)[0]]), ...(G.brkN ? [['通達', '守れなかった', `配車係は、何も言わずに${yenS(500 * G.brkN)}を引いた`]] : []), ['売上', yen(sum), sum >= qn ? `ノルマ ${yen(qn)} を達成` : `ノルマ ${yen(qn)} に届かず。配車係の赤鉛筆。「${save.day >= DAYS ? '不足分は、結構です。お疲れさまでした' : '不足分は、明日に'}」`], ['終業', `${jtime(G.endAt ?? END)}　車庫に戻る`, !G.home && G.endAt < END ? '配車係から、上がるように言われた' : ''], ...(G.newCl.length ? [['前の運転手のこと', G.newCl.map(k => CL[k]).join('。')]] : []), ['翌朝のラジオ', news]];
   $('rday').textContent = `${fest(save.day)}　${mamS()}`; save.day++; /* v1.9.9 only what was missing goes over to the next night. A surplus used to be taken off the next quota, and off the one after that, so one good night made the whole week easy */ save.carry = Math.max(-2000, Math.min(0, sum - qn)) + F.reduce((a, f) => a + (f.lost ? lostText(f)[1] : 0), 0); keep(); $('again').textContent = save.day > DAYS ? '祭りの翌朝へ' : '次の日へ';
   $('rows').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</dd>`).join('');
   $('ans').innerHTML = F.map((f, i) => `${kan(i + 1)}人目（${f.dest.place}）は${f.kaii ? '怪異' : '人間'}。` + (f.kaii ? `出ていた異変：${f.signs.join('、') || 'まだ何も出ていなかった'}。通じない口実：${EXC[f.hate][0]}。` : f.quirk ? `${QK[f.quirk]}だけの、ふつうの客。` : ''))
-.concat(G.blank.map(f => `白紙の時間の客（${f.dest.place}）は怪異。出ていた異変：${f.signs.join('、') || 'まだ何も出ていなかった'}。通じない口実：${EXC[f.hate][0]}。`)).concat(G.rule ? [`通達は${G.rule.x ? '、会社が書いたものではなかった（朱印がない）' : '、本物'}。`] : [], G.passed.map(f => `${hms(f.at)}に見送ったのは${f.kaii ? '怪異' : '人間'}。`)).join('<br>');
+.concat(G.blank.map(f => f.yo ? `${f.yo.q ? '白紙の時間は、ラジオを消したままにしていて、聞きつけられた' : '白紙の時間は、ラジオの声に呼ばれていた'}。${f.yo.rd ? `乗せていた客（${f.yo.dest.place}）は${f.yo.kaii ? '怪異。気がついたときには、いなくなっていた' : '人間。車が停まったあと、歩いて帰った'}。` : 'そのとき、車には誰も乗せていなかった。'}` : `白紙の時間の客（${f.dest.place}）は怪異。出ていた異変：${f.signs.join('、') || 'まだ何も出ていなかった'}。通じない口実：${EXC[f.hate][0]}。`)).concat(G.rule ? [`通達は${G.rule.x ? '、会社が書いたものではなかった（朱印がない）' : '、本物'}。`] : [], G.passed.map(f => `${hms(f.at)}に見送ったのは${f.kaii ? '怪異' : '人間'}。`)).join('<br>');
   $('key').open = false; mode('report'); $('again').focus({preventScroll: true}); kwHand();
 };
 
 
 /* ---------- quiet signs: each rider who is not human brings four of these and one of the old ones. Nothing is announced ---------- */
-const SUB = ['face', 'near', 'two', 'pale', 'cold', 'clock', 'card', 'sign', 'scene'], OLD = ['radio', 'loop', 'belt', 'call'], LATE_AT = .74;
+const SUB = ['face', 'near', 'two', 'pale', 'cold', 'clock', 'scene'], OLD = ['radio', 'loop', 'belt', 'call'], LATE_AT = .74;
 const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 /* it turns and smiles only at the very end: the last warning */
 const odd2 = d => d < LATE_AT ? 0 : .5 + (d - LATE_AT) / (1 - LATE_AT) * .5;
@@ -5630,7 +5639,7 @@ const rideStep = dt0 => {
   if (!$('say').hidden && G.clock > sayT) $('say').hidden = true;
   G.vk += (G.vt - G.vk) * Math.min(1, dt * (G.vt > G.vk ? .6 : 1.1)); /* v2.2 pulling away takes a little longer than braking */
   if (A) { const tn = U.uZc.value, pk = PARK[document.body.dataset.mode] ?? 1; set(A.eng.gain, (.28 + .25 * G.vk) * (1 + .5 * tn) * pk, pk < 1 ? .5 : .25); set(A.road.gain, pk < 1 ? 0 : (.05 + .10 * tn) * G.vk); set(A.o.frequency, 30 + 16 * G.vk * pk); set(A.rain.gain, st.rain ? .05 * (1 - tn) * pk : 0, tn > .1 || pk < 1 ? .3 : 1.5); set(A.master.gain, muted || G.cut || KW.hush > 0 ? 0 : .8, G.cut ? .004 : .05); }
-  higStep(); scareStep(dt0); kwStep(dt0); if (CK.on && !G.atk && !G.end && !G.cut && !G.over) { ckStep(dt0); return; } if (G.atk) { atkStep(dt0); return; } if (G.end) { endStep(dt0); return; }
+  higStep(); scareStep(dt0); kwStep(dt0); bkStep(dt0); yoStep(dt0); qtStep(dt0); breStep(dt0); if (CK.on && !G.atk && !G.end && !G.cut && !G.over) { ckStep(dt0); return; } if (G.atk) { atkStep(dt0); return; } if (G.end) { endStep(dt0); return; }
   if (G.over) return;
   MTR.w = st.min >= NIGHT ? 1 : 0; if (G.roam) { roamStep(dt); return; }
   pC.u.uDirt.value = Math.min(1, dirtG() + (G.kaii ? ramp(G.dread, .6, 1) * .16 : 0));
@@ -5644,17 +5653,17 @@ const rideStep = dt0 => {
   if (G.spk && G.spk.length && p > G.spk[0][0] && !G.busy && !G.talking && !G.calling && !G.out && !G.arr && $('say').hidden) say('客', G.spk.shift()[1], 5);
   let tune = 1, hiss = .034, vol = .58, br = 0;
   /* the office calls */
-  if (!G.busy && !G.out && !G.arr && !G.talking && !G.calling && !(G.old && !G.kaii) && $('say').hidden && !(G.air && G.air.on) && (G.calls === 0 ? G.T > G.callAt : G.calls === 1 && (G.kaii && G.off.call < 1 ? G.dread > G.off.call : p > .55))) callIn();
+  if (!G.busy && !G.out && !G.arr && !G.talking && !G.calling && !(G.old && !G.kaii) && $('say').hidden && !(G.air && G.air.on) && !YO.on && (G.calls === 0 ? G.T > G.callAt : G.calls === 1 && (G.kaii && G.off.call < 1 ? G.dread > G.off.call : p > .55))) callIn();
   if (G.calling) vol *= .25; const onAir = !!(G.air && G.air.on); if (onAir) tune = .3;
   if (U.uZc.value > .2) { tune = .2; hiss = .16; }
   if (G.kaii && !G.out) {
     const held = G.busy && !G.late;
-    if (!held) G.dread = Math.min(1, G.dread + dt / G.full * (.3 + .7 * G.vk) + (G.stare > 4 ? dt * .012 : 0));
+    if (!held) G.dread = Math.min(1, G.dread + dt / G.full * (.3 + .7 * G.vk) * (SET.radio || G.stuck ? 1 : 1.25) + (G.stare > 4 ? dt * .012 : 0));
     if (!looking) G.seen = G.dread;
     tellStep(dt, looking); lockStep(); if (G.seen >= LATE_AT) G.signs.add('笑ったまま、こちらを見ている客'); if (G.dread > .34 && (G.gaze += looking ? dt : 0) > 7) G.signs.add('まばたきをしない');
     const r = G.dread - G.off.radio;
     if (r > 0) { if (SET.radio) G.signs.add('ラジオの雑音と無音'); const w = .5 + .5 * Math.sin(G.clock * .9) * Math.sin(G.clock * 2.3); hiss = .05 + .3 * w; tune = 1 - .8 * w; if (onAir) { tune = .3; hiss *= .5; } else if (r > .28) vol = 0; }
-    br = ramp(G.dread, .74, .97) * .05 * (.5 + .5 * Math.sin(G.clock * 1.7)) ** 2;
+    br = ramp(G.dread, .74, .97) * .6;
     /* the seat next to you says somebody is in it */
     if (!G.belt && G.dread > G.off.belt && !G.late) { G.belt = 9; G.beltT = 0; G.signs.add('空の助手席の警告音'); }
     if (G.belt > 0) { G.belt -= dt; G.beltT -= dt; if (G.beltT <= 0) { G.beltT = .92; chime(); } pC.u.uBelt.value = G.beltT > .42 ? 1.5 : .15; if (st.yaw > .62 || G.belt <= 0) { G.belt = -1; pC.u.uBelt.value = 0; } }
@@ -5663,7 +5672,7 @@ const rideStep = dt0 => {
     if (G.dread >= 1) {
       if (!G.late) { G.late = G.clock; $('fork').hidden = $('memo').hidden = true; airStop(); busyUI(true); $('exc').hidden = true; if (A) { set(A.eng.gain, .1, 1); } }
       const s = G.clock - G.late; vol = 0; G.vt = .35; G.seen = 1;
-      if (A) { set(A.eng.gain, .06, .8); set(A.road.gain, 0, .8); set(A.rain.gain, 0, .8); } br = .11 * (.5 + .5 * Math.sin(G.clock * 1.7)) ** 2;
+      if (A) { set(A.eng.gain, .06, .8); set(A.road.gain, 0, .8); set(A.rain.gain, 0, .8); } br = 1;
       if (s > 5 && !G.said.z) { G.said.z = 1; say('', '……着きましたよ', 9); }
       if (looking && s > 5) G.eye = (G.eye || 0) + dt; else G.eye = 0;
       if (G.eye > 1.1 || s > 8.5) { playAtk(G.next); return; }
@@ -5675,8 +5684,8 @@ const rideStep = dt0 => {
     if (G.arr === 1 && !G.lock && stop.position.z > -75 && !G.out && (!G.busy || G.fin)) { G.lock = 1; busyUI(true); $('exc').hidden = true; }
     if (G.arr === 1 && G.lock && stop.position.z > -17.5) { G.arr = 2; G.vt = 0; if (G.quirk === 'quiet') G.qk = 1; const id = run, gv = mamGive() ? mamGift(id) : 0, bye = () => say('客', (G.quirk === 'quiet' ? TIRED[st.kind] : '') + G.tale.bye, 5.5), at = (t, f) => wait(t + gv).then(() => { if (id === run) f(); }); if (gv) at(0, bye); else bye(); at(4, () => { doorOpen(); glance(); }); at(6, glanceBack); at(6.75, () => { pax.visible = false; DR.dip = .8; outside(false, true); }); at(7.5, () => glance(1)); at(8.5, doorShut); at(11.6, () => finish('done')); }
   }
-  [tune, hiss] = scNoise(tune, hiss); const rd = radioDead(); if (rd) vol = 0;
-  if (A) { set(A.tune.gain, tune); set(A.hiss.gain, hiss); set(A.rb.gain, vol, rd ? .05 : .4); set(A.breath.gain, br, .1); } radioTick();
+  [tune, hiss] = scNoise(tune, hiss); const rd = radioDead(); if (YO.on) vol = .58; if (rd) vol = 0; yoRide(p);
+  if (A) { set(A.tune.gain, tune); set(A.hiss.gain, hiss); set(A.rb.gain, vol, rd ? .05 : .4); set(A.breath.gain, 0, .1); BRE.a = br; } radioTick();
   $('gtalk').disabled = G.busy || G.talkCd > 0 || G.calling; askUI();
 };
 
@@ -5700,7 +5709,7 @@ const atkCap = a => Math.atan(Math.tan(ATK[a].fov * Math.PI / 360) * .95 * Math.
 const FRONT = {yaw: 0, pitch: -5, fov: 68};
 const aimAt = (a, sp, o) => { const q = o || ATK[a]; G.hold = true; drag = null; st.mirror = false; tog($('gm'), false); tog($('mirror'), false); G.aim = {y: (q.yaw + (cam.aspect < 1 ? q.po || 0 : 0)) * Math.PI / 180, p: q.pitch * Math.PI / 180, sp}; const F = Math.tan((q.fov - 5) * Math.PI / 360); st.fovT = cam.aspect > 1 ? Math.max(46, Math.atan(F / cam.aspect) * 360 / Math.PI) : q.fov - 5; };
 /* one moment of the movement, hung in the car at the angle it was drawn for. ph: 't' turning 0..11, 'l' coming 0..7. al: how far it has come out of the dark. shake: in degrees */
-const pose = (a, ph, p, al = 1, zoom = 1, shake = 0) => { const t = atkT[st.kind + a], u = pC.u; if (!ph || !t || !t.image) { u.uAtk.value.z = 0; return; } const q = ATK[a], T = Math.tan(q.fov * Math.PI / 360), L = ph === 'l', n = L ? 6 : 10, i = Math.max(0, Math.min(n, Math.floor(p))), my = q.m * T, dp = zoom > 1 && L && p > 4 ? Math.atan(my * Math.max(0, 1 - (zoom - 1) * 1.1)) - Math.atan(zoom * my) : 0, x = performance.now() / 1000, j = (f, s) => Math.sin(x * f + s) * Math.sin(x * f * .37 + s * 2) * shake * Math.PI / 180, m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(q.pitch * Math.PI / 180 + dp + j(83, 0), q.yaw * Math.PI / 180 + j(71, 2), j(97, 4) * .8, 'YXZ'));
+const pose = (a, ph, p, al = 1, zoom = 1, shake = 0) => { const t = atkT[(G.atk && G.atk.who || st.kind) + a], u = pC.u; if (!ph || !t || !t.image) { u.uAtk.value.z = 0; return; } const q = ATK[a], T = Math.tan(q.fov * Math.PI / 360), L = ph === 'l', n = L ? 6 : 10, i = Math.max(0, Math.min(n, Math.floor(p))), my = q.m * T, dp = zoom > 1 && L && p > 4 ? Math.atan(my * Math.max(0, 1 - (zoom - 1) * 1.1)) - Math.atan(zoom * my) : 0, x = performance.now() / 1000, j = (f, s) => Math.sin(x * f + s) * Math.sin(x * f * .37 + s * 2) * shake * Math.PI / 180, m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(q.pitch * Math.PI / 180 + dp + j(83, 0), q.yaw * Math.PI / 180 + j(71, 2), j(97, 4) * .8, 'YXZ'));
   u.tAtk.value = L ? t.l : t.t; u.tHand.value = t.f; u.uHand.value = 0; u.uAtkB.value.setFromMatrix4(m); u.uAtkQ.value.set(4, L ? 2 : 3, i, Math.min(1, p - i)); u.uAtkC.value.set(...(L ? [0, 0, 1, 1] : t.c)); u.uAtkF.value = (L ? 11 : 0) + i; u.uAtk.value.set(T * zoom, mix(1.25, .72, nf) * q.g * (L ? mix(q.e, q.b, Math.min(1, p / 4)) : mix(1, q.e, sst(p, 3, 10))), al); };
 const poseOff = () => { pC.u.uAtk.value.z = 0; pC.u.tHand.value = handT; };
 /* [time, action]. v1.9.9 no sound is made up for it any more: the engine and the rain fall away, and the only thing heard is the voice. go(g, sheet, to, seconds, ease) moves it; rest = stand still for a while that is never the same */
@@ -5725,7 +5734,7 @@ const SCORE = {
 const atkReady = t => !!(t && (t.image || t.bad));
 const playAtk = (a, v0) => { const t = atkLoad(st.kind, a), v = v0 ? v0 : G.watch ? a : SCORE[a + 2] && Math.random() < .4 ? a + 2 : a; cryLoad(); if (A) clip('attack'); if (!G.watch && !CK.on) { both(s => { s.bit = 1; }); } G.atk = {a, L: SCORE[v](), t: 0, i: 0, ph: '', p: 0, ft: 0, z: 0, z0: 1, bed: 1, k: .2, rest: 0, hot: 0}; G.late = G.late || 1; busyUI(true); airStop(); $('exc').hidden = true; $('say').hidden = true; pC.u.uBelt.value = 0; G.belt = -1; hush(); document.body.classList.add('atk'); if (A) { set(A.rb.gain, 0, .05); set(A.breath.gain, 0, .05); } };
 const atkStep = dt => { const g = G.atk, L = g.L; G.vt = 0; if (A) { set(A.eng.gain, .13 * g.bed, g.k); set(A.road.gain, .02 * g.bed, g.k); set(A.rain.gain, st.rain ? .03 * g.bed : 0, g.k); }
-  if (g.t === 0 && !atkReady(atkT[st.kind + g.a])) { g.w = (g.w || 0) + dt; if (g.w < 8) return; }
+  if (g.t === 0 && !atkReady(atkT[(g.who || st.kind) + g.a])) { g.w = (g.w || 0) + dt; if (g.w < 8) return; }
   const n = g.i; if (g.rest > 0) g.rest -= dt; else { g.t += dt; while (g.i < L.length && g.t >= L[g.i][0] && !(g.rest > 0)) { g.z = 0; g.z0 = 1; L[g.i++][1](g); } }
   if (g.pax === 0) { pax.visible = false; g.pax = 1; } G.flick = !!g.flick; pC.u.uBelt.value = g.belt ? 1.6 : 0;
   if (g.to) { aimAt(g.a, g.to[1], g.to[0]); g.to = null; }
@@ -5751,10 +5760,10 @@ const gameOver = (first, day) => { run++; tellOff(); G.old = 0; Object.assign(G,
   at(9.5, () => { $('fade').className = 'slow'; e.vol = .5; }); at(6, () => say('運転手', '……あれ。朝、か', 3.6)); at(2.6, () => { e.vol = .18; e.hiss = .05; }); at(.4, () => { e.vol = 0; e.hiss = .02; });
   news('n1', '「続いて、県内のニュースです」', .7); S.push([t + 7.6, () => { e.goneTo = 1; }]);
   news('n2', '「国道253号で行方が分からなくなっていた上仁田交通のタクシー運転手が、今朝、谷底に落ちた車の中から、遺体で見つかりました」', .9);
-  news('n3', '「車は、ガードレールを突き破って転落したとみられています。後部座席は、ひどく濡れていたということです」', .9); S.push([t, () => { e.night = 1; st.clkO = [0, 0]; }]);
+  const yd = G.yoD; G.yoD = null; news('n3', yd ? '「車は、ガードレールを突き破って転落したとみられています。' + (yd.q ? 'カーラジオは、切られたままだったということです」' : 'カーラジオは、雑音を流したままだったということです」') : '「車は、ガードレールを突き破って転落したとみられています。後部座席は、ひどく濡れていたということです」', .9); S.push([t, () => { e.night = 1; st.clkO = [0, 0]; }]);
   at(VO.n4[1] + VO[dk][1] + .9, () => { say('ラジオ', `「車内に残されていた乗務日報は、${first <= 15 ? kan(first) + '日目の夜' : 'ある夜を最後'}${first <= 15 ? 'で' : 'に'}、途切れていました」`, VO.n4[1] + VO[dk][1] + .6); });
   news('n5', '「警察は、運転手がその夜のうちに亡くなっていたとみて、調べています」', 1.6); at(.2, () => { e.hiss = .12; rx(); });
-  at(VO.r6[1] + 1.6, () => { wire(VO.r6[1]); say('無線', '三号車、三号車、応答、願います。', VO.r6[1] + .5); }); at(VO.r7[1] + 1.2, () => { wire(VO.r7[1]); say('無線', '三号車、応答、ありません。', VO.r7[1] + .5); e.hiss = .02; }); at(.1, () => { pax.visible = true; G.seen = 1; drawMeter(730, true); click(2100, .05, .006); }); at(5.2, () => { if (A) { e.hiss = 0; } say('客', '……やっと、着きましたね', 4.6); }); at(1, () => overPage()); e.S = S.sort((a, b) => a[0] - b[0]); };
+  at(VO.r6[1] + 1.6, () => { wire(VO.r6[1]); say('無線', '三号車、三号車、応答、願います。', VO.r6[1] + .5); }); at(VO.r7[1] + 1.2, () => { wire(VO.r7[1]); say('無線', '三号車、応答、ありません。', VO.r7[1] + .5); e.hiss = .02; }); if (yd) { at(1.4, () => { e.hiss = .10; }); at(5.2, () => { cap(''); say(yd.g === 'w' ? '女の声' : '男の声', yd.last, 4.6); }); at(1, () => overPage()); e.S = S.sort((a, b) => a[0] - b[0]); return; } at(.1, () => { pax.visible = true; G.seen = 1; drawMeter(730, true); click(2100, .05, .006); }); at(5.2, () => { if (A) { e.hiss = 0; } say('客', '……やっと、着きましたね', 4.6); }); at(1, () => overPage()); e.S = S.sort((a, b) => a[0] - b[0]); };
 const endStep = dt => { const e = G.end; if (!e.t) radioKnob(); e.t += dt; while (G.end && e.i < e.S.length && e.t >= e.S[e.i][0]) e.S[e.i++][1]();
   if (e.goneTo) e.gone = Math.min(1, e.gone + dt / 5.5); pC.u.uGone.value = e.gone < .001 ? 0 : sst(e.gone, 0, 1); if (e.night && st.t < .9) { const nt = Math.min(.9, st.t + dt / 17); st.t = nt; if (Math.floor(nt * 80) !== e.nq) { e.nq = Math.floor(nt * 80); applyTime(); } }
   if (A && G.end) { const on = sst(e.t, 3, 9); set(A.eng.gain, .42 * on, .6); set(A.road.gain, .05 * on, .6); set(A.rb.gain, .5, .4); set(A.tune.gain, e.vol * 2, .8); set(A.hiss.gain, e.hiss * on * 2, .4); set(A.breath.gain, 0); play('news'); } };
@@ -5919,10 +5928,10 @@ const SC = {
   dark:   {c: () => nf > .6 && !G.old && !(zone.def && zone.def.tunnel) && (st.v0 || 0) > 5, go: () => { SCR.hl = 1.7; click(240, .14, .02); }},
 };
 const SC_WHIS = ['……まだ、着きませんか', '……運転手さん。そこを、左です', '……ここで、いいです。……ここで', '……ねえ。……ねえ', '……どうして、止まってくれなかったの'];
-const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.memo = false; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
+const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.memo = false; SCR.win = 0; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
 /* v1.9.7 while something plainly wrong is going on outside (red lamps, a figure on the road, the phone box, the meter or clock acting up), the radio loses the station: only noise */
-const scLoud = () => SCR.lamp > 0 || !!SCR.fig || (onc.visible && onc.position.z > -190 && (oncU.uFace.value > 0 || onc.vz < 0)) || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.dome > 0 || SCR.hl > 0 || !!G.flick;
-const scNoise = (tune, hiss) => { if (!scLoud()) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
+const scLoud = () => SCR.lamp > 0 || !!SCR.fig || (onc.visible && onc.position.z > -190 && (oncU.uFace.value > 0 || onc.vz < 0)) || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.dome > 0 || SCR.hl > 0 || !!G.flick || bkOn();
+const scNoise = (tune, hiss) => { if (YO.on) return yoNoise(); if (!scLoud()) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
 const scareStep = dt => {
   if (SCR.run !== run) { scareOff(); SCR.run = run; SCR.m0 = st.min; }
   if (SCR.day !== save.day || st.min < SCR.m0 - 30) { Object.assign(SCR, {day: save.day, n: 0, cd: 0, used: []}); SCR.m0 = st.min; }
@@ -5943,13 +5952,13 @@ const scareStep = dt => {
   if (A && A.out) set(A.out.g.gain, doorAjar() ? .14 : .05, .3);
   if (quiet) return;
   /* one that is waiting for its moment */
-  const a = SCR.arm; if (a) { const s = SC[a.k]; if (s.e && !empty) { SCR.arm = null; SCR.mir = null; } else if (G.clock > a.until) { SCR.arm = null; SCR.mir = null; SCR.memo = false; if (SCR.ring < 3) SCR.ring = 0; } else if (s.wait()) { SCR.arm = null; s.go(); } return; }
+  const a = SCR.arm; if (a) { const s = SC[a.k]; if (s.e && !empty) { SCR.arm = null; SCR.mir = null; } else if (G.clock > a.until) { SCR.arm = null; SCR.mir = null; SCR.memo = false; if (SCR.win === 1) SCR.win = 0; if (SCR.ring < 3) SCR.ring = 0; } else if (s.wait()) { SCR.arm = null; s.go(); } return; }
   /* a new one? */
   SCR.cd -= dm; if (!SET.sc || SCR.cd > 0 || SCR.n >= 3 + save.day) return;
   const day = Math.max(1, Math.min(7, save.day || 1)), rate = (SET.sc < 2 ? .5 : 1) * .017 * (1 + (day - 1) / 3) * (.03 + .97 * sst(st.min, 105, 400));
   if (Math.random() > rate * dm * (self.SCX || 1)) return; if (self.SCLOG) SCLOG.push(st.min);
   const ok = Object.keys(SC).filter(k => (!SC[k].e || empty) && (SC[k].wait || SC[k].c()) && !SCR.used.includes(k)); if (!ok.length) { SCR.used = []; return; }
-  const k = self.SCFORCE && ok.includes(SCFORCE) ? SCFORCE : pick2(ok), s = SC[k]; if (self.SCLOG) SCLOG.push(k); SCR.used.push(k); SCR.n++; SCR.cd = 13 + Math.random() * 9;
+  const k = self.SCFORCE && ok.includes(SCFORCE) ? SCFORCE : bkPick(ok), s = SC[k]; if (self.SCLOG) SCLOG.push(k); SCR.used.push(k); SCR.n++; SCR.cd = 13 + Math.random() * 9;
   if (s.wait) { SCR.arm = {k, until: G.clock + 150}; if (s.arm) s.arm(); } else s.go();
 };
 
@@ -5961,6 +5970,7 @@ const ckMir = (v, hold, p0 = 0, pale = .72) => ({v: 'mir', go() { mq.v = v; mq.h
 const ckSeat = s => ({v: 'back', go() { seatXLoad(st.kind, s); G.stuck = s === '4' ? 1 : 0; mq.hold = 0; }, step() { pM.u.uPale.value = .72; if (G.seatV !== s) seatPut(s); }});
 /* a quiet sign, grown in a few seconds. late: the eyes come to it only once it is there */
 const ckTell = (k, tv, v, o = {}) => ({v: o.late ? 'front' : v, t: o.t, go() { mq.hold = 0; tellNew([k]); if (tv) G.tv[k] = tv; if (k === 'face') { if (tv === 'mir') mirLoad(st.kind, 'e00'); else seat2Load(st.kind); } G.dread = o.d || .02; if (k === 'scene' && tv === 'far') G.farP = {z: -82, at: 0}; }, step(dt) { if (o.run) setTime(Math.min(419, st.min + dt * o.run)); G.dread = Math.min(.72, G.dread + dt / 9); const L = CK.late || !o.late && v === 'mir'; if (o.late && !CK.late && CK.t > 2.4) { CK.late = 1; ckLook(v); } if (k === 'two' && G.two && CK.t % 3 < dt) G.two.was = false; tellStep(dt, !!L); if (k === 'scene' && tv === 'far' && G.farP && G.farP.z < -5) ckAim(-2.5, 1, G.farP.z, Math.max(8, 600 / -G.farP.z)); }});
+const ckYo = g => { SET.radio = true; radioKnob(); const L = YOB.filter(b => b.g === g); CK.yo = (CK.yo || 0) + 1; yoGo(L[CK.yo % L.length]); };
 const ckSign = k => ({v: 'front', go() { signLoad(); CK.put = 0; }, step() { const g = SGRP[k]; if (!g) return; if (!CK.put) { if (signSet(k, true)) { g.position.z = k === 'missing' ? -34 : -50; CK.put = 1; } return; } const m = SWAP[k].b; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere.center.clone().applyMatrix4(m.matrixWorld); ckAim(b.x, b.y, b.z, Math.max(8, Math.min(30, 170 / -b.z))); }});
 const ckSc = (k, v, o = {}) => ({v, empty: 1, t: o.t, go() { if (o.z) zoneGo(o.z, -40); if (o.pre) o.pre(); else SC[k].go(); }, step: o.step});
 const ckOnc = {step() { if (SCR.onc || oncU.uFace.value || CK.t < 8) { if (onc.position.z < -8 && onc.position.z > -90) ckAim(2.95, 1.15, onc.position.z, Math.max(5, Math.min(40, 220 / -onc.position.z))); } }};
@@ -5974,7 +5984,9 @@ const CKL = [
   ['電話ボックスが鳴る', '音', {...ckSc('phone', 'front', {t: 300, pre() { if (SPOT.phone) spotShow('phone'); SCR.ring = 3; stop.position.z = -80; }}), s: 12}], ['踏切の音', '音', {...ckSc('cross', 'front'), s: 18}], ['屋根の上を歩く音', '音', {...ckSc('roof', 'front', {t: 300}), s: 8}], ['後ろの窓を叩く音', '音', {...ckSc('knock', 'back', {t: 300}), s: 6}], ['ラジオの雑音', '音', {v: 'dash', go() {}, step() { if (A) { const w = .5 + .5 * Math.sin(CK.t * 1.3) * Math.sin(CK.t * 3.1); set(A.rb.gain, .58, .2); set(A.tune.gain, .06 + .16 * w); set(A.hiss.gain, .16 + .2 * (1 - w)); } }, s: 8}], ['ラジオが話しかけてくる', '音', {...ckSc('radio', 'dash'), s: 7}], ['おかしな無線', '音', {...ckSc('wire', 'front'), s: 7}], ['空の後席からの声', '音', {...ckSc('whisper', 'front'), s: 6}],
   ['真後ろ', '襲撃', ckAtk('A', 'A')], ['真後ろ（最初に振り返ったとき）', '襲撃', ckAtk('A', 'A2')], ['目をふさぐ手', '襲撃', ckAtk('B', 'B')], ['助手席', '襲撃', ckAtk('C', 'C')], ['助手席（突然）', '襲撃', ckAtk('C', 'C2')], ['フロントガラスの上から', '襲撃', ckAtk('D', 'D')], ['ゲームオーバー', '襲撃', {v: 'front', s: 120, go() { gameOver(1, 3); G.watch = true; $('skip').hidden = false; }}]];
 const CKG = [['客の変化', 0, 8], ['客の異変', 8, 12], ['車の中', 12, 22], ['車の外', 22, 36], ['音と声', 36, 44], ['襲撃', 44, 51]];
-const ckHas = i => { const x = CKL[i][2]; return i > 0 && i < 8 ? META.mf9.includes(CK.kind) : !x.atk || !!META.atk9[CK.kind + '_' + x.atk]; };
+/* v2.6 changed letters could not be made out in the dark: no longer in the game. They keep their place here, because the small pictures go by number */
+const CKX = [16, 26, 27, 28];
+const ckHas = i => { const x = CKL[i][2]; if (CKX.includes(i)) return false; return i > 0 && i < 8 ? META.mf9.includes(CK.kind) : !x.atk || !!META.atk9[CK.kind + '_' + x.atk]; };
 const ckText = () => { $('ckn').textContent = CKL[CK.i][0]; $('ckc').textContent = `${CK.i + 1} / ${CKL.length}　${CKL[CK.i][1]}`; tog($('cka'), CK.auto); $('cka').textContent = CK.auto ? '止める' : '順に見る'; };
 const ckGo = i => { const n = CKL.length; i = (i + n) % n; if (!ckHas(i)) { const d = i < CK.i ? -1 : 1; let k = 0; while (!ckHas(i) && k++ < n) i = (i + d + n) % n; } CK.i = i; CK.t = 0; CK.late = 0; CK.done = false; const x = CKL[i][2];
   initAudio(); endWatch(); scareOff(); hush(); run++; zoneOff(); U.uLand.value = 0; spotShow('bus'); stopVend.visible = stopJizo.visible = false; stop.position.z = -300; $('fade').className = ''; $('say').hidden = true; cap(''); showMark('');
@@ -5987,7 +5999,7 @@ const ckNext = () => { if (CK.i === CKL.length - 1 && CK.auto) { ckList(); retur
 /* an attack has ended in the dark: on to the next one, or wait */
 const ckBack = () => { if (CK.auto) ckNext(); else ckList(); };
 const ckIdle = () => { endWatch(); scareOff(); hush(); run++; Object.assign(G, {on: false, over: true, atk: null, end: null, cut: false, kaii: false, flick: false, hold: false, stuck: 0, mf: ''}); mq.hold = null; pM.u.uPale.value = 0; $('fade').className = ''; $('say').hidden = true; cap(''); document.body.classList.remove('atk'); };
-const ckDraw = () => { const g = $('ckt'); g.textContent = ''; for (const [h, a, b] of CKG) { const t = document.createElement('h3'); t.textContent = h; const d = document.createElement('div'); d.className = 'ckr'; for (let i = a; i < b; i++) { const e = document.createElement('button'), p = document.createElement('i'), s = document.createElement('span'); if (META.ck) { p.style.backgroundPosition = `${(i % 8) / 7 * 100}% ${Math.floor(i / 8) / 6 * 100}%`; } s.textContent = CKL[i][0]; e.append(p, s); e.disabled = !ckHas(i); if (e.disabled) s.textContent += '（準備中）'; e.addEventListener('click', () => { CK.auto = false; ckGo(i); }); d.append(e); } g.append(t, d); } };
+const ckDraw = () => { const g = $('ckt'); g.textContent = ''; for (const [h, a, b] of CKG) { const t = document.createElement('h3'); t.textContent = h; const d = document.createElement('div'); d.className = 'ckr'; for (let i = a; i < b; i++) { if (CKX.includes(i)) continue; const e = document.createElement('button'), p = document.createElement('i'), s = document.createElement('span'); if (META.ck) { p.style.backgroundPosition = `${(i % 8) / 7 * 100}% ${Math.floor(i / 8) / 6 * 100}%`; } s.textContent = CKL[i][0]; e.append(p, s); e.disabled = !ckHas(i); if (e.disabled) s.textContent += '（準備中）'; e.addEventListener('click', () => { CK.auto = false; ckGo(i); }); d.append(e); } g.append(t, d); } };
 const ckList = () => { CK.auto = false; ckIdle(); CK.on = true; ckDraw(); mode('check'); $('ck').hidden = true; $('ckg').hidden = false; };
 const ckQuit = () => { CK.on = false; CK.auto = false; ckIdle(); mq.hold = null; $('ckg').hidden = true; toFree(); titleText(); mode('title'); };
 $('chk').addEventListener('click', () => { setOpen(false); ckList(); }); $('chk2').addEventListener('click', ckList); /* the check mode gives everything away: it is only for the copy on this computer */
@@ -6068,6 +6080,150 @@ const kwHand = () => { const e = $('kwh'), s = kwS(), d = save.day - 1; e.classN
   X('前を向くと、助手席にいる', '裏切り', {s: 18, atk: 'C', go: go(() => KWE.seat.go(CK.kind))});
   X('日報をつかむ手', '裏切り', {s: 99, go: go(() => { $('rday').textContent = fest(3); $('rows').innerHTML = [['18:02〜19:40', '車庫前　2,130円', 'お送りした'], ['20:05〜21:33', '水神社　1,830円', '途中で降りていただいた。後部座席が濡れていた'], ['売上', '3,960円', ''], ['終業', '午前零時　車庫に戻る', '']].map(r => `<dt>${r[0]}</dt><dd>${r[1]}<small>${r[2]}</small></dd>`).join(''); $('ans').textContent = ''; $('again').textContent = '次の日へ'; mode('report'); kwHand(); const id = run; wait(13).then(() => { if (id === run) ckBack(); }); })});
   CKG.push(['裏切り', a, CKL.length]); }
+
+/* ---------- v2.6 four big frights that can be seen in the dark: palms slammed on the windscreen, a car that comes up behind with its lights on, lightning with a crowd in it, a face at the driver's window.
+   They count for nothing and end nothing, like everything in scare.js ---------- */
+const BK = {run: -1, hp: null, tg: null, bl: null, wf: null, big: []};
+const bkOff = () => { if (BK.wf) { G.hold = false; poseOff(); } Object.assign(BK, {run, hp: null, tg: null, bl: null, wf: null}); pC.u.uHp.value.set(0, 0, 0, 0); pC.u.uAtkO.value = 0; pM.u.uGlr.value = 0; U.uBolt.value = 0; for (const c of CROWD) c.m.visible = false; };
+const bkOpen = () => !(zone.def && zone.def.tunnel) && !(zone.cover > .05) && U.uZc.value < .05;
+/* something heavy against the car: the recording of the door, slowed down and dull */
+const bkThump = (pan, g, rate = .62) => { if (!A || muted) return; clip('door_cl').then(b => { if (!b) return; const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = rate; f.type = 'lowpass'; f.frequency.value = 1500; v.gain.value = g; p.pan.value = pan; s.connect(f).connect(v).connect(p).connect(A.sfx); s.start(); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); };
+/* 1. the palms */
+const hpGo = () => { BK.hp = {t: 0, n: 0}; };
+const hpStep = dt => { const h = BK.hp; if (!h) return; const u = pC.u.uHp.value; h.t += dt;
+  if (h.n === 0) { h.n = 1; u.set(1, 0, time, 1); accent(); bkThump(.25, 1.3); buzz('shut'); st.shake = Math.max(st.shake || 0, .022); }
+  if (h.n === 1 && h.t > .16) { h.n = 2; u.x = 2; bkThump(-.2, 1.5, .55); buzz('heart'); st.shake = Math.max(st.shake, .032); }
+  u.w = (.62 + 1.1 * Math.exp(-h.t * 3.2)) * mix(.55, .115, nf);
+  if (h.n === 2 && h.t > 3) { h.n = 3; if (!(pC.u.uRain.value > 0)) u.y = time; }
+  if (h.t > (u.y ? 4.45 : 6.2)) { BK.hp = null; u.set(0, 0, 0, 0); } };
+/* 2. the car behind. z: metres behind the mirror */
+const tgGo = () => { BK.tg = {t: 0, z: 150, k: 0, n: 0}; };
+const tgStep = dt => { const g = BK.tg; if (!g) return; g.t += dt; const T = 5.4, p = Math.min(1, g.t / T);
+  if (g.n === 0) { g.z = 3.4 + 146 * (1 - p) ** 1.75; g.k = sst(g.t, 0, 1.2) * (1 + 1.6 * sst(p, .7, 1)); if (A) { set(A.eng.gain, .42 + .55 * p * p, .2); set(A.road.gain, .14 + .30 * p * p, .2); set(A.o.frequency, 46 + 62 * p * p, .1); } if (p > .93) st.shake = Math.max(st.shake || 0, .006);
+    if (p >= 1) { g.n = 1; g.t = 0; accent(); buzz('heart'); } }
+  else if (g.n === 1) { g.k = 2.6 + 1.6 * Math.min(1, g.t / .2); if (g.t > .42) { g.n = 2; g.t = 0; g.k = 0; g.z = 999; if (A) { set(A.eng.gain, .2, .03); set(A.road.gain, .05, .03); } } }
+  else if (g.t > 1.3) { BK.tg = null; if ($('say').hidden) say('', '後ろには、何もいない', 3.2); } 
+  pM.u.uGlr.value = g.n === 2 ? 0 : (1 - sst(g.z, 5, 46)) * g.k * .55; };
+const tgGl = gl => { const g = BK.tg; if (!g || g.n === 2) return; const s = 1.1 + Math.min(3.2, g.z * .03), k = g.k * mix(.8, 1.9, nf), y = .74 + Math.sin(time * 23) * .006; gl(-.64, y, g.z, s, k, k * .95, k * .84); gl(.64, y, g.z, s, k, k * .95, k * .84); };
+/* what its lamps do to the inside of the car: rear shelf first, then everything */
+const tgLit = w2 => { const g = BK.tg; if (!g || g.n === 2) return; const k = g.k * 22 / (g.z * g.z + 60) * mix(.3, 1, nf); w2.z += k * .85; w2.y += k * .42; w2.x += k * .24; };
+/* 3. lightning. The first time a crowd stands on both sides of the road, the second time nobody does */
+const CROWD = []; for (const [i, z] of [-7.5, -10, -13, -16.5, -20, -25, -31, -38, -47, -58].entries()) for (const s of [-1, 1]) { const k = KINDS[(i * 2 + (s > 0 ? 3 : 0)) % 5], o = scFigs[k], m = o.clone(), om = o.material, u = om.uniforms, q = new THREE.ShaderMaterial({vertexShader: om.vertexShader, fragmentShader: om.fragmentShader, defines: om.defines, extensions: om.extensions, side: om.side, transparent: true, depthWrite: false});
+  q.uniforms = Object.assign({}, u, {uObj: {value: new THREE.Vector3()}, uA: {value: 1}, uGh: {value: .22}, uWt: {value: 0}, uNt: {value: 0}}); m.material = q; m.visible = false; m.renderOrder = 3; S.add(m); CROWD.push({m, x: s < 0 ? -2.35 - .25 * (i % 3) : 4.25 + .3 * (i % 2), z: z - (s > 0 ? 2.5 : 0)}); }
+const blGo = () => { BK.bl = {t: 0, n: 0, d: st.dist}; };
+const bkThunder = (g, d) => { if (!A) return; const v = A.ctx.createGain(); v.gain.value = g; v.connect(A.env); const o = A.to; A.to = v; nz('lowpass', 900, .5, .55, .02, .5, 160, d); nz('lowpass', 210, .6, 1.2, .10, 1.9, 70, d + .06); nz('lowpass', 120, .6, 1.1, .5, 4.2, 45, d + .5); nz('lowpass', 170, .6, .6, .3, 2.6, 50, d + 1.7); A.to = o; };
+const blEnv = t => SET.calm ? .55 * sst(t, 0, .12) * (1 - sst(t, .35, .9)) : Math.max(t < .09 ? 1 : 0, t > .17 && t < .30 ? .8 : 0, t >= .30 ? .8 * Math.exp(-(t - .30) * 7) : 0);
+const blStep = dt => { const b = BK.bl; if (!b) return; b.t += dt; const two = b.t > 4.3, t = two ? b.t - 4.3 : b.t, f = blEnv(t); U.uBolt.value = f < .01 ? 0 : f;
+  if (b.n === 0) { b.n = 1; accent(); bkThunder(.60, .9); buzz('heart'); } if (b.n === 1 && two) { b.n = 2; bkThunder(.38, 1.3); }
+  for (const c of CROWD) { c.m.visible = !two && t < .62; if (c.m.visible) { const u = c.m.material.uniforms; u.uObj.value.set(c.x, 0, c.z + (st.dist - b.d) * .999); u.uA.value = SET.calm ? 1 - sst(t, .4, .62) : 1; u.uNt.value = nf * .4; } }
+  if (b.t > 6) { BK.bl = null; U.uBolt.value = 0; for (const c of CROWD) c.m.visible = false; } };
+/* what the flash lights up, on top of the night */
+const blLit = () => { const f = U.uBolt.value; if (!f) return; U.uAmb.value.r += .30 * f; U.uAmb.value.g += .36 * f; U.uAmb.value.b += .50 * f; U.uSunC.value.r += .9 * f; U.uSunC.value.g += 1.05 * f; U.uSunC.value.b += 1.4 * f; };
+/* 4. the driver's window, while he waits for somebody to get in on the other side. true: it has the moment to itself */
+const WFY = -83, wfLoad = () => { const K = kwKinds('A').filter(k => k !== st.kind); if (!SCR.wk || SCR.wk === st.kind || !K.includes(SCR.wk)) SCR.wk = pick2(K); return SCR.wk ? atkLoad(SCR.wk, 'A') : null; };
+const wfPose = (p, al) => { const a = ATK.A, o = [a.yaw, a.pitch]; a.yaw = WFY; a.pitch = -3; kwPose(BK.wf.k, 'A', 'l', p, al); a.yaw = o[0]; a.pitch = o[1]; pC.u.uAtkO.value = 1; };
+const wfAt = r => { if (SCR.win !== 1 || !SCR.wk) return false; const t = atkT[SCR.wk + 'A']; if (!atkReady(t) || t.bad) return false; SCR.win = 2; r.s = 3.5; wfGo(() => { r.s = 3; }); return true; };
+const wfGo = done => { const id = run, ok = () => id === run && BK.wf; BK.wf = {k: SCR.wk, s: 0, p: .5, t: 0}; const tap = () => side(.75, () => { nz('bandpass', 2300, 3.2, .30, .001, .05); nz('lowpass', 560, 1, .42, .001, .08); }); (async () => {
+  tap(); await wait(.26); if (!ok()) return; tap(); await wait(.5); if (!ok()) return; say('', '運転席の窓を、叩く音がした', 2.6); await wait(.9); if (!ok()) return;
+  drag = null; GL.s = 0; if (st.mirror) kwMir(false); G.hold = true; st.ty = (WFY + 3) * Math.PI / 180; st.tp = -.03; BK.wf.s = 1; while (st.yaw > st.ty + .28) { await wait(.03); if (!ok()) return; }
+  BK.wf.s = 2; accent(); bkThump(.7, 1.1, .7); buzz('heart'); st.shake = Math.max(st.shake || 0, .03); await wait(1.15); if (!ok()) return; KW.dark = .22; BK.wf.s = 3; poseOff(); pC.u.uAtkO.value = 0; await wait(1.0); if (!ok()) return; say('', '窓の外には、誰もいない', 3); await wait(.9); if (!ok()) return;
+  st.ty = st.yaw0; st.tp = -.06; G.hold = false; BK.wf = null; await wait(.9); if (id === run) done(); })(); };
+const wfStep = dt => { const w = BK.wf; if (!w) return; if (w.s === 1) { w.p = Math.min(1, w.p + dt * .5); wfPose(w.p, 1); } if (w.s === 2) { w.t += dt; w.p = Math.min(4.3, w.p + dt * (w.p < 4 ? 15 : .3)); wfPose(w.p, 1); } };
+Object.assign(SC, {
+  hands:  {c: () => bkOpen() && nf > .3 && (st.v0 || 0) > 5 && !KW.look && !G.out && !G.arr, go: hpGo},
+  tail:   {c: () => nf > .4 && (st.v0 || 0) > 8 && !G.out && !G.arr && !(G.roam && G.roam.s > 0 && G.roam.s < 5), go: tgGo},
+  flash:  {c: () => bkOpen() && nf > .6 && (st.v0 || 0) > 5, go: blGo},
+  window: {e: 1, wait: () => SCR.win === 2, arm: () => { SCR.win = 1; SCR.wk = ''; }, go: () => {}}});
+/* half of all frights are one of these, until each has been seen */
+const BIG = ['hands', 'tail', 'flash', 'window'], bkPick = ok => { const L = ok.filter(k => BIG.includes(k) && !BK.big.includes(k)); if (!L.length || Math.random() < .4) return pick2(ok); const k = pick2(L); BK.big.push(k); if (BK.big.length >= 4) BK.big = []; return k; };
+const bkOn = () => !!(BK.hp || BK.tg || BK.bl || BK.wf);
+const bkStep = dt => { if (BK.run !== run) { bkOff(); if (A) clip('door_cl'); } if (SCR.win === 1 && G.roam && G.roam.s >= 0) { if (!SCR.arm) SCR.win = 0; else wfLoad(); } if (!bkOn()) return; if (G.atk || G.cut || G.over || G.end) { bkOff(); return; } hpStep(dt); tgStep(dt); blStep(dt); wfStep(dt); };
+
+/* ---------- v2.6 the other half of the radio: leave it off, and what it covered up comes nearer. Only after dark. About a minute of quiet is free; after two and a half it is there.
+   Switched on again it draws back eight times as fast. Not counted while the radio is dead of itself, nor without the frights ---------- */
+const QT = {run: -1, dk: 0, t: 0, n: 0, br: 0, w: 0, k: ''};
+const QTL = [[62, 'やけに、静かだ。自分のものではない息づかいが、聞こえる'], [92, '後ろの窓を、叩く音がする'], [110, '「……ねえ」'], [124, '耳もとで、声がした。「……聞こえてる、でしょう」'], [138, '「……みつけた」']];
+const qtKnock = () => side(-.5, () => [0, .28, .56, 1.7, 1.98].forEach((d, i) => { nz('bandpass', 2000, 3.5, i > 2 ? .34 : .22, .001, .05, 2000, d); nz('lowpass', 500, 1, i > 2 ? .46 : .30, .001, .09, 500, d); }));
+const qtStep = dt => { if (QT.run !== run) { QT.run = run; if (G.over && !G.roam && G.start === 0) QT.t = 0; QT.w = 0; } const m = document.body.dataset.mode, live = G.on && (m === 'ride' || m === 'ask') && !G.over && !G.atk && !G.cut && !G.end && !G.watch && !CK.on && SET.sc > 0;
+  { const to = live && !SET.radio ? .42 * sst(QT.t, 100, 150) : 0; QT.dk = to > QT.dk ? to : G.cut ? 0 : Math.max(to, QT.dk - dt * .35); }
+  if (!live) { if (QT.br) { QT.br = 0; if (A) set(A.car.gain, scale(SET.veh), .2); } if (G.cut || G.end || m === 'title' || m === 'brief' || m === 'report') { QT.t = 0; QT.n = 0; } return; }
+  if (SET.radio) { QT.t = Math.max(0, QT.t - dt * 8); } else if (!(G.kaii && G.stuck) && !G.out && !G.fin && G.vk > .2 && nf > .45) QT.t += dt;
+  while (QT.n > 0 && QT.t < QTL[QT.n - 1][0] - 12) QT.n--;
+  const t = QT.t, k = SET.radio ? 0 : sst(t, 50, 85); if (k > 0 || QT.br > 0) { QT.br = k; if (A) set(A.car.gain, scale(SET.veh) * (1 - .72 * k), .4); if (k <= 0) QT.br = 0; }
+  if (SET.radio) return;
+  if (t > 112 && !QT.k) { const K = kwKinds('B').filter(k => k !== st.kind); QT.k = pick2(K) || ''; } if (t > 112 && QT.k) atkLoad(QT.k, 'B');
+  if (QT.n < QTL.length && t >= QTL[QT.n][0] && ($('say').hidden || t > QTL[QT.n][0] + 5)) { const q = QT.n++; say('', QTL[q][1], 4.4); if (q === 1) qtKnock(); if (q >= 2) { buzz('heart'); nz('bandpass', 850, .8, .05, .35, 1.6); } }
+  if (t >= 150 && !(G.roam && G.roam.s >= 3 && G.roam.s < 5) && (G.roam || !G.busy) && !doorAjar() && G.arr !== 2 && !bkOn() && !YO.on) qtAtk(); };
+const qtAtk = () => { const rd = !G.roam && pax.visible, own = rd && G.kaii, k = own ? st.kind : QT.k; if (!k) return; const t = atkLoad(k, own ? G.next : 'B'); if (!own && (!atkReady(t) || t.bad)) return; QT.t = 0; QT.n = 0; QT.k = ''; QT.br = 0; if (A) set(A.car.gain, scale(SET.veh), .2);
+  G.yoD = {q: 1, id: 'q', g: /woman|granny/.test(k) ? 'w' : 'm', last: '……やっと、聞こえた', rd, kaii: own, dest: rd ? G.dest : null, at: st.min}; SET.radio = true; setKeep(); radioKnob();
+  G.roam = null; $('pick').hidden = $('exc').hidden = true; document.body.classList.remove('empty'); scareOff(); if (own) playAtk(G.next); else { playAtk('B', 'B'); G.atk.who = k; } };
+
+/* ---------- v2.6 somebody breathing: two recordings. breath2 goes on and on behind him, dull and far at first; breath1 is one single breath, at one ear and then at the other, once it is close.
+   BRE.a is set every frame by a ride that goes wrong (1 = right before it comes), QT by the silence ---------- */
+const BRE = {a: 0, L: null, S: null, nx: 0, sd: 1, off: 0}, BRR = {woman: 1.13, boy: 1.12, granny: 1.07, man: .97, worker: .94};
+const breStep = dt => { const ra = BRE.a; BRE.a = 0; if (!A) return; const m = document.body.dataset.mode, live = G.on && (m === 'ride' || m === 'check') && !G.atk && !G.cut && !G.end && !G.over && !(KW.hush > 0) || G.roam && m === 'ride' && !G.atk && !G.cut;
+  const q = SET.radio ? 0 : QT.t, qa = QT.br ? QT.br * mix(.35, 1, sst(q, 88, 146)) : 0, lv = live ? Math.max(ra, qa) : 0, near = live ? Math.max(sst(ra, .45, 1), QT.br ? sst(q, 100, 146) : 0) : 0, hard = G.atk || G.cut || G.end;
+  if (lv > 0 || ra > 0 || QT.t > 40) { clip('breath1'); clip('breath2'); }
+  let l = BRE.L; if (lv > .01 && !l) { l = BRE.L = {}; clip('breath2').then(b => { if (!b) { BRE.L = null; return; } const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.loop = true; s.loopStart = .05; s.loopEnd = 23.855; s.playbackRate.value = ra > qa ? BRR[st.kind] || 1 : .93; f.type = 'lowpass'; f.frequency.value = 600; v.gain.value = 0; p.pan.value = -.45; s.connect(f).connect(v).connect(p).connect(A.fearM); s.start(0, .05); Object.assign(l, {s, f, v}); }); }
+  const one = BRE.S; if (one && one.end < A.ctx.currentTime) BRE.S = null; if (one && (hard || lv <= 0)) set(one.v.gain, 0, .05);
+  if (l && l.v) { set(l.v.gain, lv <= 0 ? 0 : (.10 + .62 * lv) * (BRE.S ? .22 : 1), hard ? .04 : lv <= 0 ? .25 : .5); set(l.f.frequency, mix(650, 5200, near), .6);
+    BRE.off = lv > 0 ? 0 : BRE.off + dt; if (BRE.off > 2.5) { try { l.s.stop(); } catch (e) {} BRE.L = null; BRE.off = 0; } }
+  BRE.nx -= dt; if (near > .4 && BRE.nx <= 0 && !BRE.S) { BRE.nx = mix(11, 7.6, near) + Math.random() * 2; const g = .42 + .55 * near, sd = BRE.sd = -BRE.sd, r = (ra > qa ? BRR[st.kind] || 1 : .93) * mix(.97, 1.04, Math.random()), id = run; clip('breath1').then(b => { if (!b || id !== run || G.atk || G.cut) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = r; v.gain.value = g; p.pan.value = sd * .82; s.connect(v).connect(p).connect(A.fearM); s.start(); BRE.S = {v, end: A.ctx.currentTime + 5.2 / r}; }); } };
+
+/* ---------- v2.6 the voice on the radio. After dark the station goes under, and somebody in the noise calls him. While he listens the dark closes in from the edges and the headlights give out;
+   at the end: a click, and nothing. Switched off in time, it is over. It comes to an empty car and to a full one, at most once a night ---------- */
+const YO = {run: -1, on: 0, k: 0, t: 0, hl: 1, hn: 0, re: 0, day: 0, at: 999, q: null, li: -1, ci: 0, nx: 0};
+/* g: whose voice. Four lines each, closer every time; the last one is heard clearly */
+const YOB = [
+  {id: 'w1', g: 'w', l: ['こ……っち……へ…おい……で', 'はし……の…むこ……うに……いる…の', 'みず……は…つめた……く……ない…よ', '……あと、すこし']},
+  {id: 'w2', g: 'w', l: ['むか……え…に……きて……くだ…さい', 'もう……ずっ…と……たって……いる…の', 'ライト……が…みえ……ま……す', '……ああ。やっと、きた']},
+  {id: 'w3', g: 'w', l: ['おか……え…り……なさ……い', 'ごは……んが…さめ……ます……よ', 'くつ……は…ぬい……で……きて…ね', '……はやく、あがって']},
+  {id: 'w4', g: 'w', l: ['おど……り…ま……しょ……う', 'ひと……り…たり……ない……の', 'わ……の…なか……へ……どう…ぞ', '……これで、そろった']},
+  {id: 'w5', g: 'w', l: ['うん……てん…しゅ……さ……ん', 'まえ……の…かた……も……ここ…に', 'せき……を…あけて……あり……ます', '……となりへ、どうぞ']},
+  {id: 'm1', g: 'm', l: ['さん……ごう…しゃ……きこ……える…か', 'その……みち…は……ちが……う…ぞ', 'ひだ……り…へ……きる……ん…だ', '……ハンドルを、はなせ']},
+  {id: 'm2', g: 'm', l: ['おー……い……おー……い', 'そこ……に…いる……の……か', 'かわ……を…さがし……て……いる…ぞ', '……いた。みつけたぞ']},
+  {id: 'm3', g: 'm', l: ['こっち……だ…こっち……へ……こい', 'あかり……を…けし……て……くれ', 'まぶ……しくて…かお……が……みえ…ん', '……よし。きえた']},
+  {id: 'm4', g: 'm', l: ['もう……かえ…ろ……う……や', 'むら……の…もの……は……みんな…いる', 'おま……え…の……せき……も……ある', '……さあ、すわれ']},
+  {id: 'm5', g: 'm', l: ['ほん……じつ…の……ほう……そう…は', 'これ……で…おわ……り……で…す', 'まだ……きい…て……いる……かた…へ', '……おむかえに、あがります']}];
+const YOT = [2.6, 8.2, 13.8, 20], YOE = 23.4;
+/* never two endings at once, never on a night when the office has ordered the radio on */
+const yoCan = () => !YO.on && SET.sc > 0 && SET.radio && !CK.on && save.day > 1 && !G.watch && !G.fin && !G.finN && !ruleOn('do', 'vol') && !KW.look && !KW.mir && !(KW.hush > 0) && !bkOn() && !scLoud();
+const yoDue = () => { if (YO.day !== save.day) { YO.day = save.day; const n = save.yoN || 0, p = (SET.sc < 2 ? .5 : 1) * (!n && save.day > 2 ? 1 : .42 + .06 * save.day); YO.at = Math.random() < p ? 160 + Math.random() * (endOf() - 90 - 160) : 999; } return self.YOF ? st.min > 150 : st.min >= YO.at; };
+/* on the empty road nobody waits anywhere as long as it speaks. true: it has taken the road over */
+const yoRoam = () => { if (!yoCan() || st.min > endOf() - 60 || !yoDue()) return false; kwRoad('yobi', 40); yoGo(); return true; };
+const yoRide = p => { if (!yoCan() || G.roam || G.busy || G.out || G.arr || G.talking || G.calling || G.fork && G.fork.s !== 3 || $('fade').className === 'dip' || G.belt > 0 || G.late || G.kaii && (G.stuck || G.dread > .6) || U.uZc.value > .05 || zone.cover > .05 || G.T < 12 || (.86 - p) * G.len < 30 || G.vk < .8 || !$('say').hidden || !yoDue()) return; yoGo(); };
+const yoPick = g => { const u = save.yoU || [], L = YOB.filter(b => !g || b.g === g), N = L.filter(b => !u.includes(b.id)); return pick2(N.length ? N : L); };
+const yoGo = b => { const q = b || YOB.find(x => x.id === self.YOF) || yoPick(); Object.assign(YO, {run, on: 1, t: 0, q, li: -1, ci: 0, nx: 0, hn: 0, re: 0, at: 999}); airStop(); SCR.arm = null; SCR.mir = null; SCR.memo = false; dial(.7, .3);
+  if (!CK.on) { YO.first = !save.yoN; both(s => { s.yoN = (s.yoN || 0) + 1; s.yoU = [...(s.yoU || []), q.id].slice(-7); }); (G.yoL = G.yoL || []).push({at: st.min, g: q.g}); } };
+/* it lets go: the light comes back from the middle outwards */
+const yoEnd = off => { if (!YO.on) return; YO.on = 0; cap(''); $('cap').classList.remove('yo'); YO.re = off ? G.clock + 7 : 0; const r = G.roam; if (r && r.kw === 'yobi') r.wait = Math.min(r.wait, 8.5);
+  if (off) { const id = run; buzz('shut'); wait(1.3).then(() => { if (id === run && !YO.on && !SET.radio && $('say').hidden) say('', YO.first ? 'ラジオを消した。……声も、やんだ' : 'ラジオを消した', 3.4); }); } };
+const yoNoise = () => { const t = YO.t, w = .5 + .5 * Math.sin(G.clock * 1.7) * Math.sin(G.clock * 4.3); return [.12 * (1 - sst(t, 0, 2.5)), .10 + .16 * sst(t, 0, 5) + .16 * sst(t, 12, YOE) + .05 * w]; };
+/* the syllables move the noise the way a mouth would: no voice, only the shape of one, through the radio's own small speaker */
+const YOV = {'あかさたなはまやらわがざだばぱゃっ': [820, 1300], 'いきしちにひみりぎじぢびぴ': [330, 2350], 'うくすつぬふむゆるぐずづぶぷゅん': [370, 1250], 'えけせてねへめれげぜでべぺ': [520, 1950], 'おこそとのほもよろをごぞどぼぽょー': [520, 880]};
+const yoSyl = (c, g, v) => { if (!A || !A.rn) return; const k = Object.keys(YOV).find(s => s.includes(c)); if (!k) return; const t = A.ctx.currentTime, m = g === 'w' ? 1.12 : .80, l = .17 + Math.random() * .12; YOV[k].forEach((f, i) => { const s = A.ctx.createBufferSource(), b = A.ctx.createBiquadFilter(), e = A.ctx.createGain(); s.buffer = A.rn; s.loop = true; s.loopStart = .4; s.loopEnd = 2.91; b.type = 'bandpass'; b.Q.value = 7; b.frequency.value = f * m; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v * (i ? .8 : 1), t + .05); e.gain.setTargetAtTime(0, t + l * .6, .06); s.connect(b).connect(e).connect(A.rb); s.start(t, .4 + Math.random() * 2); s.stop(t + l + .4); }); };
+const yoCap = () => { const q = YO.q, s = q.l[YO.li], n = document.createElement('span'); const b = document.createElement('span'); b.className = 'yl'; b.textContent = `ラジオ（${q.g === 'w' ? '女' : '男'}の声）　`; $('cap').textContent = s.slice(0, YO.ci); $('cap').prepend(b); n.style.opacity = 0; n.textContent = s.slice(YO.ci); $('cap').append(n); $('cap').hidden = false; $('cap').classList.add('yo'); };
+/* the headlights: short drop-outs at uneven moments, more of them and longer as it goes on. In the calm setting they only sink */
+const yoHl = dt => { if (YO.k < .02) { YO.hl = 1; return 1; } const k = YO.k; if (SET.calm) return YO.hl = 1 - .7 * k; if ((YO.hn -= dt) <= 0) { const dn = YO.hl > .6 && YO.on; YO.hl = dn ? (Math.random() < .35 + .4 * k ? 0 : .32) : 1 - .35 * k * Math.random(); YO.hn = dn ? .07 + Math.random() * (.08 + .34 * k) : .12 + Math.random() * mix(2.1, .35, k); if (dn && A && YO.hl === 0) click(240, .05, .015); } return YO.hl; };
+const yoStep = dt => { const u = pF.u.uYo.value; if (YO.run !== run) { if (YO.on) { cap(''); $('cap').classList.remove('yo'); } Object.assign(YO, {run, on: 0, k: 0, t: 0, re: 0}); }
+  if (YO.on) { YO.t += dt; const t = YO.t, q = YO.q; SCR.cd = Math.max(SCR.cd, 9); QT.t = 0;
+    if (G.atk || G.cut || G.over || G.end || G.out || G.late || G.arr === 2 || G.kaii && G.stuck) yoEnd(); else if (!SET.radio) yoEnd(1);
+    else { if (A) set(A.spk.gain, RADV * (1 + 1.5 * sst(t, 0, 6) + 1.1 * sst(t, 12, YOE)), .2);
+      const i = YOT.filter(x => t >= x).length - 1; if (i !== YO.li) { YO.li = i; YO.ci = 0; YO.nx = t; yoCap(); if (i === 3) buzz('heart'); }
+      if (i >= 0 && YO.ci < q.l[i].length && t >= YO.nx) { const c = q.l[i][YO.ci++]; yoCap(); YO.nx = t + (c === '…' ? .20 : i === 3 ? .13 : .17); yoSyl(c.replace(/[ァ-ヶ]/, x => String.fromCharCode(x.charCodeAt(0) - 96)), q.g, i === 3 ? 1.5 : 1.0); }
+      if (i >= 0 && i < 3 && YO.ci >= q.l[i].length && t > YO.nx + 1.5 && !$('cap').hidden) cap('');
+      if (YO.first && !YO.hint && t > 6.8) { YO.hint = 1; if ($('say').hidden) say('', 'ラジオの雑音に、声が混じっている', 5); }
+      YO.k = Math.max(YO.k, 0) + (sst(t, 4.5, YOE) - YO.k) * Math.min(1, dt * 3);
+      if (t >= YOE) { yoCut(); return; } } }
+  else { if (YO.re && G.clock < YO.re && SET.radio && !G.over && !G.out) { /* switched on again at once: it was still there */ YO.on = 1; YO.re = 0; YO.t = Math.max(0, Math.min(YO.t, 18) - 5); YO.li = YOT.filter(x => YO.t >= x).length - 1; YO.ci = YO.li < 0 ? 0 : 99; const r = G.roam; if (r && r.kw === 'yobi') r.wait = 40; }
+    if (YO.k > 0) { YO.k = Math.max(0, YO.k - dt * .42); if (A) set(A.spk.gain, SET.radio || G.end ? RADV : 0, .05); } }
+  u.x = Math.max(YO.k, QT.dk || 0); u.y = G.clock; };
+/* a click, and the dark. With the charm on the mirror he wakes up somewhere else, as after any other attack */
+const yoCut = () => { const rd = !G.roam && pax.visible; cap(''); $('cap').classList.remove('yo'); YO.on = 0; YO.k = 0; pF.u.uYo.value.x = 0; G.yoD = {id: YO.q.id, g: YO.q.g, last: YO.q.l[3], rd, kaii: rd && G.kaii, dest: rd ? G.dest : null, at: (G.yoL && G.yoL.length ? G.yoL[G.yoL.length - 1].at : st.min)};
+  if (A) { const o = A.to; A.to = A.fearD; nz('bandpass', 1700, .7, .55, .001, .035); nz('lowpass', 170, .9, 1.1, .001, .11, 60); A.to = o; } G.roam = null; G.kaii = false; G.hold = true; $('pick').hidden = $('exc').hidden = true; document.body.classList.remove('empty'); if (CK.on) { G.watch = true; G.yoD = null; } cut(); };
+CKG.push(['ラジオの声', CKL.length, CKL.length + 2]); CKL.push(['ラジオの声（女）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('w')}], ['ラジオの声（男）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('m')}]);
+{ const a = CKL.length, X = (n, o) => CKL.push([n, '大きなびっくり', {v: 'front', empty: 1, t: 300, s: 9, ...o}]); X('フロントガラスに手形', {go: hpGo}); X('あおってくる後続車', {go: tgGo}); X('稲光と人影', {go: blGo});
+  X('運転席の窓に顔', {s: 11, atk: 'A', go() { SCR.wk = CK.kind; atkLoad(SCR.wk, 'A'); G.vk = G.vt = 0; CK.w = 0; }, step() { if (!CK.w && atkReady(atkT[SCR.wk + 'A'])) { CK.w = 1; wfGo(() => {}); } }}); CKG.push(['大きなびっくり', a, CKL.length]); }
 /* ---------- text that breaks where a reader would pause. Lines turn between phrases; when only a few letters would be left on the last line, the size comes down a little until they fit ---------- */
 const FITS = [['#say'], ['#cap'], ['#ah'], ['#ap'], ['#as'], ['#btext'], ['#bq'], ['#bday'], ['#brief .sm'], ['#otext'], ['#oday'], ['#ptx p', .86], ['#rlead'], ['#kkl li', .88], ['#kpen'], ['#rsm'], ['#snote'], ['#rows dd', .86], ['#ans'], ['#mbody p', .88], ['#mbody li', .88], ['#exc button', .82, 1], ['#qs button', .82, 1], ['#ab button', .82, 1], ['#pick button', .82, 1], ['#fork button', .82, 1], ['#bar button', .82, 1]];
 const PHRASE = CSS.supports('word-break', 'auto-phrase'), SEG = !PHRASE && window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', {granularity: 'word'}) : null;
@@ -6125,8 +6281,9 @@ const step = dt => {
   /* sky light on the world */
   const avg = U.uTop.value.clone().multiplyScalar(.55).add(U.uBot.value.clone().multiplyScalar(.38)).multiplyScalar(mix(1, .52, w)); avg.multiplyScalar(1 + .7 * st.day); U.uAmb.value.copy(avg); U.uGnd.value.copy(avg).multiplyScalar(.16);
   const tt0 = Math.max(0, st.t), sunk = Math.max(0, 1 - tt0 / .42) * (1 + 1.1 * st.day); U.uSunC.value.copy(dayMix(C3(0xffb47c, 0xff8a58, 0x000000, Math.min(1, tt0 * 1.7)), 0xffe6c2, st.day)).multiplyScalar(3.4 * sunk * (1 - w * .95));
+  blLit(); if (U.uBolt.value) avg.add(new THREE.Color(.10, .12, .17).multiplyScalar(U.uBolt.value));
   /* v1.9.3 headlights on through a tunnel, day or not: switched on just before the mouth, off a little after the exit */
-  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && !SET.calm && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
+  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && !SET.calm && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1) * yoHl(dt); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
   /* street lamps: the four nearest, and their sweep through the cabin */
   const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 && !SET.calm ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
   for (let i = 0; i < 6; i++) near.push(((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372); near.sort((a, b) => Math.abs(a + 12) - Math.abs(b + 12));
@@ -6137,7 +6294,7 @@ const step = dt => {
   if (!G.old || sl || stopVend.visible) { const p = Math.min(1.2, U.uVend.value.w * .9) * n * (U.uVend.value.z > -60 && U.uVend.value.z < 60 ? 1 : 0), z = U.uVend.value.z; W.w2.value.x += .030 * p * gs(z + 5, 4); W.w2.value.y += .034 * p * gs(z, 4); W.w2.value.z += .040 * p * gs(z - 5, 5); }
   /* v2.2 the cabin light falls out through the open door, on whoever stands there */
   if (DR.k > .02 && U.uVend.value.w < .3 * n) { U.uVend.value.set(-.95, 1.32, 1.15, 1.7 * n * DR.k); U.uVendC.value.setRGB(1, .80, .54); }
-  W.rk.value = mix(1, 4.4, n);
+  tgLit(W.w2.value); W.rk.value = mix(1, 4.4, n);
   /* v2.2 the speedometer (0-180 km/h) and the tachometer (0-8000) follow the car; a worn needle trembles a little. The radio's own display goes out with the radio */
   { const u = pC.u.uNdl.value, v = st.v0 || 0, j = v > .5 ? Math.sin(st.dist * 2.1) * .5 + Math.sin(st.dist * 5.3) * .3 : 0, k = Math.min(1, dt * 7); u.x += (v * 3.6 / 180 + j * .0009 - u.x) * k; u.y += ((720 + 1180 * Math.min(1.4, v / 14)) / 8000 + (v > .5 ? 0 : Math.sin(performance.now() * .021) * .0008) - u.y) * k; const r = pC.u.uRad; r.value += ((radioDead() ? 0 : 1) - r.value) * Math.min(1, dt * 14); }
   /* oncoming */
@@ -6147,7 +6304,7 @@ const step = dt => {
   { const c = st.clkO || hm(st.min); drawClock(c[0], c[1], st.clkO && !st.clkB ? true : time % 1 < .55); }
   W.dome.value += ((G.on && G.flick ? .16 * (SET.calm ? .6 : Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && doorAjar() ? .20 : SCR.dome > 0 ? (SCR.dome < .25 ? .08 : .21) : 0) - W.dome.value) * Math.min(1, dt * (doorAjar() ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
   let gi = 0; const gl = (x, y, z, s, r, g, b) => { if (gi >= GL_N) return; glPos.set([x, y, z, s], gi * 4); glCol.set([r, g, b], gi * 3); gi++; };
-  for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * n, lc.g * n, lc.b * n); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
+  for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * n, lc.g * n, lc.b * n); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } tgGl(gl); if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
   glG.attributes.aI.needsUpdate = glG.attributes.aK.needsUpdate = true;
   /* eyes */
   glStep(dt);
