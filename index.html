@@ -38,7 +38,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffb86b;outline-offse
 label{display:flex;align-items:center;gap:8px;font-size:14px;flex:1 1 240px}
 input[type=range]{flex:1;accent-color:#d9822b;height:44px;font-size:16px}
 #tl{min-width:4.5em;color:#ffc58a}
-#msg{position:fixed;inset:0;display:grid;place-items:center;color:#bdb5a5;font-size:14px;padding:24px;text-align:center;line-height:2;pointer-events:none}
+/* v2.5 loading: the fuel gauge of the car (tools/gauge3d.py). The needle goes from E to F as the game is put together */
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:20px;background:radial-gradient(60vmin 60vmin at 50% 42%,#1a0f0a,#08070a 62%,#050609);text-align:center;transition:opacity .9s ease}
+#load.off{opacity:0;pointer-events:none}
+#ldg{position:relative;flex:none;width:min(72vw,50vh,360px);aspect-ratio:1;container-type:inline-size}#ldg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ldn{position:absolute;left:49%;top:24%;width:2%;height:40%;transform-origin:50% 100%;transform:rotate(-58deg);transition:transform .5s cubic-bezier(.3,.1,.3,1);will-change:transform}
+#ldn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#b3260f,#ff6b3d 45%,#d63a17);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #ff5a2a)}
+#ldh{position:absolute;left:45.1%;top:59.1%;width:9.8%;height:9.8%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#4a4642,#1b1918 46%,#0b0a0a 72%);box-shadow:0 .6cqw 1.6cqw #000c,inset 0 0 0 .3cqw #0007}
+#ldc{position:absolute;left:40.7%;top:68.7%;width:18.6%;height:7.4%;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;font:700 6.2cqw/1 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;font-style:normal;color:#f3dfbf}
+#ldw{position:absolute;left:22%;top:22%;width:40%;aspect-ratio:224/188;background:url(img/logo_face.webp) center/contain no-repeat;opacity:0;filter:blur(1.2px) brightness(1.3);mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 45%,#0000);mask:radial-gradient(closest-side,#000 45%,#0000)}#load.see #ldw{animation:ldw 2.4s ease-in-out .2s}@keyframes ldw{0%,100%{opacity:0}35%,60%{opacity:.34}}
+#ldl{position:absolute;inset:14.5%;border-radius:50%;overflow:hidden}#ldl::before{content:'';position:absolute;inset:-10% 30%;background:linear-gradient(90deg,#bfe8d800,#bfe8d81c 45%,#bfe8d82b 55%,#bfe8d800);transform:translateX(-260%) skewX(-14deg);animation:ldl 5.2s linear 1s infinite}@keyframes ldl{0%{transform:translateX(-260%) skewX(-14deg)}34%,100%{transform:translateX(260%) skewX(-14deg)}}
+#load p{margin:0;max-width:30em}#ldt{min-height:1.8em;font:500 clamp(17px,2.6vh,21px)/1.8 'Shippori Mincho','Yu Mincho',serif;letter-spacing:.06em;color:#e6dcc8}#lds{min-height:3.2em;font-size:13px;line-height:1.6;color:#a39b8b}#load button{margin-top:4px}
+@media (max-height:480px){#load{flex-direction:row;gap:5vw}#ldg{width:min(72vh,40vw)}#load>div:last-child{text-align:left;width:min(22em,44vw)}}
 #panel{position:fixed;top:64px;right:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 170px);overflow:auto;background:#12141bf0;border:1px solid #ffffff26;border-radius:14px;padding:14px 16px}
 #panel h2{margin:0 0 6px;font-size:16px}
 .sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin:6px 0}
@@ -105,13 +116,33 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;padding:0 10px
 #pro{display:none;position:fixed;inset:0;place-items:safe center;padding:28px 24px;overflow:auto;background:#050609}[data-mode=pro] #pro{display:grid}
 #pro>div{width:min(780px,100%)}#ptx p{margin:0 0 .9em;font:500 clamp(17px,2.4vw,20px)/2 'Shippori Mincho','Yu Mincho',serif;color:#ded6c6;word-break:auto-phrase;animation:in 1.8s ease both}#ptx.all p{animation:none}#pgo{margin-top:14px}#pgo.go{background:#d9822b;border-color:#d9822b;color:#170d04;font-weight:700;padding:0 26px}
 #memo #gset{float:none;margin:14px 0 0}#mclose{position:relative;z-index:3}html:fullscreen{background:#000}
-#set{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:#12141bf5;border:1px solid #ffffff26;border-radius:14px;padding:18px 20px 20px}#set h2{margin:0 0 10px;font-size:18px}#set .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}#svib,#gs{min-width:5em}#set .ln+.ln{margin-top:10px}#snote{margin:8px 0 14px;font-size:13px;line-height:1.7;color:#bdb5a5}#stry{margin:0 0 14px}#stry span{flex:1 0 100%;font-size:13px;color:#bdb5a5}
+/* v2.5 settings: a sheet at the side on a computer, from below on a telephone, so that the road stays in sight while it is set */
+#set{position:fixed;z-index:6;top:0;right:0;bottom:0;width:min(500px,100%);display:flex;flex-direction:column;background:linear-gradient(90deg,#0c0d12f7,#101118fa 12%);border-left:1px solid #e0a45c33;box-shadow:-30px 0 80px #000a}
+#sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:calc(18px + env(safe-area-inset-top)) 24px 8px;font:700 24px/1.3 'Shippori Mincho','Yu Mincho',serif;letter-spacing:.16em}#spause{font:400 13px/1.4 'Noto Sans JP',sans-serif;letter-spacing:.04em;color:#e0a45c}
+#stabs{display:flex;flex:none;padding:0 14px;border-bottom:1px solid #ffffff1c}#stabs button{flex:1 1 0;min-height:46px;padding:0 2px;border:0;border-radius:0;background:none;font-size:15px;color:#b3aa99;white-space:nowrap;border-bottom:2px solid #0000;margin-bottom:-1px}#stabs button[aria-selected=true]{color:#ffd9a3;border-bottom-color:#ff7a3d}#stabs button:hover{color:#ffe6c4}#stabs button:focus-visible{outline-offset:-3px}
+#sbody{flex:1;overflow:auto;overscroll-behavior:contain;padding:6px 24px 20px;scrollbar-color:#5b5040 #0000;scrollbar-width:thin}#sbody h3{margin:24px 0 2px;font-size:14px;font-weight:700;color:#e0a45c}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;min-height:60px;padding:9px 0;border-bottom:1px solid #ffffff12}.sn{flex:1 1 auto;font-size:15px;line-height:1.5}.sn small{display:block;font-size:12.5px;line-height:1.55;color:#a39b8b;word-break:auto-phrase}
+.sr.wide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}.sr.wide input{grid-column:1/3}.sr output{min-width:2.6em;text-align:right;font-size:15px;font-variant-numeric:tabular-nums;color:#ffcf94}
+#set input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;cursor:pointer}#set input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#d9822b var(--v,50%),#3a362f var(--v,50%))}#set input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#d9822b var(--v,50%),#3a362f var(--v,50%))}
+#set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:26px;margin-top:-11px;border-radius:3px;background:linear-gradient(90deg,#c43a18,#ff7d4c 50%,#c43a18);box-shadow:0 0 0 5px #101118,0 1px 4px #000}#set input[type=range]::-moz-range-thumb{width:10px;height:26px;border:0;border-radius:3px;background:linear-gradient(90deg,#c43a18,#ff7d4c 50%,#c43a18)}
+.sw{position:relative;flex:none;width:60px;min-height:44px;padding:0;border:0;background:none}.sw::before{content:'';position:absolute;left:2px;right:2px;top:8px;height:28px;border-radius:14px;background:#2b2926;border:1px solid #ffffff2e;transition:background .15s}.sw::after{content:'';position:absolute;left:6px;top:12px;width:20px;height:20px;border-radius:50%;background:#a79f90;transition:transform .15s,background .15s}.sw[aria-checked=true]::before{background:#b5651d;border-color:#e79a49}.sw[aria-checked=true]::after{transform:translateX(28px);background:#fff3dc}
+.sg{display:flex;flex:none;border:1px solid #ffffff2e;border-radius:9px;overflow:hidden}.sg button{min-height:42px;padding:0 13px;border:0;border-radius:0;background:#17181d;font-size:14px;white-space:nowrap}.sg button+button{border-left:1px solid #ffffff1f}.sg button[aria-checked=true]{background:#d9822b;color:#170d04;font-weight:700}.sg button:focus-visible{outline-offset:-3px}
+.key{min-width:92px;min-height:40px}.key.on{border-color:#ff7a3d;color:#ffcf94}.sp{margin:12px 0 0;font-size:13px;line-height:1.7;color:#a39b8b}#sbody .row{margin-top:14px}#sbody .sr .row{margin:0}#setk{display:none}
+#ssmp{display:flex;align-items:center;justify-content:center;margin:14px 0 6px;min-height:3.4em;padding:8px 18px;border-radius:8px;background:rgba(8,9,13,var(--sb,.78));box-shadow:0 0 0 14px #4a4f4a;margin:26px 14px 22px;font:500 calc(19px*var(--ts,1))/1.6 'Shippori Mincho','Yu Mincho',serif}#ssmp b{flex:none;font:400 calc(13px*var(--ts,1)) 'Noto Sans JP',sans-serif;color:#d9a36a;margin-right:12px}
+#sfoot{flex:none;padding:12px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ffffff1c}#sclose{width:100%;min-height:48px;font-size:16px}
+#fm{position:fixed;z-index:5;left:8px;top:8px;padding:2px 8px;border-radius:5px;background:#000a;font:13px/1.6 Consolas,monospace;color:#9fe09a;pointer-events:none}
+@media (max-width:640px) and (min-height:481px){#set{top:auto;left:0;width:100%;height:74%;border-left:0;border-top:1px solid #e0a45c44;border-radius:16px 16px 0 0;background:#101118fa;box-shadow:0 -20px 60px #000a}#sh{padding:14px 20px 4px;font-size:20px}#stabs{padding:0 8px}#stabs button{font-size:14px}#sbody{padding:4px 20px 16px}#sfoot{padding:10px 20px calc(12px + env(safe-area-inset-bottom))}.sg button{padding:0 11px}}
+@media (max-height:480px){#sh{padding:8px 20px 0;font-size:18px}#stabs button{min-height:40px}#sfoot{padding:6px 20px}#sclose{min-height:42px}#sbody{padding:2px 20px 10px}}
+/* size of letters, and what lies behind the words on the road */
+#say{background:rgba(8,9,13,var(--sb,.78))}#cap{background:rgba(8,9,13,calc(var(--sb,.78)*.84))}
+.ts1{--ts:1.18;--tb:1.1}.ts2{--ts:1.36;--tb:1.2}:is(.ts1,.ts2){#say{font-size:calc(19px*var(--ts))}#say b{font-size:calc(13px*var(--ts))}#cap{font-size:calc(14px*var(--ts))}#ride button{font-size:calc(14px*var(--tb))}#pick button,#fork button{font-size:calc(16px*var(--tb))}#memo{font-size:calc(15px*var(--ts))}#memo h3{font-size:calc(13px*var(--ts))}#memo .kk li{font-size:calc(14px*var(--ts))}#slip #btext{font-size:calc(20px*var(--tb))}#slip #bq{font-size:calc(16px*var(--ts))}#slip .sm{font-size:calc(13px*var(--ts))}#slip{font-size:calc(14px*var(--ts))}.kk li{font-size:calc(16px*var(--ts))}#rlead{font-size:calc(17px*var(--ts))}#rsm{font-size:calc(13px*var(--ts))}.card p{font-size:calc(18px*var(--ts))}.card .sm{font-size:calc(14px*var(--ts))}#ptx p{font-size:calc(18px*var(--ts))}#paper dd{font-size:calc(17px*var(--ts))}#paper dd small,#paper dt,#rday{font-size:calc(14px*var(--ts))}#key{font-size:calc(15px*var(--ts))}}
+.kh #bar button[data-key]::after{content:attr(data-key);display:inline-block;margin-left:9px;padding:1px 6px;border:1px solid #ffffff3d;border-radius:4px;font:11px/1.5 'Noto Sans JP',sans-serif;color:#c9bfae}.kh #bar button[aria-pressed=true]::after{color:#3d2408;border-color:#3d240866}
 #title{scrollbar-width:none;position:fixed;inset:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(6px,2vh,20px);padding:max(16px,env(safe-area-inset-top)) max(24px,8vw) 84px;background:linear-gradient(90deg,#05060ad9,#05060a80 55%,#05060a26),linear-gradient(#05060a66,#05060a00 30%,#05060ab3);overflow:hidden auto}
 #report h2{font-family:'Shippori Mincho','Yu Mincho',serif;font-weight:700;letter-spacing:.06em;line-height:1.15}
 /* v1.9.9 the logo is a render (tools/logo3d.py): rusted letters over the roof lamp of a taxi. Two pictures, lamp lit and lamp out; when the lamp fails for a moment, whoever sits behind the window in the second letter is closer */
 #logo{position:relative;flex:none;margin:0 0 0 max(-40px,-8vw);width:min(94vw,74vh,700px);aspect-ratio:4/3;font-size:0;animation:in 2.6s ease both}
-#logo img{position:absolute;inset:0;width:100%;height:100%;display:block}#logo .on{animation:lamp 11s linear 4s infinite}
-@keyframes lamp{0%,58%,60.2%,63%,90%,90.8%,100%{opacity:1}58.4%,59.8%{opacity:0}61%,61.5%{opacity:.35}90.4%{opacity:.2}}
+#logo img{position:absolute;inset:0;width:100%;height:100%;display:block}#logo .on{animation:lamp 11s linear 4s infinite}/* v2.5 the window in the second letter is open to the road behind; nobody is there, and no shadow, until the lamp fails */#logo .face{inset:39.71% auto auto 61.93%;width:16%;height:17.9%;opacity:0;animation:face 11s linear 4s infinite}@keyframes face{0%,58.1%,61.6%,90%,91.2%,100%{opacity:0}58.4%,60.9%,90.3%,90.9%{opacity:1}}.calm #logo .on{animation:lampc 11s ease-in-out 4s infinite}.calm #logo .face{animation:facec 11s ease-in-out 4s infinite}@keyframes lampc{0%,52%,72%,100%{opacity:1}59%,65%{opacity:0}}@keyframes facec{0%,55%,69%,100%{opacity:0}60%,64%{opacity:1}}
+@keyframes lamp{0%,58%,61.9%,63%,90%,91.3%,100%{opacity:1}58.4%,60.6%{opacity:0}61%,61.3%{opacity:.35}90.4%,90.9%{opacity:.1}}
 #menu{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 0 -18px;animation:in 2s ease 1s both}
 #menu button{position:relative;min-height:54px;padding:4px 22px 4px 34px;border:0;border-radius:4px;background:none;text-align:left;color:#ece2cf;font:500 22px/1.3 'Shippori Mincho','Yu Mincho',serif;letter-spacing:.22em;transition:color .2s}
 #menu button::before{content:'';position:absolute;left:14px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#ffb65c;box-shadow:0 0 10px 3px #ff9c3a88;opacity:0;transition:opacity .2s}
@@ -144,7 +175,17 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 </head>
 <body data-mode="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="t"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 -.12" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .42" result="m"/><feComposite in="t" in2="g" operator="in"/><feComposite in2="m" operator="in"/></filter></svg>
-<div id="msg">車内を組み立てています…</div>
+<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
+<script>
+/* this runs before anything else, so that the gauge is there while the rest is still on its way */
+var LD = (function () { var q = function (i) { return document.getElementById(i); }, p = 0, end = 0, t0 = Date.now(), seen = 0, calm = 2; try { calm = JSON.parse(localStorage.getItem('tt-set') || '{}').sc; } catch (e) {}
+  var T = [[0, '車庫の灯りを、つけています'], [.06, '座席のカバーを、かけ直しています'], [.2, 'ルームミラーを、合わせています'], [.36, '料金メーターを、確かめています'], [.54, '山道の灯りを、確かめています'], [.72, '旧道の入口を、見てきました'], [.84, '国道を、ひと回りしています'], [.95, '後部座席には、誰も乗っていません']];
+  var put = function () { var n = Math.round(p * 100), s = ('00' + n).slice(-3), b = q('ldc').children, i, t = T[0][1]; for (i = 0; i < 3; i++) if (b[i].textContent !== s[i]) b[i].textContent = s[i]; for (i = 0; i < T.length; i++) if (p >= T[i][0]) t = T[i][1]; if (q('ldt').textContent !== t) q('ldt').textContent = t; q('ldn').style.transform = 'rotate(' + (-58 + 116 * p) + 'deg)'; q('load').setAttribute('aria-valuenow', n); if (p > .6 && !seen && calm !== 0) { seen = 1; q('load').classList.add('see'); } };
+  var tick = setInterval(function () { if (Date.now() - t0 > 7000 && p < .9) q('lds').textContent = '初めてのときだけ、1〜2分かかることがあります'; }, 1000);
+  return {set: function (x) { if (end || x <= p) return; p = Math.min(1, x); put(); },
+    done: function () { if (end) return Promise.resolve(); p = 1; put(); q('ldt').textContent = '出庫します'; q('lds').textContent = ''; end = 1; clearInterval(tick); return new Promise(function (ok) { var once = 0, go = function () { if (once++) return; setTimeout(function () { var e = q('load'); e.classList.add('off'); setTimeout(function () { e.remove(); }, 1000); ok(); }, 350); }; /* the needle is let up to F first, however long the card is busy */ q('ldn').addEventListener('transitionend', go); setTimeout(go, 3000); if (document.hidden) go(); }); },
+    fail: function (m) { if (end) return; end = 1; clearInterval(tick); p = 0; put(); q('ldt').textContent = '車が、動きません'; q('lds').textContent = m || '読み込みの途中で止まりました。通信の状態を確かめて、もう一度お試しください'; var b = document.createElement('button'); b.textContent = 'もう一度読み込む'; b.onclick = function () { location.reload(); }; q('lds').after(b); }}; })();
+</script>
 <canvas id="c" aria-label="タクシー運転席からの視点。ドラッグで見回せます"></canvas>
 <header>
 <h1>黄昏タクシー　見回しモード</h1>
@@ -175,11 +216,12 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 <button id="gdrop">途中で降ろす</button>
 <button id="gask">無線 3</button>
 <button id="gmemo">日報</button>
-<button id="gv">ラジオ 中</button>
+<button id="gv">ラジオを消す</button>
 </div>
 </section>
-<div id="memo" class="sheet" hidden><button id="mclose">閉じる</button><div id="mbody" class="ink"></div><button id="gset">音と振動の設定</button></div>
-<section id="set" role="dialog" aria-labelledby="sh" hidden><h2 id="sh">設定</h2><div class="ln"><span>音</span><button id="gs" aria-label="音" aria-pressed="true">オン</button></div><div class="ln"><span>振動</span><button id="svib" aria-label="振動" aria-pressed="true">オン</button></div><p id="snote"></p><div id="stry" class="row"><span>音と振動を試す</span><button data-k="heart">心音</button><button data-k="door">ドア</button><button data-k="radio">無線</button></div><div class="tonly row"><button id="free" hidden>車内を見回す</button><button id="chk" hidden>確認モード</button><button id="reset">記録をすべて消す</button></div><div class="row" style="margin-top:14px"><button id="sclose">閉じる</button></div></section>
+<div id="memo" class="sheet" hidden><button id="mclose">閉じる</button><div id="mbody" class="ink"></div><button id="gset">設定</button></div>
+<section id="set" role="dialog" aria-labelledby="sh" hidden><h2 id="sh"><span>設定</span><span id="spause" hidden>停車中。閉じると、続きから走ります</span></h2><div id="stabs" role="tablist"></div><div id="sbody"></div><div id="sfoot"><button id="sclose">閉じる</button></div><div id="setk"><div id="setx" class="tonly row"><button id="reset">記録をすべて消す</button><button id="free" hidden>車内を見回す</button><button id="chk" hidden>確認モード</button></div></div></section>
+<div id="fm" hidden></div>
 <section id="pro"><div><div id="ptx"></div><button id="pgo">とばす</button></div></section>
 <section id="rule"><div><p id="rlead">出勤すると、配車係が、折り目のついた紙を一枚よこした。<br>「祭りの間だけの決まりです。読んだら、車へ」</p><div id="kok" class="sheet"><div class="ink"><h2>乗務員心得</h2><p class="sub">夏祭りの七日間</p><ol class="kk" id="kkl"></ol><p class="from">上仁田交通</p></div><b class="seal">上仁田交通之印</b><p class="pen" id="kpen"></p></div><div class="row under"><button id="kgo" class="go">心得ました</button></div><p id="rsm">画面をなぞると、車内を見回せます。一晩は10分ほどで、一日が終わるたびに記録されます。</p></div></section>
 <p id="day"></p>
@@ -191,7 +233,7 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 <section id="ck" hidden><p id="ckn"></p><p id="ckc"></p><div class="row"><button id="ckp">前へ</button><button id="cko">もう一度</button><button id="ckx">次へ</button><button id="cka" aria-pressed="false">順に見る</button><button id="ckl">一覧</button></div></section>
 <section id="ckg" hidden><h2>確認モード</h2><div class="row"><button id="ckall" class="go">最初から順に見る</button><select id="ckk" aria-label="乗客"><option value="man">会社員</option><option value="woman">女性</option><option value="granny">老婆</option><option value="boy">少年</option><option value="worker">作業員</option></select><select id="ckm" aria-label="時刻"><option value="d">夕方</option><option value="n">夜</option></select><button id="ckq">タイトルへ</button></div><div id="ckt"></div></section>
 <section id="title">
-<h1 id="logo"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"></h1>
+<h1 id="logo"><img class="face" src="img/logo_face.webp" alt="" width="672" height="564"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"></h1>
 <nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button></nav>
 <div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
 </section>
@@ -204,10 +246,9 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 <div id="kwh"><i></i><i></i></div></div><div class="row under"><button id="again" class="go">次の日へ</button><button id="free2" hidden>車内を見回す</button></div>
 </div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
+<script type="module" onerror="LD.fail()">
 import * as THREE from 'three';
 const $ = id => document.getElementById(id);
-const msg = $('msg');
 const boot = async () => {
 const cv = $('c');
 const R = new THREE.WebGLRenderer({canvas: cv, antialias: false, powerPreference: 'high-performance'});
@@ -283,7 +324,7 @@ vec3 pointL(vec3 P,vec3 N,float wrap){vec3 s=vec3(0.);float op=1.;
  return s;}
 `;
 const loadN = {n: 0, t: 0};
-const progress = () => { const e = $('msg'); if (e) e.textContent = `車内を組み立てています… ${Math.round(loadN.n / Math.max(1, loadN.t) * 100)}%`; };
+const progress = () => LD.set(.04 + .5 * loadN.n / Math.max(1, loadN.t));
 /* v1.9.9 the four sheets of one mirror or back-seat picture travel as one file (tools/pk.py): fetched once, cut at the known sizes */
 const PKW = {}, imgGet = n => fetch('img/' + n + '.jpg', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status; return r.blob(); });
 const imgBlob = n => { const b = n.slice(0, -2), L = META.pk && META.pk[b]; if (!L) return imgGet(n); const i = 'abcd'.indexOf(n.slice(-1)), at = L.slice(0, i).reduce((x, y) => x + y, 0);
@@ -4482,7 +4523,7 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
  gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
-const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight;uniform vec2 uRes;uniform vec3 uSunS;varying vec2 vUv;
+const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes;uniform vec3 uSunS;varying vec2 vUv;
 float vh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233))+uTime)*43758.5453);}
 vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
@@ -4503,7 +4544,7 @@ void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=c4.a;
  if(uNight>.2){vec3 sk=vec3(0.);for(int i=1;i<7;i++){float o=float(i)*.016;sk+=(texture2D(b1,vUv+vec2(o,0.)).rgb+texture2D(b1,vUv-vec2(o,0.)).rgb)*(1.-float(i)/7.);}c+=sk*.030*uNight;}
  c*=uExp;float v=dot(p,p);c*=1.-.75*v;
  float l=dot(c,vec3(.2126,.7152,.0722));float sh=exp(-l*7.);c=mix(c,vec3(l),.10);c*=mix(vec3(1.),mix(vec3(1.02,.99,.98),vec3(.86,1.02,1.08),uNight),sh*.8);
- c=aces(c*1.25);c=pow(c,vec3(1./2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
+ c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
 let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
@@ -4694,12 +4735,13 @@ $('odd').addEventListener('click', e => { st.odd = !st.odd; if (!st.odd) st.oddT
 $('mirror').addEventListener('click', e => { st.mirror = !st.mirror; tog(e.currentTarget, st.mirror); if (st.mirror) aimMirror(); else { st.ty = st.yaw0; st.tp = -.06; } });
 let drag = null;
 cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY}; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener('pointermove', e => { if (!drag || G.hold) return; const k = 3.2 / Math.max(innerWidth, 500);
-  st.ty = THREE.MathUtils.clamp(st.ty + (e.clientX - drag.x) * k, -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + (e.clientY - drag.y) * k, -.62, .38); st.yaw = st.ty; st.pitch = st.tp;
+cv.addEventListener('pointermove', e => { if (!drag || G.hold) return; const k = 3.2 / Math.max(innerWidth, 500) * SET.sens / 100;
+  st.ty = THREE.MathUtils.clamp(st.ty + (e.clientX - drag.x) * k * (SET.ix ? -1 : 1), -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + (e.clientY - drag.y) * k * (SET.iy ? -1 : 1), -.62, .38); st.yaw = st.ty; st.pitch = st.tp;
   if (st.mirror) { st.mirror = false; tog($('mirror'), false); tog($('gm'), false); } drag = {x: e.clientX, y: e.clientY}; });
 const end = () => drag = null; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+const qInit = () => { const d = devicePixelRatio || 1; return SET.eco && !PCM() ? Math.min(d, .75) : {high: Math.min(d, 2), mid: Math.min(d, 1), low: Math.min(d, .68)}[SET.q] || Math.min(d, 1.5); };
 let time = 0, quality = Math.min(devicePixelRatio || 1, 1.5);
-const resize = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(quality); R.setSize(w, h, false); cam.aspect = w / h; st.baseFov = cam.aspect < .8 ? 82 : 62; const y0 = st.yaw0; st.yaw0 = cam.aspect < .8 ? .26 : /* v2.2.1 a window that is nearly square looks a little to the left, or the hour on the clock is cut off */ .055 * Math.min(1, Math.max(0, (1.5 - cam.aspect) / .22)); if (st.ty === (y0 || 0)) st.ty = st.yaw = st.yaw0; sizeRT(Math.max(16, Math.round(w * quality)), Math.max(16, Math.round(h * quality))); };
+const resize = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(quality); R.setSize(w, h, false); cam.aspect = w / h; st.baseFov = cam.aspect < .8 ? 82 : PCM() ? SET.fov : 62; const y0 = st.yaw0; st.yaw0 = cam.aspect < .8 ? .26 : /* v2.2.1 a window that is nearly square looks a little to the left, or the hour on the clock is cut off */ .055 * Math.min(1, Math.max(0, (1.5 - cam.aspect) / .22)); if (st.ty === (y0 || 0)) st.ty = st.yaw = st.yaw0; sizeRT(Math.max(16, Math.round(w * quality)), Math.max(16, Math.round(h * quality))); };
 addEventListener('resize', resize);
 /* ---------- the stories: rider x destination. step = [driver, ordinary rider, the other kind] ----------
    The other kind talks just like anybody. Only, what it says later does not fit what it said before.
@@ -4990,7 +5032,7 @@ const TALK = [
   /* night */
   {q: '対向車、一台も来ませんね', from: 200, who: {woman: 'さっきから数えてました。ゼロです', man: '静かすぎて、時間が分からなくなりますね', boy: '映画みたいで、ちょっと嫌ですね', granny: '昔からそうよ。夜は、よその人の道だもの', worker: 'みんな寝てる時間だ。俺たちが変なんだ'}},
   {q: '遅くまで、お疲れさまです', from: 240, who: {woman: '運転手さんこそ。何時までなんですか', man: 'お互いさまですね。零時上がりですか', boy: '親に怒られるやつです、これ', granny: '年寄りは宵っ張りなのよ', worker: '夜の方が、道が空いてていいだろ'}},
-  {q: 'ラジオ、つけたままで大丈夫ですか', from: 180, who: {woman: 'この声、落ち着きますね', man: '学生の頃は、葉書を出してましたよ', boy: '初めて聞きました。……けっこう好きかも', granny: '眠れない晩は、いつもこれよ', worker: '現場でも、ずっとかけてるよ'}},
+  {q: 'ラジオ、つけたままで大丈夫ですか', from: 180, rad: 1, who: {woman: 'この声、落ち着きますね', man: '学生の頃は、葉書を出してましたよ', boy: '初めて聞きました。……けっこう好きかも', granny: '眠れない晩は、いつもこれよ', worker: '現場でも、ずっとかけてるよ'}},
   {q: '着くまで、眠っていてください', from: 250, who: {woman: '寝ると、起きられなくなりそうで', man: '目を閉じると、会議の夢を見るんです', boy: 'はい。……もう半分、寝てます', granny: '年を取ると、眠るのにも体力が要るの', worker: '寝言がうるさいって言われるんだ。やめとくよ'}},
   {q: 'もうすぐ、日付が変わりますね', from: 355, who: {woman: '今日が終わるの、早かったです', man: '明日も七時起きです。……いや、もう今日か', boy: '零時過ぎるの、ちょっとわくわくします', granny: '日付が変わると、お線香の時間なの', worker: '零時を回りゃ、割増になるな'}}
 ];
@@ -5020,7 +5062,7 @@ const MORNING = {
   left: ['「国道253号の沿線で、昨夜から人の行方が分からなくなっています」', '「国道253号の路肩で、女性用の鞄が見つかりました。持ち主の方は、上仁田警察署まで」', '「夜間、山道を歩いている人を見かけた方は、声をかけてあげてください」'],
   done: ['「県西部は今朝から晴れています。道路の情報は、特に入っていません」', '「水神社の夏祭りは、二十六日まで、予定どおり行われます」', '「ゆうべの茄子長者さんから、茄子が十二本、届きました。ごちそうさまです」', '「本日の最高気温は、三十四度の見込みです。夕方は、早めのご帰宅を」']};
 /* ---------- v1.2: settings and vibration. One table of patterns, three kinds of device ---------- */
-const SET = {vib: true, snd: true}; try { Object.assign(SET, JSON.parse(localStorage.getItem('tt-set') || '{}')); } catch (e) {}
+const SDEF = () => ({vib: true, snd: true, vol: 100, radio: true, veh: 100, env: 100, fx: 100, fear: 100, mono: false, hid: true, lum: 100, q: 'auto', eco: false, fps: 0, fov: 62, fs: true, per: 2, gr: true, fm: false, ts: 0, sb: 1, hold: 0, kh: true, sens: 100, ix: false, iy: false, vp: 1, awake: true, sc: 2, shk: 2, calm: false, keys: {}}), SET = SDEF(); try { Object.assign(SET, JSON.parse(localStorage.getItem('tt-set') || '{}')); } catch (e) {}
 const setKeep = () => { try { localStorage.setItem('tt-set', JSON.stringify(SET)); } catch (e) {} };
 /* the heart in the dark after an attack: [seconds, strength]. The sound and the vibration both read this, so they cannot drift apart */
 const BEAT = [[.06, 1], [.48, 1], [.90, 1], [1.36, .9], [1.92, .75], [2.56, .55]], DUB = .17;
@@ -5032,7 +5074,7 @@ const vbPads = () => { try { return [...(navigator.getGamepads ? navigator.getGa
 const vbWeb = () => typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches;
 const vbQuiet = f => { try { const r = f(); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
 const buzzStop = () => { VB.timers.forEach(clearTimeout); VB.timers = []; VB.until = 0; if (VB.web) { VB.web = false; vbQuiet(() => navigator.vibrate(0)); } };
-const buzz = id => { const P = VIB[id], now = performance.now(); if (!SET.vib || !P || document.hidden || id !== 'heart' && now < VB.until) return; buzzStop();
+const buzz = id => { const VPK = [.6, 1, 1.45][SET.vp], P = VIB[id] && VIB[id].map(([t, ms, g]) => [t, ms * VPK, Math.min(1, g * (.7 + .3 * VPK))]), now = performance.now(); if (!SET.vib || !P || document.hidden || id !== 'heart' && now < VB.until) return; buzzStop();
   /* sound leaves the speaker a little later than it is asked for; the motor waits as long */
   const lag = A && A.ctx.state === 'running' ? Math.min(250, (A.ctx.outputLatency || A.ctx.baseLatency || 0) * 1000) : 0, last = P[P.length - 1]; VB.until = now + lag + last[0] * 1000 + last[1];
   const app = vbApp(), later = f => P.forEach(([t, ms, g]) => VB.timers.push(setTimeout(() => vbQuiet(() => f(ms, g)), lag + t * 1000)));
@@ -5044,12 +5086,6 @@ const buzz = id => { const P = VIB[id], now = performance.now(); if (!SET.vib ||
 const heartBeat = v => { if (!A) return; const to = A.to; A.to = v; for (const [t, g] of BEAT) { tone('sine', 82, 40, .95 * g, .004, .17, t); tone('triangle', 150, 62, .30 * g, .003, .08, t); tone('sine', 64, 36, .62 * g, .004, .14, t + DUB); tone('triangle', 118, 54, .18 * g, .003, .06, t + DUB); } A.to = to; };
 /* the sounds of the car, each with its own touch */
 const doorOpen = () => { G.door = 1; doorSnd('door_op', .55); buzz('open'); }, doorShut = () => { G.door = 0; DR.slam = 1; } /* v2.2 heard when it meets the frame: doorStep */, rx = () => { squelch(); buzz('radio'); };
-const setUI = () => { tog($('gs'), SET.snd); $('gs').textContent = SET.snd ? 'オン' : 'オフ'; const b = $('svib'); b.setAttribute('aria-pressed', SET.vib); b.textContent = SET.vib ? 'オン' : 'オフ'; const p = vbPads().length, d = vbApp() || vbWeb(); $('snote').textContent = d ? 'この端末が、心音、ドア、無線に合わせて振動します。' : p ? 'つないでいるコントローラーが、心音、ドア、無線に合わせて振動します。' : 'いまの環境では振動しません。ゲームはそのまま遊べます。コントローラーをつないでいるときは、ボタンを一度押すと見つかります。'; $('stry').hidden = document.body.dataset.mode !== 'title'; };
-const setOpen = on => { $('set').hidden = !on; if (on) { setUI(); $('svib').focus({preventScroll: true}); } };
-$('svib').addEventListener('click', () => { SET.vib = !SET.vib; setKeep(); if (SET.vib) buzz('shut'); else buzzStop(); setUI(); });
-$('stry').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; initAudio(); const go = () => { const k = b.dataset.k; if (k === 'heart') { if (A && !muted) { const v = A.ctx.createGain(); v.gain.value = .8; v.connect(A.ctx.destination); heartBeat(v); } buzz('heart'); } else if (k === 'radio') rx(); else { doorOpen(); setTimeout(doorShut, 900); } }; if (A && A.ctx.state !== 'running') A.ctx.resume().then(go, go); else go(); });
-$('sclose').addEventListener('click', () => setOpen(false)); for (const k of ['tset', 'gset']) $(k).addEventListener('click', () => { $('memo').hidden = true; setOpen($('set').hidden); });
-addEventListener('gamepadconnected', () => { if (!$('set').hidden) setUI(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) buzzStop(); });
 /* ---------- v1.1: what makes one night different from the next ---------- */
 const AYE = {woman: 'はい、お願いします', man: 'ええ、お願いします', boy: 'はい、そこです', granny: 'そうよ。お願いね', worker: 'おう、そこだ'};
 /* a slip about where to go: both kinds do it */
@@ -5077,7 +5113,7 @@ const RULE = {
   time: {f: 'say', t: '時刻を二度たずねる客は、途中で降ろすこと。一度だけなら、ただの客である。', x: '時刻を二度たずねる客は、急いでいる。最後までお送りすること。'},
   mir: {f: 'do', t: '今夜は、ミラーを続けて三秒より長く見ないこと。向こうからも、見えている。'},
   tun: {f: 'do', t: '走行中、トンネルの中では、客に話しかけないこと。返事をするのが、客とは限らない。'},
-  vol: {f: 'do', t: '今夜は、ラジオの音量を「小」にしないこと。静かになると、ほかの声が聞こえる。'},
+  vol: {f: 'do', t: '今夜は、ラジオを消さないこと。静かになると、ほかの声が聞こえる。'},
   old: {f: 'do', t: '今夜は、空車で旧道に入らないこと。そこで待っているのは、客ではない。'},
   lie: {f: 'do', t: '今夜、車庫の無線機は修理に出している。無線で問い合わせても、答えるのは会社ではない。'}};
 const FINRULE = '最後のお客様を、下千原橋までお送りすること。';
@@ -5225,12 +5261,13 @@ G.timers = []; G.clock = 0;
 let run = 0;
 
 /* sound: everything synthesised */
-let A = null, muted = false, dialV = 1; try { const v = localStorage.getItem('tt-radio'); if (v !== null && +v >= 0 && +v < 3) dialV = +v; } catch (e) {}
-const RV = [.06, .13, .25];
+let A = null, muted = false;
+const RADV = .06;   // the radio has one volume, turned down low. It can only be put on or off
+const radioKnob = () => { const b = $('gv'); b.textContent = SET.radio ? 'ラジオを消す' : 'ラジオをつける'; if (A) set(A.spk.gain, SET.radio || G.end ? RADV : 0, .03); };
 const initAudio = () => {
   if (A) { A.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  const ctx = new AC(), master = ctx.createGain(); master.gain.value = muted ? 0 : .8; master.connect(ctx.destination);
+  const ctx = new AC(), master = ctx.createGain(); master.gain.value = muted ? 0 : .8; const N1 = to => { const g = ctx.createGain(); g.connect(to); return g; }, all = N1(ctx.destination), env = N1(master), fx = N1(master), fearD = N1(all), fearM = N1(master); master.connect(all); /* v2.5 one volume for each kind of sound */
   const nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const noise = (type, f, q, g, to) => { const s = ctx.createBufferSource(); s.buffer = nb; s.loop = true; const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; const v = ctx.createGain(); v.gain.value = g; s.connect(b).connect(v).connect(to); s.start(0, Math.random() * 2); return v; };
   const car = ctx.createGain(); car.connect(master);
@@ -5238,23 +5275,23 @@ const initAudio = () => {
   const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 44; const of = ctx.createBiquadFilter(); of.type = 'lowpass'; of.frequency.value = 110; const og = ctx.createGain(); og.gain.value = .16; o.connect(of).connect(og).connect(car); o.start();
   const rb = ctx.createGain(); rb.gain.value = .5; const bf = (type, f, q, g = 0) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.gain.value = g; return b; }; rb.channelCount = 1; rb.channelCountMode = 'explicit';
   const ws = ctx.createWaveShaper(), cv = new Float32Array(1025); for (let i = 0; i < 1025; i++) { const x = i / 512 - 1; cv[i] = Math.tanh(x * 3.2 + .12) - Math.tanh(.12); } ws.curve = cv; ws.oversample = '2x';
-  const fade = ctx.createGain(), spk = ctx.createGain(); fade.gain.value = .86; spk.gain.value = RV[dialV];
+  const fade = ctx.createGain(), spk = ctx.createGain(); fade.gain.value = .86; spk.gain.value = RADV;
   for (const [f, g] of [[.083, .09], [.31, .05]]) { const l = ctx.createOscillator(), v = ctx.createGain(); l.frequency.value = f; v.gain.value = g; l.connect(v).connect(fade.gain); l.start(); }
   rb.connect(bf('highpass', 330, .7)).connect(bf('lowpass', 3000, .7)).connect(fade).connect(ws).connect(bf('highpass', 420, .8)).connect(bf('peaking', 1250, 1.1, 6)).connect(bf('peaking', 2300, 2.2, 4)).connect(bf('lowpass', 2900, .9)).connect(bf('lowpass', 3600, .7)).connect(spk).connect(master);
   const tune = ctx.createGain(); tune.gain.value = 1; tune.connect(rb);
   const talk = ctx.createGain(); talk.gain.value = 1.5; talk.connect(rb); const hiss = ctx.createGain(); hiss.gain.value = .012; hiss.connect(rb); const hs0 = noise('highpass', 800, .3, 1, hiss);
   /* v1.9.9 the noise between stations is a recording of one */
   fetch('img/rnoise.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = A.rn = b; s.loop = true; s.loopStart = .4; s.loopEnd = 2.91; v.gain.value = 2.2; s.connect(v).connect(hiss); s.start(0, .4); hs0.gain.value = 0; }).catch(() => {});
-  const rainG2 = noise('bandpass', 2400, .4, 0, master);
-  const breath = noise('bandpass', 700, 1.2, 0, master);
-  const sfx = ctx.createGain(); sfx.gain.value = 1; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .2; sfx.connect(lim).connect(master); const vb = ctx.createGain(); vb.gain.value = .9; vb.connect(master);
+  const rainG2 = noise('bandpass', 2400, .4, 0, env);
+  const breath = noise('bandpass', 700, 1.2, 0, fearM);
+  const sfx = ctx.createGain(); sfx.gain.value = 1; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .2; sfx.connect(lim).connect(fx); const fear = N1(sfx); const vb = ctx.createGain(); vb.gain.value = .9; vb.connect(fx);
   setTimeout(() => ['accent', 'door_op', 'door_cl'].forEach(clip), 1500);
-  A = {ctx, nb, sfx, vb, master, eng, road, o, rb, tune, hiss, talk, rain: rainG2, breath, spk};
+  A = {ctx, nb, sfx, vb, master, eng, road, o, rb, tune, hiss, talk, rain: rainG2, breath, spk, all, car, env, fx, fear, fearD, fearM}; setAud();
 };
 /* static while the dial settles on another programme */
 const dial = (l = .5, g = .35) => { if (!A) return; const t = A.ctx.currentTime, s = A.ctx.createBufferSource(), b = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = A.rn || A.nb; s.loop = true; b.type = 'bandpass'; b.Q.value = 1.6; b.frequency.setValueAtTime(900, t); b.frequency.exponentialRampToValueAtTime(2600, t + l * .5); b.frequency.exponentialRampToValueAtTime(1400, t + l); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g * (A.rn ? 2 : 1), t + .03); v.gain.setTargetAtTime(0, t + l * .7, .07); s.connect(b).connect(v).connect(A.rb); s.start(t, Math.random() * 2, l + .4); };
 const set = (p, v, k = .25) => A && p.setTargetAtTime(v, A.ctx.currentTime, k);
-const click = (f = 1700, g = .12, len = .012) => { if (!A) return; const o = A.ctx.createOscillator(), v = A.ctx.createGain(), t = A.ctx.currentTime; o.type = 'square'; o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v).connect(A.master); o.start(t); o.stop(t + len + .02); };
+const click = (f = 1700, g = .12, len = .012) => { if (!A) return; const o = A.ctx.createOscillator(), v = A.ctx.createGain(), t = A.ctx.currentTime; o.type = 'square'; o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v).connect(A.fx); o.start(t); o.stop(t + len + .02); };
 const thud = () => { click(90, .5, .16); click(60, .4, .22); };
 /* recorded voices: start and length of each line inside one file. Returns the length so the text can follow even without sound */
 const VO = META.voice, voice = (id, gain = 1, delay = 0) => { const [a, l] = VO[id]; if (A && A.voice) { const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = A.voice; v.gain.value = gain; s.connect(v).connect(A.vb); s.start(A.ctx.currentTime + delay, a, l + .05); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); } return l; };
@@ -5274,9 +5311,9 @@ const side = (x, f) => { if (!A) return; const p = A.ctx.createStereoPanner(); p
 const cryId = k => META.cry && (META.cry[k || st.kind] || META.cry.all);
 const cryLoad = k => { const c = cryId(k); if (A && c) clip(c.f); };
 /* v1.9.9 the blow itself: it starts with the lunge and goes on ringing after the picture has been cut to black */
-const sting = () => { if (!A || muted) return; const id = run; clip('attack').then(b => { if (!b || muted || !G.atk && id !== run) return; const t = A.ctx.currentTime, s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.setValueAtTime(1.15, t); v.gain.setValueAtTime(1.15, t + 1.4); v.gain.linearRampToValueAtTime(0, t + 3.9); s.connect(v).connect(A.ctx.destination); s.start(); s.stop(t + 4); }); };
+const sting = () => { if (!A || muted) return; const id = run; clip('attack').then(b => { if (!b || muted || !G.atk && id !== run) return; const t = A.ctx.currentTime, s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.setValueAtTime(1.15, t); v.gain.setValueAtTime(1.15, t + 1.4); v.gain.linearRampToValueAtTime(0, t + 3.9); s.connect(v).connect(A.fearD); s.start(); s.stop(t + 4); }); };
 const scream = x => { sting(); const c = cryId();
-  if (A && c) { const id = run; clip(c.f).then(b => { if (!b || id !== run) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = (c.r || 1) * (.97 + Math.random() * .06); v.gain.value = c.g || 1; p.pan.setValueAtTime(x, A.ctx.currentTime); p.pan.linearRampToValueAtTime(0, A.ctx.currentTime + .35); s.connect(v).connect(p).connect(A.sfx); s.start(0, c.t || 0); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); return; } };
+  if (A && c) { const id = run; clip(c.f).then(b => { if (!b || id !== run) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = (c.r || 1) * (.97 + Math.random() * .06); v.gain.value = c.g || 1; p.pan.setValueAtTime(x, A.ctx.currentTime); p.pan.linearRampToValueAtTime(0, A.ctx.currentTime + .35); s.connect(v).connect(p).connect(A.fear); s.start(0, c.t || 0); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); return; } };
 /* v2.2.1 a sheet of paper is read with the engine off; a question on black, with it idling */
 const PARK = {report: 0, brief: 0, rule: 0, pro: 0, over: 0, ask: .5}, parkSnd = () => { if (A) for (const g of [A.eng, A.road, A.rain]) set(g.gain, 0, .5); };
 /* the programme: tunes and talk are small files fetched when their turn comes */
@@ -5284,7 +5321,7 @@ const AIR = META.air, BGM = META.bgm, clips = {};
 const clip = f => clips[f] || (clips[f] = fetch(`img/${f}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).catch(() => { setTimeout(() => delete clips[f], 8000); return null; })); /* a sound that could not be fetched is asked for again later */
 const drop = keep => { for (const f in clips) if (!keep.includes(f) && !f.startsWith('cry') && !['accent', 'attack', 'door_op', 'door_cl', 'haunt', 'mushi'].includes(f)) delete clips[f]; };
 /* v1.9.9 the sting under a sudden sight. It swells for half a second, so it is called a little before the thing is seen */
-const accent = (g = 3.4) => { if (!A) return; const id = run, t0 = A.ctx.currentTime; clip('accent').then(b => { if (!b || id !== run || A.ctx.currentTime - t0 > .6) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.value = g; s.connect(v).connect(A.sfx); s.start(); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); };
+const accent = (g = 3.4) => { if (!A) return; const id = run, t0 = A.ctx.currentTime; clip('accent').then(b => { if (!b || id !== run || A.ctx.currentTime - t0 > .6) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.value = g; s.connect(v).connect(A.fear); s.start(); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); };
 /* one tune at a time, crossfaded */
 const play = (id, rate = 1) => { if (!A || !BGM[id]) return; if (A.bg && A.bg.id === id) { A.bg.rate = rate; if (A.bg.s) set(A.bg.s.playbackRate, rate, 2); return; }
   const old = A.bg, me = A.bg = {id, rate}; if (old) old.off = true; if (old && old.v) { set(old.v.gain, 0, .5); const s = old.s; setTimeout(() => { try { s.stop(); } catch (e) {} }, 2600); }
@@ -5292,11 +5329,11 @@ const play = (id, rate = 1) => { if (!A || !BGM[id]) return; if (A.bg && A.bg.id
 /* v1.9.9 the title: the car is already on the road. A browser keeps quiet until the page has been touched once, so the sound is asked for again at the first touch */
 const atTitle = () => document.body.dataset.mode === 'title';
 let ttlT = 0; const titleSnd = dt => { if (!A || !atTitle()) { ttlT = 0; return; } if (!ttlT) { A.master.gain.cancelScheduledValues(0); A.master.gain.setValueAtTime(0, A.ctx.currentTime); A.sfx.gain.value = 1; }
-  ttlT += dt; set(A.master.gain, muted ? 0 : .8, .7); set(A.eng.gain, .36, .4); set(A.road.gain, .04, .4); set(A.o.frequency, 44, .4); for (const g of [A.rb, A.rain, A.breath]) set(g.gain, 0, .05); };
+  ttlT += dt; set(A.master.gain, muted ? 0 : .8, muted ? .05 : .7); set(A.eng.gain, .36, .4); set(A.road.gain, .04, .4); set(A.o.frequency, 44, .4); for (const g of [A.rb, A.rain, A.breath]) set(g.gain, 0, .05); };
 const titleWake = () => { if (!atTitle() || document.hidden) return; if (!A) initAudio(); else if (A.ctx.state !== 'running') A.ctx.resume().catch(() => {}); };
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, titleWake, {passive: true});
 /* the evening cicadas in the cedars, until it is dark. They are outside and far away: the glass takes the top off, an open door gives it back */
-const HIG = {len: 27, g: .70}, higOn = () => { if (!A || A.hig) return; const me = A.hig = {}; fetch('img/higurashi.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).then(b => { const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + HIG.len; f.type = 'lowpass'; f.frequency.value = 3100; f.Q.value = .4; v.gain.value = 0; s.connect(f).connect(v).connect(A.master); s.start(0, .3 + Math.random() * HIG.len); Object.assign(me, {s, f, v}); }).catch(() => {}); };
+const HIG = {len: 27, g: .70}, higOn = () => { if (!A || A.hig) return; const me = A.hig = {}; fetch('img/higurashi.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => A.ctx.decodeAudioData(b)).then(b => { const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + HIG.len; f.type = 'lowpass'; f.frequency.value = 3100; f.Q.value = .4; v.gain.value = 0; s.connect(f).connect(v).connect(A.env); s.start(0, .3 + Math.random() * HIG.len); Object.assign(me, {s, f, v}); }).catch(() => {}); };
 const higVol = () => atTitle() ? 1.15 : !G.on || !['ride', 'ask'].includes(document.body.dataset.mode) || G.atk || G.cut || G.end || G.watch ? 0 : (1 - sst(st.min, 100, 138)) * (1 - .85 * st.wet) * (1 - .93 * Math.max(U.uZc.value, zone.cover || 0)) * (.62 + .38 * Math.sin(st.dist * .011) * Math.sin(st.dist * .0043 + 1)) * (1.25 - .35 * G.vk);
 const higStep = () => { if (!A) return; ambStep(); if ((G.on || atTitle()) && st.min < 138) higOn(); const h = A.hig; if (!h || !h.v) return; if (st.min > 142) { if (!h.off) { h.off = 1; set(h.v.gain, 0, .5); setTimeout(() => { try { h.s.stop(); } catch (e) {} if (A.hig === h) A.hig = null; }, 3000); } return; } set(h.v.gain, HIG.g * higVol() * (doorAjar() ? .6 : .28) /* v1.9.8 open door: about a third of before */, G.atk ? .03 : doorAjar() ? .25 : .9); set(h.f.frequency, doorAjar() ? 6500 : 2200, .25); };
 /* v2.2 two more loops, each made seamless by tools/loop22.py.
@@ -5306,7 +5343,7 @@ const AMB = {haunt: {len: 52.176, lp: 18000, open: 18000, g: .50}, mushi: {len: 
 const ambVol = k => { const m = document.body.dataset.mode; if (!G.on || !['ride', 'ask'].includes(m) || G.atk || G.cut || G.end || G.watch || G.over) return 0; if (k === 'haunt') return G.stuck && G.kaii && pax.visible ? 1 : 0;
   return sst(st.min, 122, 134) * (1 - sst(st.min, 177, 181)) * (1 - .85 * st.wet) * (1 - .93 * Math.max(U.uZc.value, zone.cover || 0)) * (1.15 - .25 * G.vk) * (doorAjar() ? 2.2 : 1); };
 const ambStep = () => { const L = A.amb || (A.amb = {}); for (const k in AMB) { const q = AMB[k], w = ambVol(k); let a = L[k];
-  if (!a) { if (w <= 0) continue; a = L[k] = {off: 0}; clip(k).then(b => { if (!b) { delete L[k]; return; } const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + q.len; f.type = 'lowpass'; f.frequency.value = q.lp; v.gain.value = 0; s.connect(f).connect(v).connect(A.master); s.start(0, .3 + (k === 'mushi' ? Math.random() * q.len : 0)); Object.assign(a, {s, f, v}); }); continue; }
+  if (!a) { if (w <= 0) continue; a = L[k] = {off: 0}; clip(k).then(b => { if (!b) { delete L[k]; return; } const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + q.len; f.type = 'lowpass'; f.frequency.value = q.lp; v.gain.value = 0; s.connect(f).connect(v).connect(k === 'haunt' ? A.fearM : A.env); s.start(0, .3 + (k === 'mushi' ? Math.random() * q.len : 0)); Object.assign(a, {s, f, v}); }); continue; }
   if (!a.v) continue; set(a.v.gain, q.g * w, w > 0 ? (k === 'haunt' ? 3.2 : 1.5) : G.atk || G.cut ? .05 : .8); set(a.f.frequency, doorAjar() ? q.open : q.lp, .25);
   if (w > 0) a.off = 0; else if (!a.off) a.off = A.ctx.currentTime; else if (A.ctx.currentTime - a.off > 6) { try { a.s.stop(); } catch (e) {} delete L[k]; } } };
 /* several tunes for each part of the evening; the next one comes after every talk and every fare. v1.9: only the Gemini songs (v1.7) */
@@ -5325,17 +5362,17 @@ const airOn = async odd => { const id = run, a = pickAir(odd), g = G.air; g.n++;
   const t0 = G.clock; for (let i = 0; i < a.l.length; i++) { await wait(Math.max(0, a.at[i][0] - (G.clock - t0))); if (me.dead || id !== run) return; cap(a.l[i][1]); await wait(a.at[i][1] + .3); if (me.dead || id !== run) return; cap(''); }
   (me.g || g).on = null; G.tn = (G.tn || 0) + 1; (me.g || g).at = G.T + 34 + Math.random() * 14; };
 /* v2.2 once it will not get out any more the radio is dead until the next fare */
-const radioDead = () => !!(G.on && G.kaii && G.stuck && !G.out);
+const radioDead = () => !SET.radio || !!(G.on && G.kaii && G.stuck && !G.out);
 const radioTick = () => { const a = G.air; if (!a || G.over || G.out) return; if (radioDead()) { if (a.on) airStop(); return; } const r = G.kaii ? G.dread - G.off.radio : -1;
   if (!a.on) { play(r > 0 ? (a.n % 2 ? 'wrong' : 'bon') : tuneAt(st.min)); if (!G.calling && G.T > 6 && (r > 0 && r < .2 && !a.odd ? (a.odd = true) : r <= 0 && G.T > a.at && G.T < G.len * .84 && !G.arr)) airOn(r > 0); }
 };
 
 /* text on screen */
 let sayT = 0;
-const say = (who, text, hold = 4.5) => { $('say').innerHTML = ''; const b = document.createElement('b'); b.textContent = who; $('say').append(who ? b : '', text); $('say').hidden = false; sayT = G.clock + hold; };
+const say = (who, text, hold = 4.5) => { $('say').innerHTML = ''; const b = document.createElement('b'); b.textContent = who; $('say').append(who ? b : '', text); $('say').hidden = false; sayT = G.clock + hold * [1, 1.5, 2.2][SET.hold]; };
 const mode = m => { document.body.dataset.mode = m; };
 
-const nextTalk = () => { const L = TALK.filter(t => !G.told.includes(t) && st.min >= (t.from || 0) && st.min <= (t.to || 999) && !(t.dry && st.rain) && (!t.late || G.T / G.len > .6)); if (!L.length) { G.told = []; return TALK[0]; } const near = L.filter(t => t.from || t.to), t = L.find(x => x.late) || pick2(near.length && Math.random() < .65 ? near : L); G.told.push(t); return t; };
+const nextTalk = () => { const L = TALK.filter(t => !t.rad || SET.radio).filter(t => !G.told.includes(t) && st.min >= (t.from || 0) && st.min <= (t.to || 999) && !(t.dry && st.rain) && (!t.late || G.T / G.len > .6)); if (!L.length) { G.told = []; return TALK[0]; } const near = L.filter(t => t.from || t.to), t = L.find(x => x.late) || pick2(near.length && Math.random() < .65 ? near : L); G.told.push(t); return t; };
 /* where they want to go. A strange destination is not proof: people do go to graveyards */
 const DEST = [
   {id: 'garage', place: '車庫前', stop: '車庫前', len: 170}, {id: 'shrine', place: '水神社', stop: '水神前', len: 162}, {id: 'grave', place: '上仁田霊園', stop: '霊園前', len: 166},
@@ -5368,7 +5405,7 @@ const nextZone = (at, again) => { const have = (G.old ? OLDR : ZN).filter(k => z
 
 /* a shift runs from 17:00 to midnight. Fares follow one another; the clock jumps ahead while the taxi is empty */
 const END = 420, jtime = m => { const [h, n] = hm(m), q = n ? kan(n) + '分' : ''; return h === 0 ? '午前零時' + q : `午後${kan(h - 12)}時${q}`; };
-const begin = () => { shiftS = JSON.stringify(save); run++; initAudio(); endWatch(); if (A) { hush(); A.sfx.gain.value = 1; } G.aired = []; G.fares = []; G.passed = []; G.kq = []; G.kn = 0; G.q = 3; G.blank = []; G.gift = null; G.brkN = 0; G.broke = 0; G.newCl = []; G.home = 0; G.back = save.back || null; G.regN = 0; G.rule = save.rule || null; G.finN = 0; save.back = null; $('memo').hidden = true; G.row = 0; G.rn = 0; G.tn = Math.floor(Math.random() * 6); G.zq = null; G.zl = null; G.dest = null; $('fade').className = 'cut'; mode('ride'); $('say').hidden = $('exc').hidden = $('qs').hidden = $('fork').hidden = true; fare(0); };
+const begin = () => { G.end = null; radioKnob(); shiftS = JSON.stringify(save); run++; initAudio(); endWatch(); if (A) { hush(); A.sfx.gain.value = 1; } G.aired = []; G.fares = []; G.passed = []; G.kq = []; G.kn = 0; G.q = 3; G.blank = []; G.gift = null; G.brkN = 0; G.broke = 0; G.newCl = []; G.home = 0; G.back = save.back || null; G.regN = 0; G.rule = save.rule || null; G.finN = 0; save.back = null; $('memo').hidden = true; G.row = 0; G.rn = 0; G.tn = Math.floor(Math.random() * 6); G.zq = null; G.zl = null; G.dest = null; $('fade').className = 'cut'; mode('ride'); $('say').hidden = $('exc').hidden = $('qs').hidden = $('fork').hidden = true; fare(0); };
 /* v1.9.9 whoever rode last night, or was just left standing at the roadside, is not the next one to turn up (rodeW: 1 = anyone, less = rather not) */
 const rodeW = k => ((save.rode || {})[k] === save.day - 1 ? .3 : 1) * ((G.passed || []).some(f => f.who === k) ? .2 : 1), pickW = (L, w) => { const W = L.map(k => rodeW(k) * w(k)); let x = Math.random() * W.reduce((a, b) => a + b, 0); for (let i = 0; i < L.length; i++) if ((x -= W[i]) < 0) return L[i]; return L[L.length - 1]; };
 const regPick = () => { const L = KINDS.filter(k => (save.reg[k] || 0) < 3 && !(save.regOff && save.regOff[k] > save.day) && !G.fares.some(f => f.who === k || f.dest.id === REG[k].dest) && !(ruleOn('dest', REG[k].dest) === 1)); if (!L.length || (G.regN || 0) > 1 || Math.random() > (save.day > 1 ? .75 : G.fares.length ? .5 : 0)) return null; return pickW(L, k => save.reg[k] > 0 ? 5 : 1); /* a story that has begun comes first, but it stands in the same draw as everyone else */ };
@@ -5440,7 +5477,7 @@ const LEARN = 20, learnOn = () => { document.body.classList.add('empty'); G.roam
   for (const [at, t] of [[1.2, '画面をなぞると、車内を見回せる'], [7.2, '「ミラーを見る」で、後ろの席が映る'], [13.2, '心得と通達は、「日報」でいつでも読み返せる']]) G.timers.push({at, r: () => { if (G.roam && G.roam.wait) say('', t, 5); }}); };
 const roamStep = dt => { const r = G.roam, z = stop.position.z, id = run; pC.u.uDirt.value = dirtG();
   if (!r.wait) G.rt = (G.rt || 0) + dt * .8 * (r.ans === 'yes' ? .3 : 1); if (G.rt > .25) { setTime(Math.min(END, st.min + G.rt)); G.rt = 0; }
-  if (r.talk && z > (G.fares.length || G.passed.length ? -205 : -140) && !G.air.on) { r.talk = false; G.air.n = 1; airOn(false); }
+  if (!SET.radio && G.air.on) airStop(); if (r.talk && SET.radio && z > (G.fares.length || G.passed.length ? -205 : -140) && !G.air.on) { r.talk = false; G.air.n = 1; airOn(false); }
   if (A) { const on = !!G.air.on, [tn, hs] = scNoise(on ? .55 : 1, on ? .05 : .034); set(A.tune.gain, tn); set(A.hiss.gain, hs); set(A.rb.gain, .58, .4); set(A.breath.gain, 0); } if (!G.air.on) play(G.clock < 5.5 && !G.fares.length && !G.passed.length ? 'jingle' : tuneAt(st.min));
   if (r.wait) { stop.position.z = -600; if ((r.wait -= dt) <= 0) roamOn(0, -235); return; }
   if (r.fork) { forkRoam(); return; }
@@ -5574,7 +5611,7 @@ const rideStep = dt0 => {
   if (!st.rain && p > G.rainAt) { st.rain = true; rain.visible = true; applyTime(); }
   const fare = 730 + Math.floor(G.T / 5) * 100 + (G.bonus || 0); if (fare !== G.fare && !G.out) { G.fare = fare; drawMeter(fare, true); click(2100, .05, .006); }
   const dy = Math.atan2(-(mirrorWorld.x - EYE.x), -(mirrorWorld.z - EYE.z)) - st.yaw; const looking = st.mirror || Math.abs(dy) < .16 && st.pitch > .06;
-  forkStep(); if (G.fin) finStep(p); if (looking && G.stare > 3) brk('mir'); if (!dialV && G.T > 4) brk('vol'); G.stare = looking ? G.stare + dt : 0; if (looking && G.quirk === 'pale' && G.stare > .4) G.qk = 1;
+  forkStep(); if (G.fin) finStep(p); if (looking && G.stare > 3) brk('mir'); if (!SET.radio && G.T > 4) brk('vol'); G.stare = looking ? G.stare + dt : 0; if (looking && G.quirk === 'pale' && G.stare > .4) G.qk = 1;
   if (G.spk && G.spk.length && p > G.spk[0][0] && !G.busy && !G.talking && !G.calling && !G.out && !G.arr && $('say').hidden) say('客', G.spk.shift()[1], 5);
   let tune = 1, hiss = .034, vol = .58, br = 0;
   /* the office calls */
@@ -5587,7 +5624,7 @@ const rideStep = dt0 => {
     if (!looking) G.seen = G.dread;
     tellStep(dt, looking); lockStep(); if (G.seen >= LATE_AT) G.signs.add('笑ったまま、こちらを見ている客'); if (G.dread > .34 && (G.gaze += looking ? dt : 0) > 7) G.signs.add('まばたきをしない');
     const r = G.dread - G.off.radio;
-    if (r > 0) { G.signs.add('ラジオの雑音と無音'); const w = .5 + .5 * Math.sin(G.clock * .9) * Math.sin(G.clock * 2.3); hiss = .05 + .3 * w; tune = 1 - .8 * w; if (onAir) { tune = .3; hiss *= .5; } else if (r > .28) vol = 0; }
+    if (r > 0) { if (SET.radio) G.signs.add('ラジオの雑音と無音'); const w = .5 + .5 * Math.sin(G.clock * .9) * Math.sin(G.clock * 2.3); hiss = .05 + .3 * w; tune = 1 - .8 * w; if (onAir) { tune = .3; hiss *= .5; } else if (r > .28) vol = 0; }
     br = ramp(G.dread, .74, .97) * .05 * (.5 + .5 * Math.sin(G.clock * 1.7)) ** 2;
     /* the seat next to you says somebody is in it */
     if (!G.belt && G.dread > G.off.belt && !G.late) { G.belt = 9; G.beltT = 0; G.signs.add('空の助手席の警告音'); }
@@ -5689,7 +5726,7 @@ const gameOver = (first, day) => { run++; tellOff(); G.old = 0; Object.assign(G,
   at(VO.n4[1] + VO[dk][1] + .9, () => { say('ラジオ', `「車内に残されていた乗務日報は、${first <= 15 ? kan(first) + '日目の夜' : 'ある夜を最後'}${first <= 15 ? 'で' : 'に'}、途切れていました」`, VO.n4[1] + VO[dk][1] + .6); });
   news('n5', '「警察は、運転手がその夜のうちに亡くなっていたとみて、調べています」', 1.6); at(.2, () => { e.hiss = .12; rx(); });
   at(VO.r6[1] + 1.6, () => { wire(VO.r6[1]); say('無線', '三号車、三号車、応答、願います。', VO.r6[1] + .5); }); at(VO.r7[1] + 1.2, () => { wire(VO.r7[1]); say('無線', '三号車、応答、ありません。', VO.r7[1] + .5); e.hiss = .02; }); at(.1, () => { pax.visible = true; G.seen = 1; drawMeter(730, true); click(2100, .05, .006); }); at(5.2, () => { if (A) { e.hiss = 0; } say('客', '……やっと、着きましたね', 4.6); }); at(1, () => overPage()); e.S = S.sort((a, b) => a[0] - b[0]); };
-const endStep = dt => { const e = G.end; e.t += dt; while (G.end && e.i < e.S.length && e.t >= e.S[e.i][0]) e.S[e.i++][1]();
+const endStep = dt => { const e = G.end; if (!e.t) radioKnob(); e.t += dt; while (G.end && e.i < e.S.length && e.t >= e.S[e.i][0]) e.S[e.i++][1]();
   if (e.goneTo) e.gone = Math.min(1, e.gone + dt / 5.5); pC.u.uGone.value = e.gone < .001 ? 0 : sst(e.gone, 0, 1); if (e.night && st.t < .9) { const nt = Math.min(.9, st.t + dt / 17); st.t = nt; if (Math.floor(nt * 80) !== e.nq) { e.nq = Math.floor(nt * 80); applyTime(); } }
   if (A && G.end) { const on = sst(e.t, 3, 9); set(A.eng.gain, .42 * on, .6); set(A.road.gain, .05 * on, .6); set(A.rb.gain, .5, .4); set(A.tune.gain, e.vol * 2, .8); set(A.hiss.gain, e.hiss * on * 2, .4); set(A.breath.gain, 0); play('news'); } };
 const overPage = () => { const e = G.end; if (!e) return; G.cut = true; $('fade').className = 'cut'; hush(); $('say').hidden = true; $('skip').hidden = true; const id = ++run; wait(1.6).then(() => { if (id !== run) return; G.end = null; if (G.watch) { CK.on ? ckBack() : toFree(); return; } save.seen = 1; keep(); $('otext').textContent = `三号車の運転手は、${kan(e.first)}日目の夜に亡くなっていた。`; $('oday').textContent = '日報は、その夜の途中で終わっていた。ミラーには、切れたお守りの紐だけが残っていた。去年の祭りに続いて、二人目になる。'; mode('over'); $('restart').focus({preventScroll: true}); }); };
@@ -5705,15 +5742,97 @@ $('fa').addEventListener('change', e => { const v = e.target.value; e.target.val
 
 const gLook = () => { $('mirror').click(); tog($('gm'), st.mirror); };
 $('gm').addEventListener('click', gLook);
-const knob = () => { $('gv').textContent = 'ラジオ ' + '小中大'[dialV]; if (A) set(A.spk.gain, RV[dialV], .08); }; knob();
-$('gv').addEventListener('click', () => { dialV = (dialV + 1) % 3; try { localStorage.setItem('tt-radio', dialV); } catch (e) {} click(900, .04, .01); knob(); });
-muted = !SET.snd; $('gs').addEventListener('click', () => { muted = !muted; SET.snd = !muted; setKeep(); setUI(); if (A) set(A.master.gain, muted ? 0 : .8, .05); });
+$('gv').addEventListener('click', () => { SET.radio = !SET.radio; setKeep(); click(900, .04, .01); radioKnob(); if (SET.radio) dial(.5); else airStop(); });
+muted = !SET.snd;
 $('start').addEventListener('click', () => newRun()); $('cont').addEventListener('click', () => goOn()); $('bgo').addEventListener('click', begin); $('again').addEventListener('click', goOn); $('restart').addEventListener('click', () => { titleText(); $('fade').className = ''; toFree(); mode('title'); });
 const toFree = () => { shiftS = ''; if (G.on && !G.watch) { /* the weather and the road of the night just driven stay behind */ G.old = 0; st.rain = false; rain.visible = false; st.wet = 0; zoneOff(); spotShow('bus'); } run++; endWatch(); hush(); buzzStop(); setOpen(false); G.on = false; G.over = true; G.atk = G.end = null; G.cut = G.flick = G.hold = false; st.kind = st.kind || 'woman'; G.vk = G.vt = 1; pax.visible = true; drawMeter(730, true); G.door = 0; showMark(''); setTime(st.min); $('fade').className = ''; mode('free'); tog($('pax'), true); tog($('rain'), st.rain); tog($('drive'), st.moving); $('time').value = st.min; if (A) A.ctx.suspend(); };
 $('free').addEventListener('click', () => { setOpen(false); toFree(); }); $('free2').addEventListener('click', toFree);
 $('back').addEventListener('click', () => { foStop(); $('fo').value = ''; titleText(); st.odd = false; st.oddT = 0; tog($('odd'), false); mode('title'); });
-addEventListener('keydown', e => { if (document.body.dataset.mode !== 'ride' || e.repeat || e.ctrlKey || e.metaKey) return; const b = {q: 'gm', e: 'gtalk', r: 'gdrop', f: 'gask', n: 'gmemo'}[e.key.toLowerCase()]; if (b) $(b).click(); else if ('12'.includes(e.key) && !$('pick').hidden) $('pick').children[+e.key - 1].click(); else if ('12'.includes(e.key) && !$('fork').hidden) $('fork').children[+e.key - 1].click(); });
-document.addEventListener('visibilitychange', () => { if (A) document.hidden || !G.on && !atTitle() ? A.ctx.suspend() : A.ctx.resume(); });
+document.addEventListener('visibilitychange', () => { if (A) document.hidden && SET.hid || !G.on && !atTitle() ? A.ctx.suspend() : A.ctx.resume(); });
+
+/* ---------- v2.5 the settings. One table of rows; a telephone and a computer each see their own ---------- */
+const PCM = () => !matchMedia('(pointer:coarse)').matches, canFs = () => !!fsGo && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+/* s: switch, r: slider, o: one of a few. w: shown only when true. f: what has to be done at once */
+const SROW = {
+  snd: {n: '音', t: 's', f: () => { setAud(); }},
+  vol: {n: '全体の音量', t: 'r', f: () => setAud()},
+  radio: {n: 'ラジオ', d: '乗務中は、下のボタンでも切り替えられます', t: 's', f: () => radioKnob()},
+  veh: {n: '車の音', d: 'エンジンと、走る音', t: 'r', f: () => setAud()},
+  env: {n: '外の音', d: '虫の声、雨、踏切', t: 'r', f: () => setAud()},
+  fx: {n: '車内の音', d: 'ドア、無線、メーター', t: 'r', f: () => setAud(), e: () => { if (atTitle()) click(1700, .12, .012); }},
+  fear: {n: '恐怖演出の音', d: '悲鳴と、襲われたときの音', t: 'r', f: () => setAud(), e: () => { if (atTitle() && !muted) accent(); }},
+  mono: {n: '左右の音をまとめる', d: '片耳で聞くときに', t: 's', f: () => setAud()},
+  hid: {n: '画面を離れたら音を止める', t: 's'},
+  lum: {n: '明るさ', d: '後部座席が、かすかに見えるくらいに', t: 'r', min: 70, max: 150, f: () => setGfx()},
+  q: {n: '画質', d: '「自動」は、動きが重いと少しずつ下げます', t: 'o', o: [['auto', '自動'], ['high', '高'], ['mid', '中'], ['low', '低']], f: () => setGfx(1), w: () => !SET.eco || PCM()},
+  eco: {n: '電池を節約する', d: '画質と動きの細かさを抑えます', t: 's', f: () => { setGfx(1); setDraw(); }, w: () => !PCM()},
+  fps: {n: '動きの細かさ', d: '1秒に描く枚数の上限', t: 'o', o: [[30, '30'], [60, '60'], [0, '上限なし']], w: PCM},
+  fov: {n: '視野の広さ', t: 'r', min: 56, max: 72, u: '度', f: () => { resize(); cam.fov = st.baseFov; cam.updateProjectionMatrix(); }, w: PCM},
+  fs: {n: '全画面で遊ぶ', t: 's', f: () => { try { if (SET.fs) fsGo.call(document.documentElement, {navigationUI: 'hide'}); else if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }, w: canFs},
+  per: {n: '視界の端のぼけ', t: 'o', o: [[0, 'なし'], [1, '弱い'], [2, '標準']], f: () => setGfx()},
+  gr: {n: '画面の粒子', d: 'フィルムのような細かいざらつき', t: 's', f: () => setGfx()},
+  fm: {n: '描いた枚数を表示する', t: 's', f: () => setGfx(), w: PCM},
+  ts: {n: '文字の大きさ', t: 'o', o: [[0, '標準'], [1, '大'], [2, '特大']], f: () => setTxt()},
+  sb: {n: '字幕の背景', t: 'o', o: [[0, '薄い'], [1, '標準'], [2, '濃い']], f: () => setTxt()},
+  hold: {n: '字幕を残す長さ', t: 'o', o: [[0, '標準'], [1, '長め'], [2, 'かなり長め']]},
+  kh: {n: 'ボタンにキーを表示する', t: 's', f: () => setTxt(), w: PCM},
+  sens: {n: '見回す速さ', d: () => PCM() ? 'マウスで引いたとき' : '指でなぞったとき', t: 'r', min: 40, max: 200},
+  ix: {n: '左右を逆にする', t: 's'}, iy: {n: '上下を逆にする', t: 's'},
+  vib: {n: '振動', d: () => '', t: 's', f: () => { if (SET.vib) buzz('shut'); else buzzStop(); }},
+  vp: {n: '振動の強さ', t: 'o', o: [[0, '弱い'], [1, '標準'], [2, '強い']], f: () => buzz('shut'), w: () => SET.vib && !!(vbApp() || vbWeb() || vbPads().length)},
+  awake: {n: '乗務中は画面を消さない', t: 's', f: () => wakeStep(), w: () => !PCM() && 'wakeLock' in navigator},
+  sc: {n: '驚かし演出', d: () => ['怪異の襲撃のほかは、出ません', '不意の出来事が、半分ほどになります', 'すべて出ます'][SET.sc], t: 'o', o: [[0, 'なし'], [1, '控えめ'], [2, '標準']], re: 1},
+  shk: {n: '画面の揺れ', t: 'o', o: [[0, 'なし'], [1, '弱い'], [2, '標準']]},
+  calm: {n: '光の点滅を抑える', d: '行灯や車内灯が、ちらつかなくなります', t: 's', f: () => setTxt()},
+};
+const STAB = [['音', ['snd', 'vol', 'radio', 'veh', 'env', 'fx', 'fear', 'mono', 'hid', '!try']], ['画面', ['lum', 'q', 'eco', 'fps', 'fov', 'fs', 'per', 'gr', 'fm']], ['文字', ['!sample', 'ts', 'sb', 'hold', 'kh']], ['操作', ['sens', 'ix', 'iy', 'vib', 'vp', 'awake', '!keys']], ['演出', ['sc', 'shk', 'calm']], ['記録', ['!data']]];
+/* keys of a computer. Digits choose, the arrows look round, Enter goes on */
+const KACT = [['gm', 'ミラーを見る'], ['gtalk', '話しかける'], ['gdrop', '途中で降ろす'], ['gask', '無線'], ['gmemo', '日報'], ['gv', 'ラジオ'], ['tset', '設定'], ['front', '前を向く']], KDEF = {gm: 'q', gtalk: 'e', gdrop: 'r', gask: 'f', gmemo: 'n', gv: 'v', tset: 'p', front: 'c'}, keyOf = a => SET.keys[a] ?? KDEF[a];
+let stab = 0, kcap = null; const scale = v => Math.pow(v / 100, 1.6);
+const setAud = () => { muted = !SET.snd; radioKnob(); if (!A) return; set(A.all.gain, scale(SET.vol), .04); set(A.car.gain, scale(SET.veh), .04); set(A.env.gain, scale(SET.env), .04); set(A.fx.gain, scale(SET.fx), .04); for (const g of [A.fear, A.fearD, A.fearM]) set(g.gain, scale(SET.fear), .04);
+  A.all.channelCountMode = SET.mono ? 'explicit' : 'max'; A.all.channelCount = SET.mono ? 1 : 2; set(A.master.gain, muted ? 0 : .8, .05); };
+const setGfx = re => { pF.u.uGam.value = 100 / SET.lum; pF.u.uGrn.value = SET.gr ? 1 : 0; $('fm').hidden = !(SET.fm && PCM()); if (re) { quality = qInit(); qTop = quality; fineT = 0; resize(); } };
+const setTxt = () => { const b = document.body, c = b.classList; c.remove('ts1', 'ts2'); if (SET.ts) c.add('ts' + SET.ts); b.style.setProperty('--sb', [.34, .78, .97][SET.sb]); c.toggle('calm', !!SET.calm); c.toggle('kh', !!SET.kh && PCM()); for (const [id] of KACT) { const e = $(id); if (e && id !== 'tset') e.dataset.key = keyOf(id).toUpperCase(); } fitSoon(); };
+const keyName = k => ({' ': 'スペース', tab: 'Tab', shift: 'Shift', backspace: 'BackSpace'}[k] || k.toUpperCase());
+const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }; $('setk').append($('setx')); B.textContent = '';
+  [...$('stabs').children].forEach((b, i) => b.setAttribute('aria-selected', i === stab)); $('spause').hidden = !setPaused();
+  for (const k of STAB[stab][1]) {
+    if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
+    if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
+    if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.5版')); continue; }
+    const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
+    const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
+    if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
+    else if (q.t === 'o') { const g = mk('div', 'sg'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-labelledby', id); for (const [v, x] of q.o) { const b = mk('button', '', x); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', get() === v); b.addEventListener('click', () => { ch(v); [...g.children].forEach(c => c.setAttribute('aria-checked', c === b)); if (q.re) n.querySelector('small').textContent = q.d(); }); g.append(b); } r.append(g); }
+    else { const i = mk('input'), o = mk('output', '', get() + (q.u || '')); i.type = 'range'; i.min = q.min ?? 0; i.max = q.max ?? 100; i.step = q.u ? 1 : 5; i.value = get(); i.setAttribute('aria-labelledby', id); const pc = () => i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min) * 100 + '%'); pc(); i.addEventListener('input', () => { ch(+i.value); o.textContent = i.value + (q.u || ''); pc(); }); if (q.e) i.addEventListener('change', () => { initAudio(); q.e(); }); r.append(o, i); }
+    B.append(r); } B.scrollTop = y; };
+const vibNote = () => { const p = vbPads().length, d = vbApp() || vbWeb(); return d ? '心音、ドア、無線に合わせて、この端末が振動します' : p ? '心音、ドア、無線に合わせて、コントローラーが振動します' : PCM() ? 'コントローラーをつないでいるときだけ振動します。見つからないときは、ボタンを一度押してください' : 'この端末のブラウザーでは振動しません。ゲームはそのまま遊べます'; };
+const setTry = k => { initAudio(); if (!A) return; const go = () => { if (k === 'heart') { if (!muted) { const v = A.ctx.createGain(); v.gain.value = .8; v.connect(A.all); heartBeat(v); } buzz('heart'); } else if (k === 'radio') rx(); else { doorOpen(); setTimeout(doorShut, 900); } }; if (A.ctx.state !== 'running') A.ctx.resume().then(go, go); else go(); };
+const setReset = () => { for (const k in SET) delete SET[k]; Object.assign(SET, SDEF(), {keys: {}}); setKeep(); setAll(); };
+const setAll = () => { setAud(); setGfx(1); setTxt(); };
+/* while the sheet is open on the road, the night stands still */
+const setPaused = () => !$('set').hidden && G.on && !atTitle();
+const setOpen = on => { if (on === !$('set').hidden) return; $('set').hidden = !on; document.body.classList.toggle('sopen', on); kcap = null; if (on) { setDraw(); $('stabs').children[stab].focus({preventScroll: true}); } };
+STAB.forEach(([n], i) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('role', 'tab'); b.addEventListener('click', () => { stab = i; kcap = null; $('sbody').scrollTop = 0; setDraw(); }); $('stabs').append(b); });
+$('sclose').addEventListener('click', () => setOpen(false)); for (const k of ['tset', 'gset']) $(k).addEventListener('click', () => { $('memo').hidden = true; setOpen($('set').hidden); });
+addEventListener('gamepadconnected', () => { if (!$('set').hidden) setDraw(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) buzzStop(); else wakeStep(); });
+/* the screen of a telephone stays lit through the night's work */
+let wakeL = null, wakeQ = 0; const wakeStep = async () => { const want = SET.awake && !PCM() && !document.hidden && ['ride', 'ask', 'watch', 'end'].includes(document.body.dataset.mode) && 'wakeLock' in navigator; if (want && !wakeL && !wakeQ) { wakeQ = 1; try { const w = await navigator.wakeLock.request('screen'); w.addEventListener('release', () => { if (wakeL === w) wakeL = null; }); wakeL = w; } catch (e) {} wakeQ = 0; } else if (!want && wakeL) { const w = wakeL; wakeL = null; w.release().catch(() => {}); } }; setInterval(wakeStep, 3000);
+/* keys */
+const shownE = e => e && !e.disabled && e.getClientRects().length > 0, LOOKK = {arrowleft: [1, 0], arrowright: [-1, 0], arrowup: [0, 1], arrowdown: [0, -1]}, held = new Set();
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (kcap) { e.preventDefault(); e.stopImmediatePropagation(); if (k !== 'escape') { if (/^[0-9]$|^arrow|^enter$|^f\d+$|^(control|alt|meta|capslock|process|dead|unidentified)$/.test(k)) return; const o = KACT.find(([a]) => a !== kcap && keyOf(a) === k); if (o) SET.keys[o[0]] = keyOf(kcap); SET.keys[kcap] = k; setKeep(); setTxt(); } kcap = null; setDraw(); return; }
+  const m = document.body.dataset.mode, so = !$('set').hidden; if (so && (k === 'escape' || k === keyOf('tset'))) { setOpen(false); return; } if (e.repeat && !LOOKK[k]) return;
+  if (!so && k === keyOf('tset') && ['title', 'ride'].includes(m) && !G.atk && !G.cut) { e.preventDefault(); $('memo').hidden = true; setOpen(true); return; } if (so) return;
+  if (k === 'escape' && !$('memo').hidden) { $('mclose').click(); return; }
+  if (k === 'enter' && (document.activeElement === document.body || !shownE(document.activeElement))) { const b = [...document.querySelectorAll('button.go')].filter(b => shownE(b) && !b.closest('#ride'))[0]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (m !== 'ride') return; if (LOOKK[k]) { if (document.activeElement && document.activeElement.matches('input,select')) return; e.preventDefault(); held.add(k); return; }
+  if (k === keyOf('front')) { if (!G.hold) { if (st.mirror) gLook(); st.ty = st.yaw0; st.tp = -.06; } return; }
+  const a = KACT.find(([a]) => keyOf(a) === k); if (a && shownE($(a[0]))) { e.preventDefault(); $(a[0]).click(); return; }
+  if (/^[1-4]$/.test(k)) for (const id of ['pick', 'fork', 'qs', 'exc']) if (!$(id).hidden) { const b = [...$(id).children].filter(shownE)[+k - 1]; if (b) b.click(); return; } });
+addEventListener('keyup', e => held.delete(e.key.toLowerCase())); addEventListener('blur', () => held.clear());
+const keyLook = dt => { if (!held.size || G.hold || document.body.dataset.mode !== 'ride') return; if (st.mirror) gLook(); const v = 1.5 * dt * SET.sens / 100; for (const k of held) { const [x, y] = LOOKK[k]; st.ty = THREE.MathUtils.clamp(st.ty + x * v, -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + y * v * .6, -.62, .38); } };
 
 /* ---------- scares that have nothing to do with the passenger. They count for nothing (no signs, no report):
    they only frighten. Hardly any before dark; more and more toward midnight, and more on the later nights ---------- */
@@ -5726,7 +5845,7 @@ const scFigs = {}; for (const k of KINDS) { const m = cards([['p_' + k, 0, 0, 1,
 for (const k of KINDS) shadowFor(() => SCR.fig && SCR.fig.k === k && SCR.fig.gh < .5 && scFigs[k].visible, () => [SCR.fig.x, SCR.fig.z, scFigs[k].material.uniforms.uA.value]);
 const scFigOff = () => { for (const k in scFigs) scFigs[k].visible = false; SCR.fig = null; };
 /* outside sounds come through the glass: low, dull, and much louder only with the door open */
-const scOut = () => { if (!A) return null; if (!A.out) { const f = A.ctx.createBiquadFilter(), g = A.ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 1500; f.Q.value = .5; g.gain.value = .05; f.connect(g).connect(A.master); A.out = {f, g}; } return A.out; };
+const scOut = () => { if (!A) return null; if (!A.out) { const f = A.ctx.createBiquadFilter(), g = A.ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 1500; f.Q.value = .5; g.gain.value = .05; f.connect(g).connect(A.env); A.out = {f, g}; } return A.out; };
 const scBell = (f, t, g, pan, dec, out) => { const c = A.ctx, p = c.createStereoPanner(), v = c.createGain(); p.pan.value = pan; v.connect(p).connect(out.f);
   for (const [m, k] of [[1, 1], [2.76, .32], [5.4, .1]]) { const o = c.createOscillator(), w = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; w.gain.setValueAtTime(.0001, t); w.gain.linearRampToValueAtTime(g * k, t + .004); w.gain.exponentialRampToValueAtTime(.0001, t + dec / m ** .3); o.connect(w).connect(v); o.start(t); o.stop(t + dec + .05); } };
 /* a level crossing somewhere ahead: it rings and rings, and nothing passes. v1.9.9 a recording; the made-up bells only if it cannot be had */
@@ -5753,7 +5872,7 @@ const SC = {
   belt:   {e: 1, c: () => true,                go: () => { SCR.belt = 6.5; }},
   meter:  {e: 1, c: () => true,                go: () => { SCR.met = 3.6; drawMeter(730, true); click(2100, .05, .006); }},
   clock:  {e: 1, c: () => !st.clkO,             go: () => { SCR.clk = 1.8; st.clkO = [0, 0]; }},
-  radio:  {e: 1, c: () => !(G.air && G.air.on) && !G.calling, go: () => { dial(.5); cap(pick2(SC_AIR)); setTimeout(() => { if (!(G.air && G.air.on)) cap(''); }, 5200); }},
+  radio:  {e: 1, c: () => SET.radio && !(G.air && G.air.on) && !G.calling, go: () => { dial(.5); cap(pick2(SC_AIR)); setTimeout(() => { if (!(G.air && G.air.on)) cap(''); }, 5200); }},
   wire:   {e: 1, c: () => !G.calling && !G.busy, go: () => { wire(2.6); buzz('radio'); say('無線', pick2(SC_WIRE), 5.5); }},
   repeat: {e: 1, c: () => !G.kaii && !G.old,    go: () => { SCR.rep = 3; SCR.repName = ''; }},
   memo:   {wait: () => SCR.memo === 2,          arm: () => { SCR.memo = 1; }, go: () => {}},
@@ -5783,7 +5902,7 @@ const scareStep = dt => {
   /* what is already happening */
   const v = st.v0 || 0, f = SCR.fig;
   if (f) { f.z += v * dt; const m = scFigs[f.k]; m.visible = true; m.material.uniforms.uObj.value.set(f.x, 0, f.z); m.material.uniforms.uGh.value = f.gh; m.material.uniforms.uWt.value = f.wt || 0; m.material.uniforms.uNt.value = nf; if (f.far) f.in = Math.min(1, (f.in || 0) + dt / 2.5); if (!f.snd && !quiet && (f.far || f.z > -78)) { f.snd = 1; accent(); } m.material.uniforms.uA.value = f.a * (f.far ? f.in : sst(f.z, -110, -80)) * (1 - sst(f.z, f.gone - 6, f.gone)); if (f.z > f.gone || quiet) scFigOff(); }
-  if (SCR.lamp > 0) { SCR.lamp -= dt; const k = sst(SCR.lamp, 0, 2) * (1 - sst(SCR.lamp, 30, 38)) * (Math.sin(G.clock * 37) + Math.sin(G.clock * 23) > -1.2 ? 1 : .35); LAMP_NOW.copy(SC_LAMP).lerp(SC_RED, k); if (SCR.lamp <= 0) LAMP_NOW.copy(SC_LAMP); }
+  if (SCR.lamp > 0) { SCR.lamp -= dt; const k = sst(SCR.lamp, 0, 2) * (1 - sst(SCR.lamp, 30, 38)) * (SET.calm || Math.sin(G.clock * 37) + Math.sin(G.clock * 23) > -1.2 ? 1 : .35); LAMP_NOW.copy(SC_LAMP).lerp(SC_RED, k); if (SCR.lamp <= 0) LAMP_NOW.copy(SC_LAMP); }
   if (SCR.belt > 0) { const ph = Math.floor(SCR.belt / .92); SCR.belt -= dt; const on = (SCR.belt % .92) > .42; if (Math.floor(SCR.belt / .92) !== ph && SCR.belt > 0) chime(); pC.u.uBelt.value = SCR.belt > 0 && pax.visible === false ? (on ? 1.5 : .15) : 0; }
   if (SCR.dome > 0) { SCR.dome -= dt; if (SCR.dome <= 0 || pax.visible) { SCR.dome = 0; click(1500, .08, .008); } }
   if (SCR.hl > 0) { SCR.hl -= dt; if (SCR.hl < .6 && SCR.hl + dt >= .6 && !quiet) accent(); if (SCR.hl <= 0) { SCR.hl = 0; if (!quiet) SCR.fig = {k: pick2(['woman', 'granny', 'boy', 'man', 'worker']), x: -.35, z: -24, a: .95, gh: .15, gone: -6, snd: 1}; } }
@@ -5795,8 +5914,8 @@ const scareStep = dt => {
   /* one that is waiting for its moment */
   const a = SCR.arm; if (a) { const s = SC[a.k]; if (s.e && !empty) { SCR.arm = null; SCR.mir = null; } else if (G.clock > a.until) { SCR.arm = null; SCR.mir = null; SCR.memo = false; if (SCR.ring < 3) SCR.ring = 0; } else if (s.wait()) { SCR.arm = null; s.go(); } return; }
   /* a new one? */
-  SCR.cd -= dm; if (SCR.cd > 0 || SCR.n >= 2 + save.day) return;
-  const day = Math.max(1, Math.min(7, save.day || 1)), rate = .0125 * (1 + (day - 1) / 3) * (.03 + .97 * sst(st.min, 105, 400));
+  SCR.cd -= dm; if (!SET.sc || SCR.cd > 0 || SCR.n >= 2 + save.day) return;
+  const day = Math.max(1, Math.min(7, save.day || 1)), rate = (SET.sc < 2 ? .5 : 1) * .0125 * (1 + (day - 1) / 3) * (.03 + .97 * sst(st.min, 105, 400));
   if (Math.random() > rate * dm * (self.SCX || 1)) return; if (self.SCLOG) SCLOG.push(st.min);
   const ok = Object.keys(SC).filter(k => (!SC[k].e || empty) && (SC[k].wait || SC[k].c()) && !SCR.used.includes(k)); if (!ok.length) { SCR.used = []; return; }
   const k = self.SCFORCE && ok.includes(SCFORCE) ? SCFORCE : pick2(ok), s = SC[k]; if (self.SCLOG) SCLOG.push(k); SCR.used.push(k); SCR.n++; SCR.cd = 16 + Math.random() * 10;
@@ -5880,14 +5999,14 @@ const KWE = {
 const kwCut = () => { const id = run; G.atk = null; G.cut = true; G.flick = false; KW.hush = 0; $('fade').className = 'cut'; if (A) { A.master.gain.cancelScheduledValues(A.ctx.currentTime); A.master.gain.setTargetAtTime(0, A.ctx.currentTime, .004); } poseOff(); st.shake = 0; st.fovT = 0; G.snap = 0; G.aim = null; pC.u.uGone.value = 0; seatPut(false); hush(); after();
   wait(2.2).then(() => { if (id !== run) return; G.cut = false; G.hold = false; document.body.classList.remove('atk'); st.yaw = st.ty = st.yaw0; st.pitch = st.tp = -.06; cam.fov = st.baseFov; G.vk = G.vt = 1; $('fade').className = 'undip'; say('', '……誰もいない。車は、走りつづけている', 4.4); if (!CK.on && G.roam) { G.fl = null; deal({}); G.roam.wait = Math.max(G.roam.wait || 0, 6); } }); };
 /* what comes next on the empty road. true: it has taken the road over */
-const kwRoam = () => { if (CK.on || G.watch || G.fin || G.finN || KW.skip === run && G.roam && G.roam.kw || st.min > endOf() - 60) return false;
+const kwRoam = () => { if (CK.on || SET.sc < 2 || G.watch || G.fin || G.finN || KW.skip === run && G.roam && G.roam.kw || st.min > endOf() - 60) return false;
   const d = save.day, s = kwS(); if (KW.day !== d) { KW.day = d; KW.n = 0; } if (KW.n >= 2 || d === 1 && !G.fares.length) return false; const F = self.KWF, hit = (k, p) => F ? F === k : Math.random() < p, on = (k, go) => { kwRoad(k, KWE[k].s); kwTake(k); go(); return true; };
   if (KW.freed && KW.freed.d === d && !s.back && nf > .12 && hit('back', (s.fn || 0) > 1 ? 1 : .55)) { const k = KW.freed.k; KW.freed = null; return on('back', () => KWE.back.go(k)); }
   if (!s.seat && d > 1 && nf > .5 && hit('seat', d > 4 ? .5 : .16)) { const K = kwKinds('C').filter(k => k !== st.kind); if (K.length) return on('seat', () => KWE.seat.go(pick2(K))); }
   if ((s.hn || 0) < 3 && s.hush !== d && nf > .3 && hit('hush', .34)) { const n = (s.hn || 0) + 1, K = kwKinds('B'); if (n > 2 && !K.length) return false; return on('hush', () => { s.hn = n; const k = n > 2 ? pick2(K) : ''; if (k) { if (G.kaii && G.kn) G.kn--; setRider(k); } KWE.hush.go(n, k); }); }
   return false; };
 /* he has stopped for somebody, and the door opens on nobody. The car sinks all the same. true: it has taken over */
-const kwNone = r => { if (!CK.on) { if (r.kwn != null) return false; r.kwn = 0; const s = kwS(), d = save.day; if (s.none || G.kaii || G.reg || G.fin || G.finN || r.again || r.sid === 'house' || d < 2 || nf < .3 || KW.day === d && KW.n >= 2 || !(self.KWF ? KWF === 'none' : Math.random() < (d > 4 ? .5 : .22))) return false; if (KW.day !== d) { KW.day = d; KW.n = 0; } }
+const kwNone = r => { if (!CK.on) { if (r.kwn != null) return false; r.kwn = 0; const s = kwS(), d = save.day; if (SET.sc < 2 || s.none || G.kaii || G.reg || G.fin || G.finN || r.again || r.sid === 'house' || d < 2 || nf < .3 || KW.day === d && KW.n >= 2 || !(self.KWF ? KWF === 'none' : Math.random() < (d > 4 ? .5 : .22))) return false; if (KW.day !== d) { KW.day = d; KW.n = 0; } }
   kwTake('none'); r.s = 4; r.kw = 'none'; const L = kwLine(), w = L.w; (async () => {
     KW.dark = .30; click(240, .12, .02); ghost.visible = false; if (!await w(.9)) return; doorOpen(); kwBack(true); if (!await w(.8)) return; say('運転手', 'どうぞ、お乗りください', 2.6); if (!await w(3.1)) return;
     DR.dip = 1; side(-.4, () => nz('lowpass', 240, .8, .40, .03, .34, 110)); if (!await w(1.2)) return; kwBack(false); if (!await w(.9)) return; drawMeter(730, true); click(2100, .05, .006); if (!await w(.8)) return; doorShut(); if (!await w(1.7)) return;
@@ -5905,7 +6024,7 @@ const kwStep = dt => { if (KW.run !== run) kwOff(); if (KW.hush > 0) KW.hush -= 
 /* a pose of somebody who is not the next customer */
 const kwPose = (k, a, ph, p) => { const o = st.kind; st.kind = k; pose(a, ph, p); st.kind = o; };
 /* the paper in his hands. The marks stay on it */
-const kwHand = () => { const e = $('kwh'), s = kwS(), d = save.day - 1; e.className = ''; $('report').classList.remove('kwd', 'kwg'); if (!CK.on && (s.hand || d < 2 || d >= DAYS || !(self.KWF ? KWF === 'hand' : Math.random() < (d > 4 ? 1 : d > 2 ? .6 : .3)))) return;
+const kwHand = () => { const e = $('kwh'), s = kwS(), d = save.day - 1; e.className = ''; $('report').classList.remove('kwd', 'kwg'); if (!CK.on && (SET.sc < 2 || s.hand || d < 2 || d >= DAYS || !(self.KWF ? KWF === 'hand' : Math.random() < (d > 4 ? 1 : d > 2 ? .6 : .3)))) return;
   const id = run, ok = () => id === run && document.body.dataset.mode === 'report', at = (t, f) => G.timers.push({at: G.clock + t, r: () => { if (ok()) f(); }}), R_ = $('report').classList;
   at(5, () => R_.add('kwd')); at(8.0, accent); at(8.45, () => { if (self.KWLOG) KWLOG.push(['hand', d, '']); if (!CK.on) { s.hand = d; keep(); } const p = $('paper').getBoundingClientRect(), y = Math.max(40, Math.min(p.height - 210, innerHeight * .46 - p.top - 90)); e.style.top = y + 'px'; e.className = 'on'; R_.add('kwg'); buzz('shut'); thud(); nz('highpass', 1700, .5, .34, .012, .22, 3200); nz('bandpass', 900, .7, .22, .02, .5, 420, .05); });
   at(9.75, () => { R_.add('kwb'); }); at(10.15, () => { e.className = 'mark'; R_.remove('kwd', 'kwg'); }); at(10.5, () => R_.remove('kwb')); };
@@ -5935,7 +6054,7 @@ fitWatch(); addEventListener('resize', fitSoon); if (document.fonts) { document.
 /* ---------- v1.3: the game fills the screen from the first touch, and fills it again if the player falls out of it ---------- */
 const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement, fsGo = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen; let fsWait = 0;
 /* a browser grants this only inside a press. Where it is not granted (an iPhone, some apps) the game goes on in the window it has */
-const fsAsk = e => { if (!fsGo || fsWait || fsOn() || !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || e.key === 'Escape' || e.target.closest && e.target.closest('a')) return; fsWait = 1; const end = () => { fsWait = 0; }; try { const p = fsGo.call(document.documentElement, {navigationUI: 'hide'}); p && p.then ? p.then(end, end) : setTimeout(end, 600); } catch (x) { end(); } };
+const fsAsk = e => { if (!SET.fs || !fsGo || fsWait || fsOn() || !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || e.key === 'Escape' || e.target.closest && e.target.closest('a')) return; fsWait = 1; const end = () => { fsWait = 0; }; try { const p = fsGo.call(document.documentElement, {navigationUI: 'hide'}); p && p.then ? p.then(end, end) : setTimeout(end, 600); } catch (x) { end(); } };
 for (const t of ['click', 'pointerup', 'keydown']) addEventListener(t, fsAsk, true);
 
 /* ---------- loop ---------- */
@@ -5963,6 +6082,7 @@ const mirSeq = (d, dt, vis) => {
   /* and the same one when you look over your shoulder; changed only while you are not looking */
   if (G.on && G.kaii && Math.abs(st.yaw) < .75) { const v = p >= 4.5 ? '4' : p >= .9 ? '3' : ''; if (v && (G.seatV || '') < v) seatPut(v); }
   return true; };
+const SHK = [0, .45, 1], aimNow = () => { cam.updateProjectionMatrix(); };
 const step = dt => {
   time += dt; U.uTime.value = time; if (G.on) rideStep(dt); else { titleSnd(dt); higStep(); if (G.demo) demoStep(dt); pC.u.uDirt.value = pC.u.uBelt.value = pM.u.uHand.value = 0; }
   const v = (st.moving ? st.v : 0) * G.vk; st.v0 = v; st.dist += v * dt; distNow = st.dist; U.uDist.value = st.dist % (LOOP * 20);
@@ -5975,9 +6095,9 @@ const step = dt => {
   const avg = U.uTop.value.clone().multiplyScalar(.55).add(U.uBot.value.clone().multiplyScalar(.38)).multiplyScalar(mix(1, .52, w)); avg.multiplyScalar(1 + .7 * st.day); U.uAmb.value.copy(avg); U.uGnd.value.copy(avg).multiplyScalar(.16);
   const tt0 = Math.max(0, st.t), sunk = Math.max(0, 1 - tt0 / .42) * (1 + 1.1 * st.day); U.uSunC.value.copy(dayMix(C3(0xffb47c, 0xff8a58, 0x000000, Math.min(1, tt0 * 1.7)), 0xffe6c2, st.day)).multiplyScalar(3.4 * sunk * (1 - w * .95));
   /* v1.9.3 headlights on through a tunnel, day or not: switched on just before the mouth, off a little after the exit */
-  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
+  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && !SET.calm && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
   /* street lamps: the four nearest, and their sweep through the cabin */
-  const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
+  const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 && !SET.calm ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
   for (let i = 0; i < 6; i++) near.push(((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372); near.sort((a, b) => Math.abs(a + 12) - Math.abs(b + 12));
   let lf = 0, lt = 0, lr = 0; const gs = (a, s) => Math.exp(-a * a / (2 * s * s)); for (let i = 0; i < 4; i++) { const z = near[i]; const lit = zoneDark(z) ? 0 : lo; nearOn[i] = lit; U.uLamp.value[i].set(3.46, 6.7, z, li * lit); if (lit) { lf += gs(z + 8.5, 4.2); lt += gs(z + .4, 3.6); lr += gs(z - 6.5, 5.2); } }
   W.w2.value.set(lf, lt, lr).multiplyScalar(.062 * n * hl); const inn = zoneLight(gs, n);
@@ -5994,15 +6114,15 @@ const step = dt => {
   onc.position.x = 2.95; oncEm.value = mix(6, 34, n); const oz = -onc.position.z, on = onc.visible && oz > 1.5 ? mix(.12, 1, n) * 150 / (oz * oz + 150) * sst(oz, 1.5, 7) : 0;
   W.w1.value.set(1.15 * sunk * (1 - w * .95) * (1 - inn), on * .34, mix(.35, .72, n)); W.amb.value.copy(avg).multiplyScalar(2.1 * (1 - .96 * inn)).add(new THREE.Color(.010, .0088, .0066).multiplyScalar(n * hl)); dayMix(W.cs.value.set(0xffb47c).lerp(new THREE.Color(0xff9560), Math.min(1, tt0 * 2.4)), 0xffe6c2, st.day);
   { const c = st.clkO || hm(st.min); drawClock(c[0], c[1], st.clkO && !st.clkB ? true : time % 1 < .55); }
-  W.dome.value += ((G.on && G.flick ? .16 * (Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && doorAjar() ? .20 : SCR.dome > 0 ? (SCR.dome < .25 ? .08 : .21) : 0) - W.dome.value) * Math.min(1, dt * (doorAjar() ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
+  W.dome.value += ((G.on && G.flick ? .16 * (SET.calm ? .6 : Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && doorAjar() ? .20 : SCR.dome > 0 ? (SCR.dome < .25 ? .08 : .21) : 0) - W.dome.value) * Math.min(1, dt * (doorAjar() ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
   let gi = 0; const gl = (x, y, z, s, r, g, b) => { if (gi >= GL_N) return; glPos.set([x, y, z, s], gi * 4); glCol.set([r, g, b], gi * 3); gi++; };
   for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * n, lc.g * n, lc.b * n); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
   glG.attributes.aI.needsUpdate = glG.attributes.aK.needsUpdate = true;
   /* eyes */
   glStep(dt);
-  st.yaw += (st.ty - st.yaw) * Math.min(1, dt * 6); st.pitch += (st.tp - st.pitch) * Math.min(1, dt * 6); { const k = st.shake || 0, q = time * 61; cam.rotation.set(st.pitch + k * (Math.sin(q) + Math.sin(q * 1.73 + 1)) * .5, st.yaw + k * (Math.sin(q * 1.31 + 2) + Math.sin(q * 2.07)) * .5, k * .8 * Math.sin(q * .91)); st.shake = Math.max(0, k - dt * k * 3.2); }
+  st.yaw += (st.ty - st.yaw) * Math.min(1, dt * 6); st.pitch += (st.tp - st.pitch) * Math.min(1, dt * 6); { const k = (st.shake || 0) * SHK[SET.shk], q = time * 61; cam.rotation.set(st.pitch + k * (Math.sin(q) + Math.sin(q * 1.73 + 1)) * .5, st.yaw + k * (Math.sin(q * 1.31 + 2) + Math.sin(q * 2.07)) * .5, k * .8 * Math.sin(q * .91)); st.shake = Math.max(0, (st.shake || 0) * (1 - dt * 3.2)); }
   cam.fov += ((st.fovT ? st.fovT : st.mirror ? (cam.aspect < .8 ? 36 : 17) : st.baseFov) - cam.fov) * Math.min(1, dt * (st.fovT ? G.roam ? 1.8 : 12 : G.roam ? 2 : 4)); cam.updateProjectionMatrix();
-  const mv = Math.min(1, v / 10); cam.position.set(EYE.x, EYE.y + (Math.sin(time * 31) * .0016 + Math.sin(time * 2.3) * .004 + Math.sin(time * 13.1) * .0014) * mv - .016 * DR.dip * Math.cos((1 - DR.dip) * 9), EYE.z);
+  const mv = Math.min(1, v / 10) * SHK[SET.shk]; cam.position.set(EYE.x, EYE.y + (Math.sin(time * 31) * .0016 + Math.sin(time * 2.3) * .004 + Math.sin(time * 13.1) * .0014) * mv - .016 * DR.dip * Math.cos((1 - DR.dip) * 9), EYE.z);
   mcam.position.y = 1.33 + Math.sin(time * 29) * .0012 * mv;
   /* who is in the mirror */
   const dy = Math.atan2(-(mirrorWorld.x - EYE.x), -(mirrorWorld.z - EYE.z)) - st.yaw, half = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect), vis = Math.abs(dy) < half + .12 && st.pitch > -.42;
@@ -6011,32 +6131,37 @@ const step = dt => {
   if (DR.on && DR.f > 0 && DR.f < 1 && mirLoad(st.kind, 'd00').every(t => t.image)) { /* getting in or out, if he happens to be watching the mirror */ setT4(pM.u, 'm', mirLoad('none', 'd00')); setT4(pM.u, 'o', mirLoad(st.kind, 'd00')); pM.u.uMf.value.set(DR.f, -1, 1); shown = ''; }
   else if (KW.mir && KW.run === run && !pax.visible) showFrame(KW.mir.k, KW.mir.f); else if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; accent(); } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (mirSeq(d, dt, vis)) {} else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
   if (!G.atk) pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; k.value += ((G.kaii && (G.stuck || mq.p > 2) ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; } pC.u.uPax.value = (pax.visible || DR.on) && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
-  { const m = document.body.dataset.mode, w = G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' || m === 'check' ? 0 : 1; pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
+  { const m = document.body.dataset.mode, w = [0, .55, 1][SET.per] * (G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' || m === 'check' ? 0 : 1); pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
   const want = (1 + .85 * (st.hlT || 0) * (1 - n)) * mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5); expo += (want - expo) * Math.min(1, dt * (want > expo ? .55 : 2.2)); /* v1.9.8 the eye opens up slowly in the dark of a tunnel, and is dazzled for a moment coming out */ pC.u.uSpd.value = Math.min(1.4, (st.v0 || 0) / 17); pC.u.uHaze.value = (1 - n) * (st.rain ? 0 : 1) * (1 - sst(st.t, 0, .30)); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
 };
-const clock = new THREE.Clock();
-const loop = () => { const dt = clock.getDelta(); step(Math.min(dt, .05)); drawAll(); frames++;
+const clock = new THREE.Clock(); let fpsT = 0, fmT = 0, fmN = 0;
+const loop = now => { now = now || performance.now(); const lim = SET.eco && !PCM() ? 30 : PCM() ? SET.fps : 0, fixed = SET.q !== 'auto' || SET.eco && !PCM();
+  if (lim) { const q = 1000 / lim; if (now - fpsT < q - 2) { requestAnimationFrame(loop); return; } fpsT += q; if (now - fpsT > q) fpsT = now; }
+  const dt = clock.getDelta(); if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); step(Math.min(dt, .05)); } drawAll(); frames++;
+  fmN++; if (now - fmT > 500) { if (!$('fm').hidden) $('fm').textContent = Math.round(fmN * 1000 / (now - fmT)) + ' fps'; fmT = now; fmN = 0; }
   /* step the resolution down when the machine cannot keep up */
   if (dt > .15 && ++lagN < 6) slow = .016; /* one long frame is something being loaded; six in a row is a slow machine */ else if (frames > 60 && !document.hidden) { if (dt > .15) slow = .15; else lagN = 0; slow = slow * .97 + Math.min(dt, .2) * .03; const t = clock.elapsedTime;
-    if (slow > .030 && quality > .62 && t - qAt > 1.5) { if (t - qUp < 40) qTop = Math.max(.6, quality * .85); quality = Math.max(.6, quality * .85); qAt = t; fineT = 0; lagN = 0; resize(); slow = .016; }
+    if (!fixed && slow > (lim === 30 ? .043 : .030) && quality > .62 && t - qAt > 1.5) { if (t - qUp < 40) qTop = Math.max(.6, quality * .85); quality = Math.max(.6, quality * .85); qAt = t; fineT = 0; lagN = 0; resize(); slow = .016; }
     /* v2.2.1 and back up after twenty easy seconds. A step that could not be held is not tried again */
-    fineT = slow < .0185 ? fineT + dt : 0; if (fineT > 20 && quality < qTop - .01 && !G.atk) { quality = Math.min(qTop, quality / .85); qAt = qUp = t; fineT = 0; resize(); } } else slow = .016;
+    fineT = !fixed && slow < (lim === 30 ? .036 : .0185) ? fineT + dt : 0; if (fineT > 20 && quality < qTop - .01 && !G.atk) { quality = Math.min(qTop, quality / .85); qAt = qUp = t; fineT = 0; resize(); } } else slow = .016;
   requestAnimationFrame(loop); };
-resize(); applyTime(); expo = 1.2; progress();
+setAll(); applyTime(); expo = 1.2; progress();
 await Promise.all([document.fonts ? document.fonts.load(`bold 20px "Noto Sans JP"`, '賃走空車円').catch(() => 0) : 0, ...Object.values(T).map(t => t.ready), U.sky0.value.ready, U.sky1.value.ready, ...pano.map(t => t.ready), ...seatT.woman.map(t => t.ready), ...mirLoad('none', 'd00').map(t => t.ready), ...mirLoad('woman', 'd00').map(t => t.ready)]);
 setTime(70); drawMeter('', false); titleText(); drawRadio(); drawStop(STOPS[0]); setRider('woman');
 /* v2.2.1 the shaders of every scenery are handed over together and put together side by side; one after another took minutes on the very first start. A browser that cannot tell when they are ready goes straight on */
-{ const e = $('msg'), gl = R.getContext(), x = gl.getExtension('KHR_parallel_shader_compile'), ks = Object.keys(zoneDefs), t0 = performance.now(), tell = p => { if (e) e.innerHTML = `風景を用意しています… ${p}％` + (performance.now() - t0 > 2500 ? '<br>初回だけ、1〜2分かかります' : ''); };
-  if (x) { const chk = R.debug.checkShaderErrors; R.debug.checkShaderErrors = false; try { R.setRenderTarget(rtMO); for (const k of ks) { zoneGo(k, 20, 0); U.uCam.value.copy(cam.position); R.compile(S, cam); tell(0); await new Promise(r => setTimeout(r, 0)); } zoneOff();
-    const P = R.info.programs.slice(); for (;;) { const n = P.filter(p => gl.getProgramParameter(p.program, x.COMPLETION_STATUS_KHR)).length; tell(Math.floor(n / P.length * 100)); if (n >= P.length || performance.now() - t0 > 3e5) break; await new Promise(r => setTimeout(r, 100)); }
+/* let the gauge be drawn between two heavy pieces of work; a page that is out of sight gets no frames, so it is not waited for */
+const frameOr = () => new Promise(r => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); }); LD.set(.56); await frameOr();
+{ const gl = R.getContext(), x = gl.getExtension('KHR_parallel_shader_compile'), ks = Object.keys(zoneDefs), t0 = performance.now(), tell = p => LD.set(.56 + .28 * p);
+  if (x) { const chk = R.debug.checkShaderErrors; R.debug.checkShaderErrors = false; try { R.setRenderTarget(rtMO); for (const k of ks) { zoneGo(k, 20, 0); U.uCam.value.copy(cam.position); R.compile(S, cam); tell(0); await frameOr(); } zoneOff();
+    const P = R.info.programs.slice(); for (;;) { const n = P.filter(p => gl.getProgramParameter(p.program, x.COMPLETION_STATUS_KHR)).length; tell(n / P.length); if (n >= P.length || performance.now() - t0 > 3e5) break; await new Promise(r => setTimeout(r, 100)); }
     for (const p of P) if (!gl.getProgramParameter(p.program, gl.LINK_STATUS)) console.error('shader', p.name, gl.getProgramInfoLog(p.program)); } catch (q) { console.warn(q); } R.debug.checkShaderErrors = chk; } }
 /* draw every piece of scenery once, so that its shaders and pictures are ready before it is met on the road */
-{ const e = $('msg'), ks = Object.keys(zoneDefs); for (let i = 0; i < ks.length; i++) { if (e) e.textContent = `風景を用意しています… ${i + 1}/${ks.length}`; await new Promise(r => setTimeout(r, 0)); try { zoneGo(ks[i], 20, 0); U.uCam.value.copy(cam.position); R.setRenderTarget(rtMO); R.render(S, cam); } catch (q) { console.warn(q); } } zoneOff(); R.setRenderTarget(null); }
+{ const ks = Object.keys(zoneDefs); for (let i = 0; i < ks.length; i++) { LD.set(.84 + .15 * i / ks.length); await frameOr(); try { zoneGo(ks[i], 20, 0); U.uCam.value.copy(cam.position); R.setRenderTarget(rtMO); R.render(S, cam); } catch (q) { console.warn(q); } } zoneOff(); R.setRenderTarget(null); }
 
-loop(); msg.remove(); mode('title'); initAudio();
+await LD.done(); loop(); mode('title'); initAudio();
 };
-boot().catch(err => { console.error(err); msg.textContent = 'この端末では3D表示を開始できませんでした：' + err.message; });
+boot().catch(err => { console.error(err); LD.fail(err.message); });
 
 </script>
 </body>
