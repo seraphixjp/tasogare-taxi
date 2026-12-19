@@ -133,7 +133,7 @@ body:not([data-mode=title]) .tonly{display:none!important}.tonly{margin-top:14px
 .row .go,.card .go{background:#d9822b;border-color:#d9822b;color:#170d04;font-weight:700;padding:0 26px}
 [data-mode=report] #report{display:grid}
 #report{position:fixed;inset:0;place-items:safe center;padding:16px;overflow:auto;background:#050609}
-#report .desk{width:min(540px,100%)}#paper{position:relative;padding:32px clamp(20px,6vw,42px) 26px}
+#report .desk{width:min(540px,100%)}/* v2.4 the hands on the paper */#kwh{position:absolute;left:0;right:0;height:190px;pointer-events:none;visibility:hidden;overflow:hidden}#kwh i{position:absolute;top:0;left:0;width:118px;height:180px;background:url(img/kw_hand.webp) 0 0/100% 100% no-repeat;filter:brightness(1.12) contrast(1.15) drop-shadow(0 6px 5px rgba(0,0,0,.7))}#kwh i+i{left:auto;right:0;transform:scaleX(-1)}#kwh.on,#kwh.mark{visibility:visible}#kwh.mark i{filter:brightness(0) blur(1.6px);opacity:.30}#report::before{content:'';position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.34),rgba(0,0,0,.92) 74%);transition:opacity 3s ease-in}#report.kwd::before{opacity:1}#report.kwb::before{background:#000;opacity:1;transition:none}#report.kwg #paper{animation:kwg .5s linear}@keyframes kwg{0%{transform:none}12%{transform:translate(0,16px) rotate(.8deg) scale(1.03)}30%{transform:translate(-5px,9px) rotate(-.7deg) scale(1.035)}50%{transform:translate(4px,13px) rotate(.5deg) scale(1.03)}72%{transform:translate(-2px,10px) rotate(-.2deg) scale(1.03)}100%{transform:translate(0,11px) scale(1.03)}}#paper{position:relative;padding:32px clamp(20px,6vw,42px) 26px}
 #paper .ink{font-family:'Shippori Mincho B1','Shippori Mincho','Yu Mincho',serif}#paper h2{margin:0 0 14px;text-align:center;font:700 25px/1.4 'Shippori Mincho B1','Shippori Mincho','Yu Mincho',serif;letter-spacing:.34em;text-indent:.34em}
 dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}
 dt,dd{margin:0;padding:10px 0;border-top:1px solid #26221a33}dt{font-size:14px}dd{font:500 17px/1.6 'Shippori Mincho B1','Shippori Mincho','Yu Mincho',serif}
@@ -201,7 +201,7 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 <dl id="rows"></dl>
 </div>
 <details id="key"><summary>答え合わせ</summary><p id="ans"></p></details>
-</div><div class="row under"><button id="again" class="go">次の日へ</button><button id="free2" hidden>車内を見回す</button></div>
+<div id="kwh"><i></i><i></i></div></div><div class="row under"><button id="again" class="go">次の日へ</button><button id="free2" hidden>車内を見回す</button></div>
 </div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -5425,7 +5425,7 @@ const SPT = {
 /* people keep to places that suit them; the other kind does not always know */
 const spotPick = (kind, odd, again) => { const u = G.spq = (G.spq || []).slice(-2), rs = Object.keys(SPOT).find(k => ruleOn('spot', k)), L = Object.keys(SPOT).filter(k => !u.includes(k) && k !== rs && k !== (G.dest && G.dest.spot)), fit = L.filter(k => SPT[k].who[kind]), n = G.spn = (G.spn || 0) + 1; if (again === 3) return 'bus'; if (G.old) return pick2(['bus', 'car', 'trail'].filter(k => k === 'bus' || SPOT[k] && (odd || SPT[k].who[kind]))); if (rs && rs !== (G.dest && G.dest.spot) && (ruleOn('spot', rs) === 1) === odd && (odd || SPT[rs].who[kind]) && u[u.length - 1] !== rs && Math.random() < .6) { u.push(rs); return rs; } const bus = !u.includes('bus') && n > 1 && Math.random() < .28; const id = bus ? 'bus' : pick2(odd && Math.random() < .3 ? L : fit) || 'bus'; u.push(id); return id; };
 /* ---------- an empty taxi: somebody stands at the stop ahead. Stop for them, or drive past ---------- */
-const CLUE_AT = [-82, -50], roamOn = (again, z) => { document.body.classList.add('empty'); const odd = G.kaii && Math.random() < .36, dark = st.min > 105, L = odd ? CLUE.odd.filter(c => !c[1] || dark) : Math.random() < (G.kaii ? .4 : .55) ? CLUE.ok[st.kind].map(c => [c]) : CLUE.any.filter(c => !c[1] || dark);
+const CLUE_AT = [-82, -50], roamOn = (again, z) => { if (!again && kwRoam()) return; document.body.classList.add('empty'); const odd = G.kaii && Math.random() < .36, dark = st.min > 105, L = odd ? CLUE.odd.filter(c => !c[1] || dark) : Math.random() < (G.kaii ? .4 : .55) ? CLUE.ok[st.kind].map(c => [c]) : CLUE.any.filter(c => !c[1] || dark);
   const sid = G.forceSpot || spotPick(st.kind, G.kaii, again), sp = SPT[sid]; G.forceSpot = null; const here = sp.see ? (odd ? (Math.random() < .5 ? sp.odd : null) : sp.who[st.kind] && Math.random() < .45 ? sp.ok : null) : null, L2 = here ? here.map(c => [c]) : sp.see ? L.filter(c => !/バス|街灯|時刻表/.test(c[0])) : L;
   G.roam = {again, sp, sid, s: 0, ans: '', clue: (l => pick2(l.length ? l : [['こちらを、じっと見ている']]))(G.old ? L2.filter(c => !/街灯|明かり|販売機/.test(c[0])) : L2)[0], talk: Math.random() < .6 && !again}; if (G.reg && G.reg.c > 0 && !again) G.roam.clue = `見覚えのある顔だ。${REGN[st.kind]}。こちらに気づいて、会釈した`; G.vt = 1; stop.position.z = z; G.name = WAY[G.rn++ % WAY.length]; drawStop(G.name); stopVend.visible = !G.old && G.rn % 3 === 1; stopJizo.visible = G.rn % 3 === 2; if (SPOT.house) SPOT.house.dead = odd && sid === 'house'; spotShow(sid); if (sid === 'house' && !again) { G.roam.talk = false; const r = G.roam; G.timers.push({at: G.clock + 2.2, r: () => { if (G.roam === r) { wire(2.6); buzz('radio'); say('無線', `${G.name}の神戸様、お迎え願います`, 5.5); } }}); } ghost.visible = again < 3; ghost.material.uniforms.uObj.value.x = [.95, 1.3, 1.85, 0][again]; ghost.material.uniforms.uSc.value.copy(scOf(st.kind)).multiplyScalar(mix(1.25, 2.6, nf)); };
 const scOf = k => ghosts[k].sc || (ghosts[k].sc = ghosts[k].material.uniforms.uSc.value.clone());
@@ -5455,7 +5455,7 @@ const roamStep = dt => { const r = G.roam, z = stop.position.z, id = run; pC.u.u
     st.ty = on ? Math.atan2(EYE.x - gx, d + EYE.z) : st.yaw0; st.tp = on ? Math.max(-.07, gy / d + .01) : -.06; st.fovT = on ? Math.max(b * .28, Math.min(b, Math.atan(6.1 / d) * 360 / Math.PI)) : 0; if (!on) r.look = false; }
   if (!r.ans && r.s === 2 && z > -13) letGo();
   if (r.ans === 'yes' && r.s < 3 && z > -(3.5 + st.v * G.vk / 1.1)) { r.s = 3; G.vt = 0; }
-  if (r.s === 3 && G.vk < .05) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。了解しました`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
+  if (r.s === 3 && G.vk < .05 && !kwNone(r)) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。了解しました`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
   if (r.ans === 'no' && r.s < 5 && z > 3) { r.s = 5; say('', G.kaii && Math.random() < .5 ? `ミラーを見た。${r.sp.at}には、もう誰もいなかった` : 'ミラーの中で、小さくなっていった', 3.6); }
 };
 const pick2 = a => a[Math.floor(Math.random() * a.length)];
@@ -5490,7 +5490,7 @@ const finish = async kind => {
   if (G.over) return; G.over = true; airStop(); const id = run; $('fade').className = 'on'; $('say').hidden = true; $('exc').hidden = true;
   if (A) { set(A.breath.gain, 0); set(A.rb.gain, 0); }
   await wait(2.6); if (id !== run) return; $('memo').hidden = $('fork').hidden = $('qs').hidden = true; if (G.fin) { finEnd(); return; }
-  const me = {kind, who: st.kind, tale: G.tale, from: G.start, to: Math.min(END, st.min + 3), yen: G.fare, dest: G.dest, kaii: G.kaii, signs: [...G.signs], hate: G.hate, reg: G.reg, quirk: G.qk ? G.quirk : '', gift: G.gave}; G.gave = 0; G.fares.push(me);
+  const me = {kind, who: st.kind, tale: G.tale, from: G.start, to: Math.min(END, st.min + 3), yen: G.fare, dest: G.dest, kaii: G.kaii, signs: [...G.signs], hate: G.hate, reg: G.reg, quirk: G.qk ? G.quirk : '', gift: G.gave}; G.gave = 0; G.fares.push(me); if (kind === 'freed') { KW.freed = {k: st.kind, d: save.day}; kwS().fn = (kwS().fn || 0) + 1; }
   if (G.reg && !G.kaii) { const k = G.reg.k; if (kind === 'done') { save.reg[k] = G.reg.c + 1; if (save.reg[k] === 3) addCl(REG[k].cl); } else (save.regOff = save.regOff || {})[k] = save.day + 2; keep(); }
   if (kind === 'done' && G.reg && !G.kaii && st.kind === 'woman' && G.reg.c === 2 && !save.mam) { save.mam = 1; me.gift = 1; await card('お守り', '座席に、お守りが一つ置いてある。水神社のものだ。／空いていたミラーに、吊るした。', ['次へ']); if (id !== run) return; }
   const at = Math.round(st.min + 6 + Math.random() * 6); await wait(1.2); if (id !== run) return;
@@ -5507,7 +5507,7 @@ const report = () => { shiftS = ''; parkSnd();
   $('rows').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</dd>`).join('');
   $('ans').innerHTML = F.map((f, i) => `${kan(i + 1)}人目（${f.dest.place}）は${f.kaii ? '怪異' : '人間'}。` + (f.kaii ? `出ていた異変：${f.signs.join('、') || 'まだ何も出ていなかった'}。通じない口実：${EXC[f.hate][0]}。` : f.quirk ? `${QK[f.quirk]}だけの、ふつうの客。` : ''))
 .concat(G.blank.map(f => `白紙の時間の客（${f.dest.place}）は怪異。出ていた異変：${f.signs.join('、') || 'まだ何も出ていなかった'}。通じない口実：${EXC[f.hate][0]}。`)).concat(G.rule ? [`通達は${G.rule.x ? '、会社が書いたものではなかった（朱印がない）' : '、本物'}。`] : [], G.passed.map(f => `${hms(f.at)}に見送ったのは${f.kaii ? '怪異' : '人間'}。`)).join('<br>');
-  $('key').open = false; mode('report'); $('again').focus({preventScroll: true});
+  $('key').open = false; mode('report'); $('again').focus({preventScroll: true}); kwHand();
 };
 
 
@@ -5563,8 +5563,8 @@ const rideStep = dt0 => {
   for (let i = G.timers.length - 1; i >= 0; i--) if (G.timers[i].at <= G.clock) G.timers.splice(i, 1)[0].r();
   if (!$('say').hidden && G.clock > sayT) $('say').hidden = true;
   G.vk += (G.vt - G.vk) * Math.min(1, dt * (G.vt > G.vk ? .6 : 1.1)); /* v2.2 pulling away takes a little longer than braking */
-  if (A) { const tn = U.uZc.value, pk = PARK[document.body.dataset.mode] ?? 1; set(A.eng.gain, (.28 + .25 * G.vk) * (1 + .5 * tn) * pk, pk < 1 ? .5 : .25); set(A.road.gain, pk < 1 ? 0 : (.05 + .10 * tn) * G.vk); set(A.o.frequency, 30 + 16 * G.vk * pk); set(A.rain.gain, st.rain ? .05 * (1 - tn) * pk : 0, tn > .1 || pk < 1 ? .3 : 1.5); set(A.master.gain, muted || G.cut ? 0 : .8, G.cut ? .004 : .05); }
-  higStep(); scareStep(dt0); if (CK.on && !G.atk && !G.end && !G.cut && !G.over) { ckStep(dt0); return; } if (G.atk) { atkStep(dt0); return; } if (G.end) { endStep(dt0); return; }
+  if (A) { const tn = U.uZc.value, pk = PARK[document.body.dataset.mode] ?? 1; set(A.eng.gain, (.28 + .25 * G.vk) * (1 + .5 * tn) * pk, pk < 1 ? .5 : .25); set(A.road.gain, pk < 1 ? 0 : (.05 + .10 * tn) * G.vk); set(A.o.frequency, 30 + 16 * G.vk * pk); set(A.rain.gain, st.rain ? .05 * (1 - tn) * pk : 0, tn > .1 || pk < 1 ? .3 : 1.5); set(A.master.gain, muted || G.cut || KW.hush > 0 ? 0 : .8, G.cut ? .004 : .05); }
+  higStep(); scareStep(dt0); kwStep(dt0); if (CK.on && !G.atk && !G.end && !G.cut && !G.over) { ckStep(dt0); return; } if (G.atk) { atkStep(dt0); return; } if (G.end) { endStep(dt0); return; }
   if (G.over) return;
   if (G.roam) { roamStep(dt); return; }
   pC.u.uDirt.value = Math.min(1, dirtG() + (G.kaii ? ramp(G.dread, .6, 1) * .16 : 0));
@@ -5672,7 +5672,7 @@ const atkStep = dt => { const g = G.atk, L = g.L; G.vt = 0; if (A) { set(A.eng.g
   if (g.cut) cut(); };
 const after = () => { buzz('heart'); };
 /* straight to black, in the middle of the scream */
-const cut = () => { $('memo').hidden = $('fork').hidden = $('qs').hidden = true; G.atk = null; G.cut = true; G.over = true; G.flick = false; $('fade').className = 'cut'; $('say').hidden = true; if (A) { A.master.gain.cancelScheduledValues(A.ctx.currentTime); A.master.gain.setTargetAtTime(0, A.ctx.currentTime, .004); A.sfx.gain.value = 0; } poseOff(); st.shake = 0; st.fovT = 0; G.snap = 0; const id = ++run; pC.u.uGone.value = 0; seatPut(false); hush(); after();
+const cut = () => { if (G.atk && G.atk.fake) { kwCut(); return; } $('memo').hidden = $('fork').hidden = $('qs').hidden = true; G.atk = null; G.cut = true; G.over = true; G.flick = false; $('fade').className = 'cut'; $('say').hidden = true; if (A) { A.master.gain.cancelScheduledValues(A.ctx.currentTime); A.master.gain.setTargetAtTime(0, A.ctx.currentTime, .004); A.sfx.gain.value = 0; } poseOff(); st.shake = 0; st.fovT = 0; G.snap = 0; const id = ++run; pC.u.uGone.value = 0; seatPut(false); hush(); after();
   if (G.watch) { wait(CK.on ? 1.6 : 2.9).then(() => { if (id === run) CK.on ? ckBack() : toFree(); }); return; }
   if (save.mam) { both(spared); mamScene(id); return; }
   const d = save.day; dead(); wait(3.2).then(() => { if (id === run) gameOver(d, d); }); };
@@ -5845,6 +5845,79 @@ if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) $('chk').hidden = $('
 $('ckp').addEventListener('click', () => ckGo(CK.i - 1)); $('ckx').addEventListener('click', () => ckGo(CK.i + 1)); $('cko').addEventListener('click', () => ckGo(CK.i)); $('ckl').addEventListener('click', ckList); $('ckq').addEventListener('click', ckQuit);
 $('cka').addEventListener('click', () => { CK.auto = !CK.auto; ckText(); }); $('ckall').addEventListener('click', () => { CK.auto = true; ckGo(0); });
 $('ckk').addEventListener('change', e => { CK.kind = e.target.value; setRider(CK.kind); ckDraw(); }); $('ckm').addEventListener('change', e => { CK.night = e.target.value === 'n'; });
+
+/* ---------- v2.4 five frights that break a promise: the one you got rid of, the one who never got in, the silence, the seat beside you, the paper in your hands.
+   None of them can end the night (no signs, no save.bit); each comes once in a run of seven days. What has been used is kept in save.kw ---------- */
+const KW = {run: -1, tok: 0, hush: 0, dark: 0, mir: null, pose: null, look: null, freed: null, day: 0, n: 0, skip: -1};
+const kwS = () => save.kw || (save.kw = {});
+/* a timeline that dies with the ride, with the empty stretch of road it was made for, or with the next one */
+const kwLine = () => { const id = run, k = ++KW.tok, r = G.roam, ok = () => id === run && k === KW.tok && (CK.on || G.roam === r); return {ok, r, at: (t, f) => G.timers.push({at: G.clock + t, r: () => { if (ok()) f(); }}), w: async s => { await wait(s); return ok(); }}; };
+const kwOff = () => { if (KW.pose) poseOff(); if (KW.look) G.hold = false; Object.assign(KW, {run, hush: 0, dark: 0, mir: null, pose: null, look: null}); KW.tok++; };
+/* an empty stretch of road: nobody waits anywhere and the clock stands still */
+const kwRoad = (k, s) => { document.body.classList.add('empty'); G.roam = {wait: s, again: 0, sid: 'bus', sp: SPT.bus, s: 9, ans: '', clue: '', talk: false, kw: k}; G.vt = 1; stop.position.z = -600; ghost.visible = false; stopVend.visible = stopJizo.visible = false; spotShow('bus'); };
+const kwTake = k => { if (self.KWLOG) KWLOG.push([k, save.day, hms(st.min)]); kwOff(); KW.n++; KW.skip = run; Object.assign(SCR, {arm: null, mir: null, cd: Math.max(SCR.cd, 22)}); if (!CK.on) kwS()[k] = save.day; };
+const kwFig = (k, x, z) => { SCR.fig = {k, x, z, a: 1, gh: .25, gone: 5, snd: 1}; };
+const kwKinds = a => KINDS.filter(k => META.atk9[k + '_' + a]), kwMir = on => { st.mirror = on; tog($('gm'), on); if (on) { drag = null; aimMirror(); } else { st.ty = st.yaw0; st.tp = -.06; } };
+/* far enough round to see the open door and the empty seat behind it */
+const kwBack = on => { if (drag) return; if (st.mirror) kwMir(false); GL.s = 0; st.ty = on ? 2.46 : st.yaw0; st.tp = on ? -.12 : -.06; };
+const KWE = {
+  /* the one who was put down stands by the road ahead; then again, closer; and then not by the road any more */
+  back: {s: 36, go(k) { const L = kwLine(); mirLoad(k, 's4'); mirLoad(k, 's5');
+    L.at(1, () => kwFig(k, -2.3, -118)); L.at(6.6, () => say('', 'さっき降ろした客が、道ばたに立っている', 4.4));
+    L.at(13, () => kwFig(k, -1.6, -118)); L.at(18.4, () => say('', 'また、同じ客だ。さっきより、道に近い', 4.4));
+    L.at(26.5, () => say('', '今度は、誰も立っていない', 3.2)); L.at(29, () => { KW.hush = 1.5; }); L.at(30, () => { KW.mir = {k, f: 's4'}; kwMir(true); accent(); buzz('heart'); }); L.at(30.45, () => { SCR.dome = 2.2; W.dome.value = .24; click(1500, .10, .008); });
+    L.at(32.65, () => { KW.mir = null; W.dome.value = 0; }); L.at(33.5, () => kwMir(false)); }},
+  /* he thought he heard something, looks back: nothing. On the way back to the road somebody sits beside him */
+  seat: {s: 20, go(k) { const L = kwLine(); atkLoad(k, 'C'); KW.look = {k, s: 0, y: 0, t: 0};
+    L.at(3, () => { side(.2, () => nz('lowpass', 300, .9, .30, .06, .5, 140)); say('', 'うしろで、何か動いた気がした', 4); KW.look.s = 1; });
+    L.at(7.6, () => { if (KW.look && KW.look.s === 1 && Math.abs(st.yaw) < 1) { if (st.mirror) kwMir(false); glance(); } }); L.at(9.9, () => { if (KW.look && KW.look.s === 2) glanceBack(); }); L.at(18.6, () => { if (KW.look) { KW.look = null; G.hold = false; } }); }},
+  /* every sound goes. Twice nothing follows */
+  hush: {s: 12, go(n, k) { const L = kwLine(), real = n > 2; if (real) atkLoad(k, 'B');
+    L.at(3, () => { KW.hush = real ? 9 : 3.6; say('', n === 1 ? '虫の声が、やんだ' : 'また、音が消えた', 3.2); });
+    if (real) L.at(6.4, () => { if (!atkReady(atkT[st.kind + 'B']) || atkT[st.kind + 'B'].bad) { KW.hush = 0; if (!CK.on) kwS().hn = 2; return; } kwMir(false); cryLoad(); if (A) clip('attack'); $('say').hidden = true; document.body.classList.add('atk');
+      G.atk = {a: 'B', fake: 1, L: [[0, g => { still(g); g.to = [null, 9]; }], ...blow(.34, 0)], t: 0, i: 0, ph: '', p: 0, ft: 0, z: 0, z0: 1, bed: 0, k: .2, rest: 0, hot: 0}; }); }}};
+/* called from cut(): black in the middle of the scream, as ever; but this time he is still driving */
+const kwCut = () => { const id = run; G.atk = null; G.cut = true; G.flick = false; KW.hush = 0; $('fade').className = 'cut'; if (A) { A.master.gain.cancelScheduledValues(A.ctx.currentTime); A.master.gain.setTargetAtTime(0, A.ctx.currentTime, .004); } poseOff(); st.shake = 0; st.fovT = 0; G.snap = 0; G.aim = null; pC.u.uGone.value = 0; seatPut(false); hush(); after();
+  wait(2.2).then(() => { if (id !== run) return; G.cut = false; G.hold = false; document.body.classList.remove('atk'); st.yaw = st.ty = st.yaw0; st.pitch = st.tp = -.06; cam.fov = st.baseFov; G.vk = G.vt = 1; $('fade').className = 'undip'; say('', '……誰もいない。車は、走りつづけている', 4.4); if (!CK.on && G.roam) { G.fl = null; deal({}); G.roam.wait = Math.max(G.roam.wait || 0, 6); } }); };
+/* what comes next on the empty road. true: it has taken the road over */
+const kwRoam = () => { if (CK.on || G.watch || G.fin || G.finN || KW.skip === run && G.roam && G.roam.kw || st.min > endOf() - 60) return false;
+  const d = save.day, s = kwS(); if (KW.day !== d) { KW.day = d; KW.n = 0; } if (KW.n >= 2 || d === 1 && !G.fares.length) return false; const F = self.KWF, hit = (k, p) => F ? F === k : Math.random() < p, on = (k, go) => { kwRoad(k, KWE[k].s); kwTake(k); go(); return true; };
+  if (KW.freed && KW.freed.d === d && !s.back && nf > .12 && hit('back', (s.fn || 0) > 1 ? 1 : .55)) { const k = KW.freed.k; KW.freed = null; return on('back', () => KWE.back.go(k)); }
+  if (!s.seat && d > 1 && nf > .5 && hit('seat', d > 4 ? .5 : .16)) { const K = kwKinds('C').filter(k => k !== st.kind); if (K.length) return on('seat', () => KWE.seat.go(pick2(K))); }
+  if ((s.hn || 0) < 3 && s.hush !== d && nf > .3 && hit('hush', .34)) { const n = (s.hn || 0) + 1, K = kwKinds('B'); if (n > 2 && !K.length) return false; return on('hush', () => { s.hn = n; const k = n > 2 ? pick2(K) : ''; if (k) { if (G.kaii && G.kn) G.kn--; setRider(k); } KWE.hush.go(n, k); }); }
+  return false; };
+/* he has stopped for somebody, and the door opens on nobody. The car sinks all the same. true: it has taken over */
+const kwNone = r => { if (!CK.on) { if (r.kwn != null) return false; r.kwn = 0; const s = kwS(), d = save.day; if (s.none || G.kaii || G.reg || G.fin || G.finN || r.again || r.sid === 'house' || d < 2 || nf < .3 || KW.day === d && KW.n >= 2 || !(self.KWF ? KWF === 'none' : Math.random() < (d > 4 ? .5 : .22))) return false; if (KW.day !== d) { KW.day = d; KW.n = 0; } }
+  kwTake('none'); r.s = 4; r.kw = 'none'; const L = kwLine(), w = L.w; (async () => {
+    KW.dark = .30; click(240, .12, .02); ghost.visible = false; if (!await w(.9)) return; doorOpen(); kwBack(true); if (!await w(.8)) return; say('運転手', 'どうぞ、お乗りください', 2.6); if (!await w(3.1)) return;
+    DR.dip = 1; side(-.4, () => nz('lowpass', 240, .8, .40, .03, .34, 110)); if (!await w(1.2)) return; kwBack(false); if (!await w(.9)) return; drawMeter(730, true); click(2100, .05, .006); if (!await w(.8)) return; doorShut(); if (!await w(1.7)) return;
+    say('', '誰も乗っていない。メーターだけが、動きだした', 4.6); G.vt = 1; while (stop.position.z < 4 && stop.position.z > -20) if (!await w(.1)) return; if (!CK.on) { r.wait = 60; document.body.classList.add('empty'); }
+    if (!await w(5)) return; drawMeter(830, true); click(2100, .05, .006); if (!await w(3)) return; nz('bandpass', 850, .8, .035, .35, 1.6); say('', '……次で、降ります', 4); if (!await w(3.6)) return;
+    G.vt = 0; while (G.vk > .03) if (!await w(.2)) return; if (!await w(1)) return; doorOpen(); if (!await w(.3)) return; kwBack(true); say('', 'ドアが、ひとりでに開いた', 3); if (!await w(1.9)) return; DR.dip = .8; if (!await w(1.3)) return; kwBack(false); if (!await w(.9)) return; doorShut(); drawMeter('', false); click(1700, .05, .006); if (!await w(1.5)) return;
+    say('', '料金皿に、濡れた小銭が残っている', 4.4); G.vt = 1; if (!await w(5)) return; if (!CK.on) { G.fl = null; deal({}); r.wait = .05; } })(); return true; };
+/* every frame */
+const kwStep = dt => { if (KW.run !== run) kwOff(); if (KW.hush > 0) KW.hush -= dt; if (KW.dark > 0) KW.dark -= dt; if (KW.mir) pM.u.uPale.value = .6; else if (KW.pl) pM.u.uPale.value = 0; KW.pl = !!KW.mir;
+  const q = KW.look; if (!q || !q.s) return; const back = st.yaw - q.y; q.y = st.yaw;
+  if (q.s === 1 && st.yaw > 1.75) { q.s = 2; if (atkReady(atkT[q.k + 'C']) && !atkT[q.k + 'C'].bad) q.ok = 1; }
+  if (q.s === 2) { if (!q.ok && atkReady(atkT[q.k + 'C']) && !atkT[q.k + 'C'].bad) q.ok = 1; if (q.ok && back < -.004 && st.yaw < 1.98) { q.s = 3; q.t = 0; drag = null; st.mirror = false; G.hold = true; GL.s = 0; } }
+  if (q.s === 3) { const a = ATK.C; st.ty = (a.yaw + (cam.aspect < 1 ? a.po : 0)) * Math.PI / 180; st.tp = a.pitch * Math.PI / 180; KW.pose = 1; kwPose(q.k, 'C', 't', 10); q.t += dt; if (q.t > .34 && !q.b) { q.b = 1; buzz('heart'); } if (q.t > 1.45) { q.s = 4; q.t = 0; KW.dark = .16; poseOff(); KW.pose = null; } }
+  if (q.s === 4) { q.t += dt; if (q.t > .5) { st.ty = st.yaw0; st.tp = -.06; } if (q.t > 1.3) { G.hold = false; KW.look = null; say('', '助手席には、誰もいない', 3.6); } } };
+/* a pose of somebody who is not the next customer */
+const kwPose = (k, a, ph, p) => { const o = st.kind; st.kind = k; pose(a, ph, p); st.kind = o; };
+/* the paper in his hands. The marks stay on it */
+const kwHand = () => { const e = $('kwh'), s = kwS(), d = save.day - 1; e.className = ''; $('report').classList.remove('kwd', 'kwg'); if (!CK.on && (s.hand || d < 2 || d >= DAYS || !(self.KWF ? KWF === 'hand' : Math.random() < (d > 4 ? 1 : d > 2 ? .6 : .3)))) return;
+  const id = run, ok = () => id === run && document.body.dataset.mode === 'report', at = (t, f) => G.timers.push({at: G.clock + t, r: () => { if (ok()) f(); }}), R_ = $('report').classList;
+  at(5, () => R_.add('kwd')); at(8.0, accent); at(8.45, () => { if (self.KWLOG) KWLOG.push(['hand', d, '']); if (!CK.on) { s.hand = d; keep(); } const p = $('paper').getBoundingClientRect(), y = Math.max(40, Math.min(p.height - 210, innerHeight * .46 - p.top - 90)); e.style.top = y + 'px'; e.className = 'on'; R_.add('kwg'); buzz('shut'); thud(); nz('highpass', 1700, .5, .34, .012, .22, 3200); nz('bandpass', 900, .7, .22, .02, .5, 420, .05); });
+  at(9.75, () => { R_.add('kwb'); }); at(10.15, () => { e.className = 'mark'; R_.remove('kwd', 'kwg'); }); at(10.5, () => R_.remove('kwb')); };
+
+/* in the list of the check mode */
+{ const X = (n, g, o) => CKL.push([n, g, {v: 'front', empty: 1, t: 300, ...o}]), a = CKL.length, go = f => function () { kwOff(); f(); };
+  X('降ろした客が、先に立っている', '裏切り', {s: 36, go: go(() => KWE.back.go(CK.kind))});
+  X('誰も乗ってこない客', '裏切り', {s: 44, go: go(() => { doorLoad(); stop.position.z = -3; G.vk = G.vt = 0; spotShow('bus'); drawStop(WAY[0]); kwNone({}); })});
+  X('音が消える（三度目）', '裏切り', {s: 14, atk: 'B', go: go(() => KWE.hush.go(3, st.kind))});
+  X('前を向くと、助手席にいる', '裏切り', {s: 18, atk: 'C', go: go(() => KWE.seat.go(CK.kind))});
+  X('日報をつかむ手', '裏切り', {s: 99, go: go(() => { $('rday').textContent = fest(3); $('rows').innerHTML = [['18:02〜19:40', '車庫前　2,130円', 'お送りした'], ['20:05〜21:33', '水神社　1,830円', '途中で降りていただいた。後部座席が濡れていた'], ['売上', '3,960円', ''], ['終業', '午前零時　車庫に戻る', '']].map(r => `<dt>${r[0]}</dt><dd>${r[1]}<small>${r[2]}</small></dd>`).join(''); $('ans').textContent = ''; $('again').textContent = '次の日へ'; mode('report'); kwHand(); const id = run; wait(13).then(() => { if (id === run) ckBack(); }); })});
+  CKG.push(['裏切り', a, CKL.length]); }
 /* ---------- text that breaks where a reader would pause. Lines turn between phrases; when only a few letters would be left on the last line, the size comes down a little until they fit ---------- */
 const FITS = [['#say'], ['#cap'], ['#ah'], ['#ap'], ['#as'], ['#btext'], ['#bq'], ['#bday'], ['#brief .sm'], ['#otext'], ['#oday'], ['#ptx p', .86], ['#rlead'], ['#kkl li', .88], ['#kpen'], ['#rsm'], ['#snote'], ['#rows dd', .86], ['#ans'], ['#mbody p', .88], ['#mbody li', .88], ['#exc button', .82, 1], ['#qs button', .82, 1], ['#ab button', .82, 1], ['#pick button', .82, 1], ['#fork button', .82, 1], ['#bar button', .82, 1]];
 const PHRASE = CSS.supports('word-break', 'auto-phrase'), SEG = !PHRASE && window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', {granularity: 'word'}) : null;
@@ -5902,7 +5975,7 @@ const step = dt => {
   const avg = U.uTop.value.clone().multiplyScalar(.55).add(U.uBot.value.clone().multiplyScalar(.38)).multiplyScalar(mix(1, .52, w)); avg.multiplyScalar(1 + .7 * st.day); U.uAmb.value.copy(avg); U.uGnd.value.copy(avg).multiplyScalar(.16);
   const tt0 = Math.max(0, st.t), sunk = Math.max(0, 1 - tt0 / .42) * (1 + 1.1 * st.day); U.uSunC.value.copy(dayMix(C3(0xffb47c, 0xff8a58, 0x000000, Math.min(1, tt0 * 1.7)), 0xffe6c2, st.day)).multiplyScalar(3.4 * sunk * (1 - w * .95));
   /* v1.9.3 headlights on through a tunnel, day or not: switched on just before the mouth, off a little after the exit */
-  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
+  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
   /* street lamps: the four nearest, and their sweep through the cabin */
   const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
   for (let i = 0; i < 6; i++) near.push(((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372); near.sort((a, b) => Math.abs(a + 12) - Math.abs(b + 12));
@@ -5936,7 +6009,7 @@ const step = dt => {
   if (st.odd) st.oddT = Math.min(1, st.oddT + dt / 7); const d = G.on ? (G.kaii ? odd2(G.seen) : G.end ? G.seen : 0) : st.oddT, human = G.on ? !G.kaii && !G.end : !st.odd;
   blinkAt -= dt; if (blinkAt < 0) { blinkAt = 2.4 + Math.random() * 4.2; blinkT = human || d < .05 && G.on && G.dread < .34 ? .13 : 0; } blinkT -= dt; altAt -= dt; if (altAt < 0 && !vis) { alt = 1 - alt; altAt = 6 + Math.random() * 8; }
   if (DR.on && DR.f > 0 && DR.f < 1 && mirLoad(st.kind, 'd00').every(t => t.image)) { /* getting in or out, if he happens to be watching the mirror */ setT4(pM.u, 'm', mirLoad('none', 'd00')); setT4(pM.u, 'o', mirLoad(st.kind, 'd00')); pM.u.uMf.value.set(DR.f, -1, 1); shown = ''; }
-  else if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; accent(); } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (mirSeq(d, dt, vis)) {} else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
+  else if (KW.mir && KW.run === run && !pax.visible) showFrame(KW.mir.k, KW.mir.f); else if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; accent(); } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (mirSeq(d, dt, vis)) {} else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
   if (!G.atk) pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; k.value += ((G.kaii && (G.stuck || mq.p > 2) ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; } pC.u.uPax.value = (pax.visible || DR.on) && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
   { const m = document.body.dataset.mode, w = G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' || m === 'check' ? 0 : 1; pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
