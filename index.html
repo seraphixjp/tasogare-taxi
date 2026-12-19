@@ -183,7 +183,9 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
   var put = function () { var n = Math.round(p * 100), s = ('00' + n).slice(-3), b = q('ldc').children, i, t = T[0][1]; for (i = 0; i < 3; i++) if (b[i].textContent !== s[i]) b[i].textContent = s[i]; for (i = 0; i < T.length; i++) if (p >= T[i][0]) t = T[i][1]; if (q('ldt').textContent !== t) q('ldt').textContent = t; q('ldn').style.transform = 'rotate(' + (-58 + 116 * p) + 'deg)'; q('load').setAttribute('aria-valuenow', n); if (p > .6 && !seen && calm !== 0) { seen = 1; q('load').classList.add('see'); } };
   var tick = setInterval(function () { if (Date.now() - t0 > 7000 && p < .9) q('lds').textContent = '初めてのときだけ、1〜2分かかることがあります'; }, 1000);
   return {set: function (x) { if (end || x <= p) return; p = Math.min(1, x); put(); },
-    done: function () { if (end) return Promise.resolve(); p = 1; put(); q('ldt').textContent = '出庫します'; q('lds').textContent = ''; end = 1; clearInterval(tick); return new Promise(function (ok) { var once = 0, go = function () { if (once++) return; setTimeout(function () { var e = q('load'); e.classList.add('off'); setTimeout(function () { e.remove(); }, 1000); ok(); }, 350); }; /* the needle is let up to F first, however long the card is busy */ q('ldn').addEventListener('transitionend', go); setTimeout(go, 3000); if (document.hidden) go(); }); },
+    done: function (key) { if (end) return Promise.resolve(); p = 1; put(); q('ldt').textContent = '出庫します'; q('lds').textContent = ''; end = 1; clearInterval(tick); return new Promise(function (ok) { var once = 0, go = function () { if (once++) return; var off = function () { var e = q('load'); e.classList.add('off'); setTimeout(function () { e.remove(); }, 1000); ok(); }; if (!key) { setTimeout(off, 350); return; }
+    /* v2.5.2 a browser keeps every page silent until it has been pressed once. So the engine is started by hand, and the title begins with its sounds */
+    q('ldt').textContent = '出庫の支度が、できました'; q('lds').textContent = ''; var b = document.createElement('button'), E = ['click', 'keydown'], on = function (ev) { if (ev.type === 'keydown' && (ev.repeat || /^(Escape|Tab|Shift|Control|Alt|Meta)$/.test(ev.key))) return; ev.preventDefault(); E.forEach(function (t) { window.removeEventListener(t, on, true); }); b.disabled = true; try { key(); } catch (x) {} setTimeout(off, 250); }; b.id = 'ldk'; b.className = 'go'; b.textContent = 'エンジンをかける'; q('lds').parentNode.append(b); E.forEach(function (t) { window.addEventListener(t, on, true); }); }; /* the needle is let up to F first, however long the card is busy */ q('ldn').addEventListener('transitionend', go); setTimeout(go, 3000); if (document.hidden) go(); }); },
     fail: function (m) { if (end) return; end = 1; clearInterval(tick); p = 0; put(); q('ldt').textContent = '車が、動きません'; q('lds').textContent = m || '読み込みの途中で止まりました。通信の状態を確かめて、もう一度お試しください'; var b = document.createElement('button'); b.textContent = 'もう一度読み込む'; b.onclick = function () { location.reload(); }; q('lds').after(b); }}; })();
 </script>
 <canvas id="c" aria-label="タクシー運転席からの視点。ドラッグで見回せます"></canvas>
@@ -6164,7 +6166,9 @@ const frameOr = () => new Promise(r => { requestAnimationFrame(() => setTimeout(
 /* draw every piece of scenery once, so that its shaders and pictures are ready before it is met on the road */
 { const ks = Object.keys(zoneDefs); for (let i = 0; i < ks.length; i++) { LD.set(.84 + .15 * i / ks.length); await frameOr(); try { zoneGo(ks[i], 20, 0); U.uCam.value.copy(cam.position); R.setRenderTarget(rtMO); R.render(S, cam); } catch (q) { console.warn(q); } } zoneOff(); R.setRenderTarget(null); }
 
-await LD.done(); loop(); mode('title'); initAudio();
+/* is this page allowed to sound already? If not, the title waits for one press (LD.done). The cicadas are fetched meanwhile */
+initAudio(); if (A) { higOn(); if (!window.tt) { /* nothing until the title brings it up */ A.master.gain.cancelScheduledValues(0); A.master.gain.setValueAtTime(0, 0); } } for (let i = 0; i < 6 && A && A.ctx.state !== 'running'; i++) await new Promise(r => setTimeout(r, 50));
+await LD.done(!window.tt && SET.snd && A && A.ctx.state !== 'running' ? () => { A.ctx.resume().catch(() => {}); } : null); loop(); mode('title'); initAudio();
 };
 boot().catch(err => { console.error(err); LD.fail(err.message); });
 
