@@ -337,8 +337,11 @@ const PKW = {}, imgGet = n => fetch('img/' + n + '.jpg', {cache: 'no-cache'}).th
 const imgBlob = n => { const b = n.slice(0, -2), L = META.pk && META.pk[b]; if (!L) return imgGet(n); const i = 'abcd'.indexOf(n.slice(-1)), at = L.slice(0, i).reduce((x, y) => x + y, 0);
   const w = PKW[b] || (PKW[b] = imgGet('pk_' + b)); w.catch(() => { if (PKW[b] === w) delete PKW[b]; }); return w.then(f => { if (i === 3) setTimeout(() => { if (PKW[b] === w) delete PKW[b]; }, 3000); return f.slice(at, at + L[i], 'image/jpeg'); }); };
 /* v2.5.4 a phone gets the two widest pictures at two thirds: finer than its own screen still, and 70 MB less */
+/* v2.9 which build this is: 'web' as it stands here; tools/build.py writes 'steam' or 'mobile' in its place. Code only one of them needs is wrapped in comment marks
+   (@steam and @/steam, or @mobile and @/mobile; see tools/build.py), and the build drops it from the other. The mobile build ships the pictures already made smaller */
+const BUILD = 'web';
 const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
-const IMG = (n, o = {}) => { loadN.t++; if (PHONE && META.small && META.small.includes(n)) n += '_s'; const t = new THREE.Texture(); const im = new Image(); im.decoding = 'async';
+const IMG = (n, o = {}) => { loadN.t++; if (BUILD === 'web' && PHONE && META.small && META.small.includes(n)) n += '_s'; const t = new THREE.Texture(); const im = new Image(); im.decoding = 'async';
   t.ready = new Promise((ok, ng) => { im.onload = () => { t.image = im; t.needsUpdate = true; loadN.n++; progress(); ok(t); }; im.onerror = () => ng(new Error('画像を読み込めませんでした ' + n)); });
   /* one dropped connection must not stop the whole game: try four times */
   const get = k => imgBlob(n).then(b => { im.src = URL.createObjectURL(b); t.ready.then(() => URL.revokeObjectURL(im.src), () => {}); }).catch(e => { if (k > 2 || e === 404) im.onerror(); else setTimeout(() => get(k + 1), 600 * (k + 1)); }); get(0);
