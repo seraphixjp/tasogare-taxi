@@ -34,7 +34,7 @@ header p{margin:2px 0 0;font-size:13px;color:#bdb5a5}
 #ui{position:fixed;left:0;right:0;bottom:0;padding:18px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(#0000,#000d 45%)}
 button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:#191b22d9;color:#efe9dc;cursor:pointer}
 button[aria-pressed=true]{background:#d9822b;border-color:#d9822b;color:#170d04;font-weight:700}
-button:focus-visible,input:focus-visible{outline:2px solid #ffb86b;outline-offset:2px}
+button:focus-visible,input:focus-visible,.padf{outline:2px solid #ffb86b;outline-offset:2px}
 label{display:flex;align-items:center;gap:8px;font-size:14px;flex:1 1 240px}
 input[type=range]{flex:1;accent-color:#d9822b;height:44px;font-size:16px}
 #tl{min-width:4.5em;color:#ffc58a}
@@ -238,7 +238,7 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
 <section id="ckg" hidden><h2>確認モード</h2><div class="row"><button id="ckall" class="go">最初から順に見る</button><select id="ckk" aria-label="乗客"><option value="man">会社員</option><option value="woman">女性</option><option value="granny">老婆</option><option value="boy">少年</option><option value="worker">作業員</option></select><select id="ckm" aria-label="時刻"><option value="d">夕方</option><option value="n">夜</option></select><button id="ckq">タイトルへ</button></div><div id="ckt"></div></section>
 <section id="title">
 <h1 id="logo"><img class="face" src="img/logo_face.webp" alt="" width="672" height="564"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"></h1>
-<nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button></nav>
+<nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button><!--@steam--><button id="quit" hidden>ゲームを終了</button><!--@/steam--></nav>
 <div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音、息づかい: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
 </section>
 <section id="report"><div class="desk"><div id="paper" class="sheet"><div class="ink">
@@ -4770,7 +4770,7 @@ cv.addEventListener('pointermove', e => { if (!drag || G.hold) return; const k =
   st.ty = THREE.MathUtils.clamp(st.ty + (e.clientX - drag.x) * k * (SET.ix ? -1 : 1), -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + (e.clientY - drag.y) * k * (SET.iy ? -1 : 1), -.62, .38); st.yaw = st.ty; st.pitch = st.tp;
   if (st.mirror) { st.mirror = false; tog($('mirror'), false); tog($('gm'), false); } drag = {x: e.clientX, y: e.clientY}; });
 const end = () => drag = null; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-const qInit = () => { const d = devicePixelRatio || 1; return SET.eco && !PCM() ? Math.min(d, .75) : {high: Math.min(d, 2), mid: Math.min(d, 1), low: Math.min(d, .68)}[SET.q] || Math.min(d, 1.5); };
+const qInit = () => { const d = devicePixelRatio || 1; return SET.eco && !PCM() ? Math.min(d, .75) : {high: Math.min(d, 2), mid: Math.min(d, 1), low: Math.min(d, .68)}[SET.q] || Math.min(d, BUILD === 'steam' ? 2 : 1.5); };
 let time = 0, quality = Math.min(devicePixelRatio || 1, 1.5);
 const resize = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(quality); R.setSize(w, h, false); cam.aspect = w / h; st.baseFov = cam.aspect < .8 ? 82 : PCM() ? SET.fov : 62; const y0 = st.yaw0; st.yaw0 = cam.aspect < .8 ? .26 : /* v2.2.1 a window that is nearly square looks a little to the left, or the hour on the clock is cut off */ .055 * Math.min(1, Math.max(0, (1.5 - cam.aspect) / .22)); if (st.ty === (y0 || 0)) st.ty = st.yaw = st.yaw0; sizeRT(Math.max(16, Math.round(w * quality)), Math.max(16, Math.round(h * quality))); };
 addEventListener('resize', resize);
@@ -5878,6 +5878,30 @@ addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.ctrlKey 
   if (/^[1-4]$/.test(k)) for (const id of ['pick', 'fork', 'qs', 'exc']) if (!$(id).hidden) { const b = [...$(id).children].filter(shownE)[+k - 1]; if (b) b.click(); return; } });
 addEventListener('keyup', e => held.delete(e.key.toLowerCase())); addEventListener('blur', () => held.clear());
 const keyLook = dt => { if (!held.size || G.hold || document.body.dataset.mode !== 'ride') return; if (st.mirror) gLook(); const v = 1.5 * dt * SET.sens / 100; for (const k of held) { const [x, y] = LOOKK[k]; st.ty = THREE.MathUtils.clamp(st.ty + x * v, -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + y * v * .6, -.62, .38); } };
+/* v2.9 a game pad (the Steam Deck, or any pad in the standard layout). The sticks look round, the cross moves between the buttons on the screen, A presses, B goes back.
+   In the car: Y mirror, X speak, RB radio call, LB radio, LT let off, Back report, Start settings, the right stick pressed looks ahead. Only pads in the standard layout are read */
+const PAD = {was: [], lt: 0, at: 0}, PADA = {3: 'gm', 2: 'gtalk', 5: 'gask', 4: 'gv', 8: 'gmemo', 9: 'tset', 11: 'front'};
+const padKey = k => dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true, cancelable: true}));
+const padFoc = () => [...document.querySelectorAll('button,input,select,summary,a[href]')].filter(e => shownE(e) && !e.closest('[hidden],#c') && getComputedStyle(e).visibility !== 'hidden');
+const padMark = e => { for (const o of document.querySelectorAll('.padf')) o.classList.remove('padf'); if (e) { e.classList.add('padf'); e.focus({preventScroll: false}); } };
+const padMove = (dx, dy) => { const L = padFoc(); if (!L.length) return; const a = document.activeElement; if (!a || !L.includes(a)) { padMark(L[0]); return; }
+  if (a.matches('input[type=range]') && dx) { dx > 0 ? a.stepUp() : a.stepDown(); a.dispatchEvent(new Event('input', {bubbles: true})); a.dispatchEvent(new Event('change', {bubbles: true})); return; }
+  const r = a.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2; let best = null, bd = 1e9;
+  for (const e of L) { if (e === a) continue; const q = e.getBoundingClientRect(), x = q.x + q.width / 2 - cx, y = q.y + q.height / 2 - cy, along = x * dx + y * dy; if (along <= 4) continue; const d = along + Math.abs(x * dy + y * dx) * 2.5; if (d < bd) { bd = d; best = e; } }
+  if (best) padMark(best); };
+const padStep = dt => { let P = null; try { P = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(p => p && p.connected && p.mapping === 'standard'); } catch (e) {} if (!P) return;
+  const b = P.buttons.map(x => x.pressed), was = PAD.was, hit = i => b[i] && !was[i]; PAD.was = b; const m = document.body.dataset.mode, so = !$('set').hidden, memo = !$('memo').hidden;
+  /* looking: either stick, a little stronger toward its edge */
+  if ((m === 'ride' || m === 'free') && !so && !G.hold) { const ax = P.axes, dz = v => Math.abs(v) < .18 ? 0 : Math.sign(v) * Math.pow((Math.abs(v) - .18) / .82, 1.6);
+    const x = dz(ax[2] || 0) || dz(ax[0] || 0), y = dz(ax[3] || 0) || dz(ax[1] || 0); if (x || y) { if (st.mirror) gLook(); const v = 2.2 * dt * SET.sens / 100; st.ty = THREE.MathUtils.clamp(st.ty - x * v * (SET.ix ? -1 : 1), -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp - y * v * .6 * (SET.iy ? -1 : 1), -.62, .38); } }
+  /* the cross, held, repeats */
+  const dir = [[12, 0, -1], [13, 0, 1], [14, -1, 0], [15, 1, 0]].find(([i]) => b[i]); if (!dir) PAD.at = 0; else if (hit(dir[0]) || (PAD.at += dt) > .42) { if (!hit(dir[0])) PAD.at = .32; padMove(dir[1], dir[2]); }
+  if (hit(0)) { const a = document.activeElement; if (a && a !== document.body && shownE(a) && a.matches('button,summary,a[href]')) a.click(); else padKey('Enter'); }
+  if (hit(1)) { if (so || memo) padKey('Escape'); else { const a = document.activeElement; if (a && a.blur) a.blur(); padMark(null); } }
+  if (m === 'ride' && !so) { for (const i in PADA) if (hit(+i)) padKey(keyOf(PADA[i])); const lt = (P.buttons[6] && P.buttons[6].value) || 0; if (lt > .6 && PAD.lt <= .6 && shownE($('gdrop'))) $('gdrop').click(); PAD.lt = lt; }
+  else if (hit(9)) padKey(keyOf('tset')); };
+addEventListener('pointerdown', () => padMark(null), true);
+/*@steam*/if (BUILD === 'steam') { const q = $('quit'); q.hidden = false; q.addEventListener('click', () => window.close()); }/*@/steam*/
 
 /* ---------- scares that have nothing to do with the passenger. They count for nothing (no signs, no report):
    they only frighten. Hardly any before dark; more and more toward midnight, and more on the later nights ---------- */
@@ -6412,7 +6436,7 @@ const step = dt => {
 const clock = new THREE.Clock(); let fpsT = 0, fmT = 0, fmN = 0;
 const loop = now => { now = now || performance.now(); const lim = SET.eco && !PCM() ? 30 : PCM() ? SET.fps : 0, fixed = SET.q !== 'auto' || SET.eco && !PCM();
   if (lim) { const q = 1000 / lim; if (now - fpsT < q - 2) { requestAnimationFrame(loop); return; } fpsT += q; if (now - fpsT > q) fpsT = now; }
-  const dt = clock.getDelta(); if (glGone) { requestAnimationFrame(loop); return; } if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); step(Math.min(dt, .05)); } drawAll(); frames++;
+  const dt = clock.getDelta(); if (glGone) { requestAnimationFrame(loop); return; } padStep(Math.min(dt, .05)); if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); step(Math.min(dt, .05)); } drawAll(); frames++;
   fmN++; if (now - fmT > 500) { if (!$('fm').hidden) $('fm').textContent = Math.round(fmN * 1000 / (now - fmT)) + ' fps'; fmT = now; fmN = 0; }
   /* step the resolution down when the machine cannot keep up */
   if (dt > .15 && ++lagN < 6) slow = .016; /* one long frame is something being loaded; six in a row is a slow machine */ else if (frames > 60 && !document.hidden) { if (dt > .15) slow = .15; else lagN = 0; slow = slow * .97 + Math.min(dt, .2) * .03; const t = clock.elapsedTime;

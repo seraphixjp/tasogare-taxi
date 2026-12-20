@@ -11,6 +11,8 @@ index.html at the top of the repository stays the one we play and work on (BUILD
 and GitHub Pages keeps serving it. This script writes:
 
   dist/steam   everything, at full size. The phone-only smaller pictures (*_s) are left out.
+               It runs with no network: three.js and the fonts are fetched once (into
+               .build-cache) and put inside, in vendor/ and fonts/.
   dist/mobile  the pictures that fill the screen made smaller (see SHRINK), and *_s put in
                place of the big ones they stand for.
 
@@ -23,7 +25,7 @@ Code only one build needs is wrapped in marks, and the other build drops it:
 
 Pictures made smaller are kept in .build-cache, so only changed ones are done again.
 """
-import hashlib, io, json, os, re, shutil, sys
+import hashlib, io, json, os, re, shutil, sys, tarfile, urllib.request
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -175,6 +177,91 @@ def build_mobile(html, meta, a, b):
     say(f'  mobile: img {before / 2**20:.1f} MB -> {after / 2**20:.1f} MB')
 
 
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+
+
+def fetch(url):
+    key = hashlib.sha1(url.encode()).hexdigest()[:20]
+    f = os.path.join(CACHE, 'net', key)
+    if os.path.exists(f):
+        with open(f, 'rb') as fh:
+            return fh.read()
+    req = urllib.request.Request(url, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = r.read()
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, 'wb') as fh:
+        fh.write(data)
+    return data
+
+
+def vendor_three(html, out):
+    m = re.search(r'"three":"https://cdn\.jsdelivr\.net/npm/three@([0-9.]+)/build/three\.module\.js"', html)
+    if not m:
+        raise SystemExit('the importmap for three.js was not found')
+    ver = m.group(1)
+    tgz = fetch(f'https://registry.npmjs.org/three/-/three-{ver}.tgz')
+    with tarfile.open(fileobj=io.BytesIO(tgz)) as t:
+        js = t.extractfile('package/build/three.module.js').read()
+        lic = t.extractfile('package/LICENSE').read()
+    os.makedirs(os.path.join(out, 'vendor'), exist_ok=True)
+    with open(os.path.join(out, 'vendor', 'three.module.js'), 'wb') as fh:
+        fh.write(js)
+    with open(os.path.join(out, 'vendor', 'three.LICENSE.txt'), 'wb') as fh:
+        fh.write(lic)
+    say(f'  steam: three.js {ver} inside')
+    return html.replace(m.group(0), '"three":"./vendor/three.module.js"')
+
+
+def vendor_fonts(html, out):
+    m = re.search(r'<link href="(https://fonts\.googleapis\.com/css2\?[^"]+)" rel="stylesheet">', html)
+    if not m:
+        return html
+    css = fetch(m.group(1).replace('&amp;', '&')).decode()
+    os.makedirs(os.path.join(out, 'fonts'), exist_ok=True)
+    n = size = 0
+
+    def local(u):
+        nonlocal n, size
+        data = fetch(u.group(1))
+        name = hashlib.sha1(u.group(1).encode()).hexdigest()[:16] + '.woff2'
+        with open(os.path.join(out, 'fonts', name), 'wb') as fh:
+            fh.write(data)
+        n += 1
+        size += len(data)
+        return f'url(./{name})'
+    # only the pieces whose characters the game writes somewhere (Google splits each font by unicode-range)
+    used = {ord(c) for c in html}
+
+    def needed(block):
+        r = re.search(r'unicode-range:\s*([^;]+);', block)
+        if not r:
+            return True
+        for part in r.group(1).split(','):
+            part = part.strip()[2:]
+            lo, _, hi = part.partition('-')
+            lo, hi = int(lo.replace('?', '0'), 16), int((hi or lo).replace('?', 'F'), 16)
+            if any(lo <= c <= hi for c in used):
+                return True
+        return False
+    blocks = re.findall(r'(?:/\*[^*]*\*/\s*)?@font-face\s*\{[^}]*\}', css)
+    css = '\n'.join(b for b in blocks if needed(b))
+    css = re.sub(r'url\((https://fonts\.gstatic\.com/[^)]+)\)', local, css)
+    with open(os.path.join(out, 'fonts', 'fonts.css'), 'w', encoding='utf-8') as fh:
+        fh.write(css)
+    # the Open Font License goes with the fonts
+    lic = []
+    for fam in sorted(set(re.findall(r"font-family:\s*'([^']+)'", css))):
+        d = re.sub(r'[^a-z0-9]', '', fam.lower())
+        lic.append(f'===== {fam} =====\n' + fetch(f'https://raw.githubusercontent.com/google/fonts/main/ofl/{d}/OFL.txt').decode())
+    with open(os.path.join(out, 'fonts', 'LICENSE.txt'), 'w', encoding='utf-8') as fh:
+        fh.write('\n\n'.join(lic))
+    html = html.replace(m.group(0), '<link href="fonts/fonts.css" rel="stylesheet">')
+    html = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n?', '', html)
+    say(f'  steam: fonts inside ({n} files, {size / 2**20:.1f} MB; SIL Open Font License)')
+    return html
+
+
 def build_steam(html):
     out = os.path.join(ROOT, 'dist', 'steam')
     fresh_dir(out)
@@ -187,7 +274,10 @@ def build_steam(html):
             continue
         link_or_copy(os.path.join(SRC_IMG, f), os.path.join(out, 'img', f))
         n += os.path.getsize(os.path.join(SRC_IMG, f))
-    write_top(out, strip_marks(html, 'steam'))
+    page = vendor_fonts(vendor_three(strip_marks(html, 'steam'), out), out)
+    if re.search(r'<(script|link)[^>]+https?://', page):
+        raise SystemExit('steam: something is still read from the network')
+    write_top(out, page)
     say(f'  steam: img {n / 2**20:.1f} MB')
 
 
