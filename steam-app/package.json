@@ -1,0 +1,19 @@
+{
+  "name": "tasogare-taxi",
+  "productName": "黄昏タクシー",
+  "version": "2.9.0",
+  "description": "黄昏タクシー（Steam版）",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "game": "cd .. && python3 tools/build.py steam",
+    "start": "electron .",
+    "pack:win": "node pack.js win32",
+    "pack:linux": "node pack.js linux",
+    "pack": "node pack.js win32 linux"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}

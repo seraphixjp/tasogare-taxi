@@ -34,13 +34,18 @@ header p{margin:2px 0 0;font-size:13px;color:#bdb5a5}
 #ui{position:fixed;left:0;right:0;bottom:0;padding:18px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(#0000,#000d 45%)}
 button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:#191b22d9;color:#efe9dc;cursor:pointer}
 button[aria-pressed=true]{background:#d9822b;border-color:#d9822b;color:#170d04;font-weight:700}
-button:focus-visible,input:focus-visible{outline:2px solid #ffb86b;outline-offset:2px}
+button:focus-visible,input:focus-visible,.padf{outline:2px solid #ffb86b;outline-offset:2px}
 label{display:flex;align-items:center;gap:8px;font-size:14px;flex:1 1 240px}
 input[type=range]{flex:1;accent-color:#d9822b;height:44px;font-size:16px}
 #tl{min-width:4.5em;color:#ffc58a}
 /* v2.5 loading: the fuel gauge of the car (tools/gauge3d.py). The needle goes from E to F as the game is put together */
 #load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:20px;background:radial-gradient(60vmin 60vmin at 50% 42%,#1a0f0a,#08070a 62%,#050609);text-align:center;transition:opacity .9s ease}
 #load.off{opacity:0;pointer-events:none}
+/* v2.9 the maker's mark, before the gauge. The gauge fills behind it all the while */
+#brand{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#050609;transition:opacity .7s ease}#brand.off{opacity:0;pointer-events:none}
+#brand img{width:min(62vw,52vh,520px);height:auto;opacity:0}#brand.go img{animation:brand 2.8s ease-in-out .2s forwards}
+@keyframes brand{0%{opacity:0;transform:scale(.985)}28%,74%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#brand.go img{animation:none;opacity:1}}
 #ldg{position:relative;flex:none;width:min(72vw,50vh,360px);aspect-ratio:1;container-type:inline-size}#ldg img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ldn{position:absolute;left:49%;top:24%;width:2%;height:40%;transform-origin:50% 100%;transform:rotate(-58deg);transition:transform .5s cubic-bezier(.3,.1,.3,1);will-change:transform}
 #ldn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#b3260f,#ff6b3d 45%,#d63a17);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #ff5a2a)}
@@ -176,8 +181,16 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 </head>
 <body data-mode="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="t"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 -.12" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .42" result="m"/><feComposite in="t" in2="g" operator="in"/><feComposite in2="m" operator="in"/></filter></svg>
-<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
+<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="brand"><img src="img/seraphix.png" alt="SERAPHIX" width="1024" height="512"></div><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
 <script>
+/* v2.9 the mark stays 3.2 s from when its picture is there, or until a press; that press only puts it away. If the picture is not there within 1.5 s, it is not shown at all */
+(function () { var b = document.getElementById('brand'), im = b.querySelector('img'), gone = 0, E = ['click', 'pointerdown', 'pointerup', 'keydown', 'touchend'],
+  off = function () { if (gone) return; gone = 1; b.classList.add('off'); setTimeout(function () { b.remove(); E.forEach(function (t) { window.removeEventListener(t, eat, true); }); }, 750); },
+  eat = function (e) { if (gone || !e.isTrusted) return; e.stopImmediatePropagation(); if (e.type === 'click' || e.type === 'keydown') off(); };
+  E.forEach(function (t) { window.addEventListener(t, eat, true); });
+  var drop = function () { if (gone) return; gone = 1; b.remove(); E.forEach(function (t) { window.removeEventListener(t, eat, true); }); }, late = setTimeout(drop, 1500),
+    go = function () { if (gone) return; clearTimeout(late); b.classList.add('go'); setTimeout(off, 3200); };
+  im.onerror = drop; if (im.complete && im.naturalWidth) go(); else im.onload = go; })();
 /* this runs before anything else, so that the gauge is there while the rest is still on its way */
 var LD = (function () { var q = function (i) { return document.getElementById(i); }, p = 0, end = 0, t0 = Date.now(), seen = 0, calm = 2; try { calm = JSON.parse(localStorage.getItem('tt-set') || '{}').sc; } catch (e) {}
   var T = [[0, '車庫の灯りを、つけています'], [.06, '座席のカバーを、かけ直しています'], [.2, 'ルームミラーを、合わせています'], [.36, '料金メーターを、確かめています'], [.54, '山道の灯りを、確かめています'], [.72, '旧道の入口を、見てきました'], [.84, '国道を、ひと回りしています'], [.95, '後部座席には、誰も乗っていません']];
@@ -238,7 +251,7 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
 <section id="ckg" hidden><h2>確認モード</h2><div class="row"><button id="ckall" class="go">最初から順に見る</button><select id="ckk" aria-label="乗客"><option value="man">会社員</option><option value="woman">女性</option><option value="granny">老婆</option><option value="boy">少年</option><option value="worker">作業員</option></select><select id="ckm" aria-label="時刻"><option value="d">夕方</option><option value="n">夜</option></select><button id="ckq">タイトルへ</button></div><div id="ckt"></div></section>
 <section id="title">
 <h1 id="logo"><img class="face" src="img/logo_face.webp" alt="" width="672" height="564"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"></h1>
-<nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button></nav>
+<nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button><!--@steam--><button id="quit" hidden>ゲームを終了</button><!--@/steam--></nav>
 <div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音、息づかい: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
 </section>
 <section id="report"><div class="desk"><div id="paper" class="sheet"><div class="ink">
@@ -337,8 +350,11 @@ const PKW = {}, imgGet = n => fetch('img/' + n + '.jpg', {cache: 'no-cache'}).th
 const imgBlob = n => { const b = n.slice(0, -2), L = META.pk && META.pk[b]; if (!L) return imgGet(n); const i = 'abcd'.indexOf(n.slice(-1)), at = L.slice(0, i).reduce((x, y) => x + y, 0);
   const w = PKW[b] || (PKW[b] = imgGet('pk_' + b)); w.catch(() => { if (PKW[b] === w) delete PKW[b]; }); return w.then(f => { if (i === 3) setTimeout(() => { if (PKW[b] === w) delete PKW[b]; }, 3000); return f.slice(at, at + L[i], 'image/jpeg'); }); };
 /* v2.5.4 a phone gets the two widest pictures at two thirds: finer than its own screen still, and 70 MB less */
+/* v2.9 which build this is: 'web' as it stands here; tools/build.py writes 'steam' or 'mobile' in its place. Code only one of them needs is wrapped in comment marks
+   (@steam and @/steam, or @mobile and @/mobile; see tools/build.py), and the build drops it from the other. The mobile build ships the pictures already made smaller */
+const BUILD = 'web';
 const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
-const IMG = (n, o = {}) => { loadN.t++; if (PHONE && META.small && META.small.includes(n)) n += '_s'; const t = new THREE.Texture(); const im = new Image(); im.decoding = 'async';
+const IMG = (n, o = {}) => { loadN.t++; if (BUILD === 'web' && PHONE && META.small && META.small.includes(n)) n += '_s'; const t = new THREE.Texture(); const im = new Image(); im.decoding = 'async';
   t.ready = new Promise((ok, ng) => { im.onload = () => { t.image = im; t.needsUpdate = true; loadN.n++; progress(); ok(t); }; im.onerror = () => ng(new Error('画像を読み込めませんでした ' + n)); });
   /* one dropped connection must not stop the whole game: try four times */
   const get = k => imgBlob(n).then(b => { im.src = URL.createObjectURL(b); t.ready.then(() => URL.revokeObjectURL(im.src), () => {}); }).catch(e => { if (k > 2 || e === 404) im.onerror(); else setTimeout(() => get(k + 1), 600 * (k + 1)); }); get(0);
@@ -4767,7 +4783,7 @@ cv.addEventListener('pointermove', e => { if (!drag || G.hold) return; const k =
   st.ty = THREE.MathUtils.clamp(st.ty + (e.clientX - drag.x) * k * (SET.ix ? -1 : 1), -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + (e.clientY - drag.y) * k * (SET.iy ? -1 : 1), -.62, .38); st.yaw = st.ty; st.pitch = st.tp;
   if (st.mirror) { st.mirror = false; tog($('mirror'), false); tog($('gm'), false); } drag = {x: e.clientX, y: e.clientY}; });
 const end = () => drag = null; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-const qInit = () => { const d = devicePixelRatio || 1; return SET.eco && !PCM() ? Math.min(d, .75) : {high: Math.min(d, 2), mid: Math.min(d, 1), low: Math.min(d, .68)}[SET.q] || Math.min(d, 1.5); };
+const qInit = () => { const d = devicePixelRatio || 1; return SET.eco && !PCM() ? Math.min(d, .75) : {high: Math.min(d, 2), mid: Math.min(d, 1), low: Math.min(d, .68)}[SET.q] || Math.min(d, BUILD === 'steam' ? 2 : 1.5); };
 let time = 0, quality = Math.min(devicePixelRatio || 1, 1.5);
 const resize = () => { const w = innerWidth, h = innerHeight; R.setPixelRatio(quality); R.setSize(w, h, false); cam.aspect = w / h; st.baseFov = cam.aspect < .8 ? 82 : PCM() ? SET.fov : 62; const y0 = st.yaw0; st.yaw0 = cam.aspect < .8 ? .26 : /* v2.2.1 a window that is nearly square looks a little to the left, or the hour on the clock is cut off */ .055 * Math.min(1, Math.max(0, (1.5 - cam.aspect) / .22)); if (st.ty === (y0 || 0)) st.ty = st.yaw = st.yaw0; sizeRT(Math.max(16, Math.round(w * quality)), Math.max(16, Math.round(h * quality))); };
 addEventListener('resize', resize);
@@ -5875,6 +5891,30 @@ addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (e.ctrlKey 
   if (/^[1-4]$/.test(k)) for (const id of ['pick', 'fork', 'qs', 'exc']) if (!$(id).hidden) { const b = [...$(id).children].filter(shownE)[+k - 1]; if (b) b.click(); return; } });
 addEventListener('keyup', e => held.delete(e.key.toLowerCase())); addEventListener('blur', () => held.clear());
 const keyLook = dt => { if (!held.size || G.hold || document.body.dataset.mode !== 'ride') return; if (st.mirror) gLook(); const v = 1.5 * dt * SET.sens / 100; for (const k of held) { const [x, y] = LOOKK[k]; st.ty = THREE.MathUtils.clamp(st.ty + x * v, -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp + y * v * .6, -.62, .38); } };
+/* v2.9 a game pad (the Steam Deck, or any pad in the standard layout). The sticks look round, the cross moves between the buttons on the screen, A presses, B goes back.
+   In the car: Y mirror, X speak, RB radio call, LB radio, LT let off, Back report, Start settings, the right stick pressed looks ahead. Only pads in the standard layout are read */
+const PAD = {was: [], lt: 0, at: 0}, PADA = {3: 'gm', 2: 'gtalk', 5: 'gask', 4: 'gv', 8: 'gmemo', 9: 'tset', 11: 'front'};
+const padKey = k => dispatchEvent(new KeyboardEvent('keydown', {key: k, bubbles: true, cancelable: true}));
+const padFoc = () => [...document.querySelectorAll('button,input,select,summary,a[href]')].filter(e => shownE(e) && !e.closest('[hidden],#c') && getComputedStyle(e).visibility !== 'hidden');
+const padMark = e => { for (const o of document.querySelectorAll('.padf')) o.classList.remove('padf'); if (e) { e.classList.add('padf'); e.focus({preventScroll: false}); } };
+const padMove = (dx, dy) => { const L = padFoc(); if (!L.length) return; const a = document.activeElement; if (!a || !L.includes(a)) { padMark(L[0]); return; }
+  if (a.matches('input[type=range]') && dx) { dx > 0 ? a.stepUp() : a.stepDown(); a.dispatchEvent(new Event('input', {bubbles: true})); a.dispatchEvent(new Event('change', {bubbles: true})); return; }
+  const r = a.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2; let best = null, bd = 1e9;
+  for (const e of L) { if (e === a) continue; const q = e.getBoundingClientRect(), x = q.x + q.width / 2 - cx, y = q.y + q.height / 2 - cy, along = x * dx + y * dy; if (along <= 4) continue; const d = along + Math.abs(x * dy + y * dx) * 2.5; if (d < bd) { bd = d; best = e; } }
+  if (best) padMark(best); };
+const padStep = dt => { let P = null; try { P = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(p => p && p.connected && p.mapping === 'standard'); } catch (e) {} if (!P) return;
+  const b = P.buttons.map(x => x.pressed), was = PAD.was, hit = i => b[i] && !was[i]; PAD.was = b; const m = document.body.dataset.mode, so = !$('set').hidden, memo = !$('memo').hidden;
+  /* looking: either stick, a little stronger toward its edge */
+  if ((m === 'ride' || m === 'free') && !so && !G.hold) { const ax = P.axes, dz = v => Math.abs(v) < .18 ? 0 : Math.sign(v) * Math.pow((Math.abs(v) - .18) / .82, 1.6);
+    const x = dz(ax[2] || 0) || dz(ax[0] || 0), y = dz(ax[3] || 0) || dz(ax[1] || 0); if (x || y) { if (st.mirror) gLook(); const v = 2.2 * dt * SET.sens / 100; st.ty = THREE.MathUtils.clamp(st.ty - x * v * (SET.ix ? -1 : 1), -1.9, 2.75); st.tp = THREE.MathUtils.clamp(st.tp - y * v * .6 * (SET.iy ? -1 : 1), -.62, .38); } }
+  /* the cross, held, repeats */
+  const dir = [[12, 0, -1], [13, 0, 1], [14, -1, 0], [15, 1, 0]].find(([i]) => b[i]); if (!dir) PAD.at = 0; else if (hit(dir[0]) || (PAD.at += dt) > .42) { if (!hit(dir[0])) PAD.at = .32; padMove(dir[1], dir[2]); }
+  if (hit(0)) { const a = document.activeElement; if (a && a !== document.body && shownE(a) && a.matches('button,summary,a[href]')) a.click(); else padKey('Enter'); }
+  if (hit(1)) { if (so || memo) padKey('Escape'); else { const a = document.activeElement; if (a && a.blur) a.blur(); padMark(null); } }
+  if (m === 'ride' && !so) { for (const i in PADA) if (hit(+i)) padKey(keyOf(PADA[i])); const lt = (P.buttons[6] && P.buttons[6].value) || 0; if (lt > .6 && PAD.lt <= .6 && shownE($('gdrop'))) $('gdrop').click(); PAD.lt = lt; }
+  else if (hit(9)) padKey(keyOf('tset')); };
+addEventListener('pointerdown', () => padMark(null), true);
+/*@steam*/if (BUILD === 'steam') { const q = $('quit'); q.hidden = false; q.addEventListener('click', () => window.close()); }/*@/steam*/
 
 /* ---------- scares that have nothing to do with the passenger. They count for nothing (no signs, no report):
    they only frighten. Hardly any before dark; more and more toward midnight, and more on the later nights ---------- */
@@ -6409,7 +6449,7 @@ const step = dt => {
 const clock = new THREE.Clock(); let fpsT = 0, fmT = 0, fmN = 0;
 const loop = now => { now = now || performance.now(); const lim = SET.eco && !PCM() ? 30 : PCM() ? SET.fps : 0, fixed = SET.q !== 'auto' || SET.eco && !PCM();
   if (lim) { const q = 1000 / lim; if (now - fpsT < q - 2) { requestAnimationFrame(loop); return; } fpsT += q; if (now - fpsT > q) fpsT = now; }
-  const dt = clock.getDelta(); if (glGone) { requestAnimationFrame(loop); return; } if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); step(Math.min(dt, .05)); } drawAll(); frames++;
+  const dt = clock.getDelta(); if (glGone) { requestAnimationFrame(loop); return; } padStep(Math.min(dt, .05)); if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); step(Math.min(dt, .05)); } drawAll(); frames++;
   fmN++; if (now - fmT > 500) { if (!$('fm').hidden) $('fm').textContent = Math.round(fmN * 1000 / (now - fmT)) + ' fps'; fmT = now; fmN = 0; }
   /* step the resolution down when the machine cannot keep up */
   if (dt > .15 && ++lagN < 6) slow = .016; /* one long frame is something being loaded; six in a row is a slow machine */ else if (frames > 60 && !document.hidden) { if (dt > .15) slow = .15; else lagN = 0; slow = slow * .97 + Math.min(dt, .2) * .03; const t = clock.elapsedTime;
