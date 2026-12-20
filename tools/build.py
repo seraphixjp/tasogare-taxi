@@ -232,6 +232,11 @@ def vendor_fonts(html, out):
         return f'url(./{name})'
     # only the pieces whose characters the game writes somewhere (Google splits each font by unicode-range)
     used = {ord(c) for c in html}
+    lang = os.path.join(ROOT, 'lang')
+    for f in (os.listdir(lang) if os.path.isdir(lang) else []):
+        if f.endswith('.js'):
+            with open(os.path.join(lang, f), encoding='utf-8') as fh:
+                used |= {ord(c) for c in fh.read()}
 
     def needed(block):
         r = re.search(r'unicode-range:\s*([^;]+);', block)
@@ -289,6 +294,13 @@ def write_top(out, page):
         p = os.path.join(ROOT, f)
         if os.path.exists(p):
             shutil.copy2(p, os.path.join(out, f))
+    # the translations: only what the page loads (lang/xx.js), not the sources they are made from
+    lang = os.path.join(ROOT, 'lang')
+    if os.path.isdir(lang):
+        os.makedirs(os.path.join(out, 'lang'), exist_ok=True)
+        for f in sorted(os.listdir(lang)):
+            if f.endswith('.js') and not f.endswith('.rules.js'):
+                shutil.copy2(os.path.join(lang, f), os.path.join(out, 'lang', f))
 
 
 def main():
