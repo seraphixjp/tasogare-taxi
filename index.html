@@ -1943,8 +1943,8 @@ const signClash = () => { if (!HOUSES.hb || ++_sk % 300 === 0) HOUSES.hb = HOUSE
     let hit = false; if (b[0] < -3.4 || b[1] > 6.4) HOUSES.forEach((h, i) => { const q = HOUSES.hb[i], hz = h.g.position.z; if (h.g.visible && b[0] < q[1] - .15 && b[1] > q[0] + .15 && mz + b[2] < hz + q[3] + mg && mz + b[3] > hz + q[2] - .3) hit = true; }); if (sz && b[1] < -1 && b[0] > -8 && mz > sz[0] - 2 && mz < sz[1] + 2) hit = true;
     /* v2.5.4 nor on top of a stop: the two loops differ, and a road sign ended up on the pole of the bus stop */ { const r = G.spot ? 14 : 9, d = mz - stop.position.z; if (b[1] < -1 && b[0] > -9 && d < r && d > -r && !WAYP.includes(o)) hit = true; }
     if (hit) { o.visible = false; m.cl = true; } else if (m.cl) { if (!WAYP.includes(o)) o.visible = true; m.cl = false; } } };
-const roadStep = (dz, n) => { houseEm.value = G.on && G.old ? 0 : sst(n, .12, .45) * .55; const od = !!((G.on || G.oldV) && G.old); for (const m of LAMP_M) m.visible = !od; for (const m of OLDM) m.visible = od; U.uOld.value = od ? 1 : 0; const d = zone.def;
-  for (const h of HOUSES) { if (!h.em) continue; const out = st.min + (st.skew || 0) >= h.offAt; h.out = out; { const u = h.m.userData, k = Math.abs(h.g.position.z) < 85 ? u.near : u.far; if (h.m.geometry.drawRange.count !== k) h.m.geometry.setDrawRange(0, k); } h.em.value = out ? 0 : houseEm.value; }
+const roadStep = (dz, n) => { if (self.TTW1) TTW1.step(n); houseEm.value = G.on && G.old ? 0 : sst(n, .12, .45) * .55; const od = !!((G.on || G.oldV) && G.old); for (const m of LAMP_M) m.visible = !od; for (const m of OLDM) m.visible = od; U.uOld.value = od ? 1 : 0; const d = zone.def;
+  for (const h of HOUSES) { if (!h.em) continue; const out = st.min + (st.skew || 0) >= (h.dOff ?? h.offAt); h.out = out; { const u = h.m.userData, k = Math.abs(h.g.position.z) < 85 ? u.near : u.far; if (h.m.geometry.drawRange.count !== k) h.m.geometry.setDrawRange(0, k); } h.em.value = out ? 0 : houseEm.value; }
   const hz = siteZ(); for (const h of HOUSES) { const o = h.g; o.position.z += dz; if (o.position.z > h.lim) o.position.z -= h.len; const z = o.position.z; o.visible = !od && !(d && z < zone.z + 25 && z > zone.z - d.len - 25) && Math.abs(z - stop.position.z) > 28 && !(hz && z > hz[0] - 12 && z < hz[1] + 12); }
   HOUSES.forEach((h, i) => { U.uHv.value[i] = h.g.visible ? 1 : 0; });
   for (const b of SHADOWS) b.step(); };
@@ -4568,9 +4568,9 @@ let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
   signClash(); cam.updateMatrixWorld(); doorComp();
-  U.uCam.value.copy(mcam.position); if (DR.un) DR.un.uG.value = 1 / .62; R.setRenderTarget(rtMO); R.render(S, mcam); pM.run(rtM); pC.u.uMP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse);
+  U.uCam.value.copy(mcam.position); if (DR.un) DR.un.uG.value = 1 / .62; R.setRenderTarget(rtMO); R.render(S, mcam); pM.run(rtM); pC.u.uMP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse); if (self.TTE5) TTE5.pre();
   U.uCam.value.copy(cam.position); if (DR.un) DR.un.uG.value = 1 / .90; R.setRenderTarget(rtOut); R.render(S, cam);
-  pC.u.uBas.value.setFromMatrix4(cam.matrixWorld); const t = Math.tan(cam.fov * Math.PI / 360); pC.u.uTan.value.set(t * cam.aspect, t); pC.run(rtC); strDraw(); mamDraw();
+  pC.u.uBas.value.setFromMatrix4(cam.matrixWorld); const t = Math.tan(cam.fov * Math.PI / 360); pC.u.uTan.value.set(t * cam.aspect, t); pC.run(rtC); if (self.TTE5) TTE5.draw(); strDraw(); mamDraw();
   { const v = SUN_V.copy(U.uSunD.value).transformDirection(cam.matrixWorldInverse), c = U.uSunC.value, L = c.r * .3 + c.g * .6 + c.b * .1; let k = 0;
     if (v.z < -.05) { const x = v.x / -v.z / (t * cam.aspect), y = v.y / -v.z / t; k = Math.min(1, L / 2.2) * Math.max(0, 1 - Math.max(Math.abs(x), Math.abs(y)) / 1.6); pF.u.uSunS.value.set(.5 + .5 * x, .5 + .5 * y, k); } pF.u.uSunS.value.z = k; }
   const blur = (a, b, w, h) => { for (let i = 0; i < 2; i++) { pBlur.u.t.value = a.texture; pBlur.u.px.value.set(1 / w, 0); pBlur.run(b); pBlur.u.t.value = b.texture; pBlur.u.px.value.set(0, 1 / h); pBlur.run(a); } };
@@ -5588,16 +5588,16 @@ const report = () => { shiftS = ''; parkSnd();
 
 
 /* ---------- quiet signs: each rider who is not human brings four of these and one of the old ones. Nothing is announced ---------- */
-const SUB = ['face', 'near', 'two', 'pale', 'cold', 'clock', 'scene'], OLD = ['radio', 'loop', 'belt', 'call'], LATE_AT = .74;
+const SUB = ['face', 'near', 'two', 'pale', 'cold', 'clock', 'scene', 'glass'], OLD = ['radio', 'loop', 'belt', 'call'], LATE_AT = .74;
 const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 /* it turns and smiles only at the very end: the last warning */
 const odd2 = d => d < LATE_AT ? 0 : .5 + (d - LATE_AT) / (1 - LATE_AT) * .5;
-const NOTE = {face: 'ミラーの顔と、振り返った顔の表情が違う', near: 'ミラーの中でだけ、近くにいる', two: 'ミラーに、もう一人映った', pale: '顔色が、だんだん白くなる', cold: '真夏なのに、息が白い', card: '乗務員証の文字が読めなくなっていく'};
-const tellNew = force => { tellOff(); if (!G.kaii) return; const last = G.lastTell || [], S = force || (() => { const p = shuf(SUB).sort((a, b) => last.includes(a) - last.includes(b)).slice(0, 4); /* at least one can be seen without the mirror, one needs looking back or the mirror */ if (!p.some(x => 'face near two pale'.includes(x))) p[3] = pick2(['face', 'near', 'two', 'pale']); return shuf(p); })(); G.lastTell = S;
+const NOTE = {glass: '窓ガラスに映る運転席のうしろに、誰か座っている', face: 'ミラーの顔と、振り返った顔の表情が違う', near: 'ミラーの中でだけ、近くにいる', two: 'ミラーに、もう一人映った', pale: '顔色が、だんだん白くなる', cold: '真夏なのに、息が白い', card: '乗務員証の文字が読めなくなっていく'};
+const tellNew = force => { tellOff(); if (!G.kaii) return; const last = G.lastTell || [], S = force || (() => { const p = shuf(SUB.filter(k => k !== 'glass' || (nf > .55 && self.TTE5))).sort((a, b) => last.includes(a) - last.includes(b)).slice(0, 4); /* at least one can be seen without the mirror, one needs looking back or the mirror */ if (!p.some(x => 'face near two pale'.includes(x))) p[3] = pick2(['face', 'near', 'two', 'pale']); return shuf(p); })(); G.lastTell = S;
   const T = G.tell = {}; S.forEach((k, i) => { T[k] = force ? .01 : [.06, .17, .28, .40][i] + Math.random() * .07; }); if (!force) { for (const k of shuf(OLD).slice(0, save.day === 1 ? 2 : 1)) T[k] = {radio: .34, loop: .26, belt: .42, call: .46}[k] + Math.random() * .14; }
   G.off = {radio: T.radio ?? 9, loop: T.loop ?? 9, belt: T.belt ?? 9, call: T.call ?? 9};
   G.tv = {face: pick2(['seat', 'seat', 'mir']), clock: pick2(['stop', 'back', 'over']), scene: pick2(st.min < 150 ? ['dry', 'far', 'sky'] : ['dry', 'far', 'far', 'sky'])};
-  if (T.face != null && G.tv.face === 'seat') seat2Load(st.kind); if (T.near != null) { mirLoad(st.kind, 'n1'); mirLoad(st.kind, 'n2'); } if (T.face != null && G.tv.face === 'mir') mirLoad(st.kind, 'e00'); if (T.two != null) otherLoad(); if (T.card != null) cardLoad(); if (T.sign != null) signLoad(); };
+  if (T.face != null && G.tv.face === 'seat') seat2Load(st.kind); if (T.near != null) { mirLoad(st.kind, 'n1'); mirLoad(st.kind, 'n2'); } if (T.face != null && G.tv.face === 'mir') mirLoad(st.kind, 'e00'); if (T.two != null || T.glass != null) otherLoad(); if (T.card != null) cardLoad(); if (T.sign != null) signLoad(); };
 const tellOff = () => { G.tell = null; G.mf = ''; G.nearAt = 0; G.two = null; G.seat2 = false; st.clkO = null; st.clkB = false; st.skew = 0; pM.u.uPale.value = pM.u.uTwo.value = pC.u.uCold.value = pC.u.uBrt.value = 0; U.uDry.value = 0; cardSet(0); for (const k of ['kuma', 'onsen', 'missing']) signSet(k, false); for (const k in far) far[k].visible = false; };
 /* once the rider is out, the car becomes itself again: the cold goes, the clock jumps back */
 const tellOut = () => { const c = pC.u.uCold.value, b = pC.u.uBrt.value, y = U.uDry.value, s = st.skew || 0; tellOff(); let k = 1; const id = run, f = () => { if (id !== run || k <= 0) { pC.u.uCold.value = pC.u.uBrt.value = U.uDry.value = 0; st.skew = 0; return; } k -= .04; pC.u.uCold.value = c * Math.max(0, k); pC.u.uBrt.value = b * Math.max(0, k * 2 - 1); U.uDry.value = y * Math.max(0, k); st.skew = s * Math.max(0, k); setTime(st.min); setTimeout(f, 120); }; f(); };
@@ -5611,6 +5611,7 @@ const tellStep = (dt, looking) => { const T = G.tell; if (!T) return; const d = 
   /* a second passenger, for as long as a blink */
   if (on('two') && otherT.t && otherT.t.every(t => t.image)) { const w = G.two || (G.two = {n: 0, at: 0, t: -1}); if (pM.u.oa.value !== otherT.t[0]) setT4(pM.u, 'o', otherT.t); if (w.t < 0 && looking && !w.was && G.clock > w.at && w.n < 4 && (w.n === 0 || Math.random() < .6)) { w.t = 0; w.wait = .35 + Math.random() * .7; } w.was = looking;
     if (w.t >= 0) { w.t += dt; const s = w.t - w.wait; if (s > -.45 && w.snd !== w.n) { w.snd = w.n; accent(); } const v = s > 0 && s < .24 ? 1 : 0; pM.u.uTwo.value = v; if (v && looking) sg('two'); if (s > .24) { w.t = -1; w.n++; w.at = G.clock + 9 + Math.random() * 8; } } }
+  if (on('glass') && otherT.t && otherT.t.every(t => t.image) && nf > .5 && !st.mirror && st.yaw > 1 && st.yaw < 2.3 && pax.visible) sg('glass');
   if (on('pale')) { pM.u.uPale.value = Math.min(.72, t0('pale') / .52); if (pM.u.uPale.value > .25) sg('pale'); }
   if (on('cold')) { const k = Math.min(1, t0('cold') / .34); pC.u.uCold.value = k; pC.u.uBrt.value = sst(k, .12, .8); if (k > .3) sg('cold'); }
   if (on('clock')) { if (!T.c0) { T.c0 = st.min; if (G.tv.clock === 'over' && hm(st.min)[1] < 22) G.tv.clock = pick2(['stop', 'back']); } const v = G.tv.clock, e = st.min - T.c0, [h, m] = hm(T.c0); st.clkB = v !== 'stop'; st.clkO = v === 'stop' ? [h, m] : v === 'back' ? hm(T.c0 - e) : m + e < 60 ? [h, Math.floor(m + e)] : [h, Math.min(99, Math.floor(m + e))];
@@ -6244,6 +6245,67 @@ const fsOn = () => document.fullscreenElement || document.webkitFullscreenElemen
 /* a browser grants this only inside a press. Where it is not granted (an iPhone, some apps) the game goes on in the window it has */
 const fsAsk = e => { if (!SET.fs || !fsGo || fsWait || fsOn() || !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || e.key === 'Escape' || e.target.closest && e.target.closest('a')) return; fsWait = 1; const end = () => { fsWait = 0; }; try { const p = fsGo.call(document.documentElement, {navigationUI: 'hide'}); p && p.then ? p.then(end, end) : setTimeout(end, 600); } catch (x) { end(); } };
 for (const t of ['click', 'pointerup', 'keydown']) addEventListener(t, fsAsk, true);
+
+/* ---------- v2.7 W1 the town changes over the seven nights. Each house hangs its lanterns, one after another; the windows go dark earlier every night, and on the seventh nobody is home.
+   Days 1-2: a welcoming fire at dusk in front of the houses with lanterns. Day 7: a sending-off fire in front of every house, with no light behind it ---------- */
+self.TTW1 = (() => { try {
+  const k = 2 * Math.PI / 480, wallH = w => 2 + .75 * Math.sin(w * k * 3 + 1) + .4 * Math.sin(w * k * 8);
+  /* the floor of a house up on the bank (the same sums as the houses use, at x = 7.4) */
+  const yR = w => { const t = 2.4, a = Math.min(1, Math.max(0, (t - .4) / 6.6)); return wallH(w) + 46 * (1 - Math.exp(-Math.max(t - .35, 0) * .78 / 46)) + a * (1.2 * Math.sin(w * k * 7 + 7.4 * .3) + .8 * Math.sin(w * k * 19 + 7.4 * .17)) + .1; };
+  const emL = {value: 0}, emF = {value: 0};
+  /* one bon lantern: paper body (glowing), black lid and foot, the cord. white: the house mourning its first summer */
+  const lan = (x, y, z, white) => [[cy(.12, .12, .34, 12), white ? 0xf2eee4 : 0xf0ae58, MX(x, y, z), 1], [cy(.075, .075, .05, 10), 0x231a12, MX(x, y + .195, z)], [cy(.075, .075, .05, 10), 0x231a12, MX(x, y - .195, z)], [cy(.006, .006, .36, 4), 0x18130e, MX(x, y + .40, z)]];
+  /* houses in the order they put up their lanterns, and in the order their windows stop being lit */
+  const LAN_ORDER = [6, 1, 5, 0, 8, 3, 9, 2, 7, 4], LAN_N = [1, 3, 5, 7, 9, 10, 10];
+  const DARK_ORDER = [2, 8, 4, 0, 9, 5, 1, 7, 3, 6], DARK_N = [0, 0, 0, 1, 3, 5, 10], SHIFT = [0, 0, -25, -50, -80, -120, 0];
+  const D = HOUSES.map((h, i) => { const sp = HOUSE_SPOTS[i]; if (!sp) return null; const left = sp[1] < 0, z0 = sp[0], yF = left ? .02 : yR(z0), xl = left ? -5.95 : 7.85;
+    const L = prop([...lan(xl, yF + 2.0, 1.3, i === 6), ...lan(xl, yF + 2.0, -1.3, i === 6)], null, emL);
+    const F = new THREE.Group(); F.position.set(left ? -2.95 : 7.45, left ? 0 : yF - .08, 2.2);
+    const base = prop([[cy(.16, .13, .04, 12), 0x3b3632, MX(0, .02, 0)], [bx(.2, .05, .06), 0x8d7a5a, MX(0, .065, 0)], [bx(.06, .05, .2), 0x8d7a5a, MX(0, .09, 0)]]);
+    const fl = prop([[new THREE.ConeGeometry(.08, .26, 7), 0xff8a2a, MX(0, .13, 0), 1], [new THREE.ConeGeometry(.045, .18, 6), 0xffd27a, MX(.02, .09, .01), 1]], null, emF); fl.position.y = .08;
+    F.add(base, fl); L.visible = false; F.visible = false; h.g.add(L, F);
+    return {h, L, F, fl, off0: h.offAt, fire: false}; }).filter(Boolean);
+  let day = -1, fw = null;
+  const apply = d => { day = d; fw = d <= 2 ? [60, 170] : d === 7 ? [120, 260] : null;
+    for (const x of D) { const i = HOUSES.indexOf(x.h), dark = DARK_ORDER.indexOf(i) < DARK_N[d - 1];
+      x.h.dOff = dark ? -9999 : x.off0 >= 999 ? 999 : x.off0 + SHIFT[d - 1];
+      x.L.visible = LAN_ORDER.indexOf(i) < LAN_N[d - 1]; x.fire = d === 7 || d <= 2 && x.L.visible; } };
+  return {
+    step(n) { const d = Math.max(1, Math.min(7, (save && save.day) || 1)); if (d !== day) apply(d);
+      emL.value = sst(n, .10, .45) * .75;
+      const m = st.min || 0, on = !!fw && m >= fw[0] && m <= fw[1], t = performance.now() / 1000;
+      emF.value = (.55 + .6 * n) * (.85 + .18 * Math.sin(t * 11.3) + .12 * Math.sin(t * 23.7 + 1.3));
+      for (const x of D) { x.F.visible = on && x.fire; if (x.F.visible) x.fl.scale.set(1, .85 + .25 * Math.abs(Math.sin(t * 7.1 + x.off0)), 1); } },
+    get day() { return day; } };
+} catch (e) { console.warn('W1', e); return null; } })();
+
+/* ---------- v2.7 E5 the side windows reflect the back of the car after dark (what the mirror sees, laid across the glass, faint).
+   The quiet sign 'glass': in the reflection only, somebody sits behind the driver. The mirror and a look over the shoulder show nobody ---------- */
+self.TTE5 = (() => { try {
+  if (!pC.u.pd || !pC.u.uMP || !pM.u.oa) return null;
+  const rtR = new THREE.WebGLRenderTarget(1536, 398, Object.assign({depthBuffer: false}, HF));
+  const P = pass(`uniform mat3 uBas;uniform vec2 uTan;uniform sampler2D pd,tR;uniform mat4 uMP;uniform float uK;varying vec2 vUv;
+void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));gl_FragColor=vec4(0.,0.,0.,1.);if(d.x>-.25)return;
+ float az=atan(d.x,-d.z),el=asin(clamp(d.y,-1.,1.));vec2 fu=vec2(az/6.2831853+.5,el/3.14159265+.5);vec2 uv=vec2(fu.x,clamp((fu.y*3072.-200.)/2450.,.001,.999));
+ float gw=1.-texture2D(pd,uv).g;if(gw<.02)return;
+ vec3 E=vec3(.37,1.16,.06);vec3 w=E+d*((-.70-E.x)/d.x);float h=clamp((w.z+.62)/1.55,0.,1.);
+ vec4 c=uMP*vec4(mix(.80,-.80,h),w.y-.08,.85,1.);if(c.w<=0.)return;vec2 m=c.xy/c.w*.5+.5;if(m.x<0.||m.x>1.||m.y<0.||m.y>1.)return;
+ float e=smoothstep(0.,.08,m.x)*(1.-smoothstep(.92,1.,m.x))*smoothstep(0.,.10,m.y)*(1.-smoothstep(.90,1.,m.y))*(1.-smoothstep(-.45,-.25,d.x));
+ gl_FragColor=vec4(texture2D(tR,m).rgb*gw*uK*e,1.);}`,
+    {uBas: pC.u.uBas, uTan: pC.u.uTan, pd: pC.u.pd, uMP: pC.u.uMP, tR: {value: rtM.texture}, uK: {value: 0}}, {blending: THREE.AdditiveBlending, transparent: true});
+  let k = 0, alt = false;
+  return {
+    pre() { k = .14 * sst(nf, .35, .8); alt = false; if (k <= 0) return; const T = G.tell;
+      if (G.kaii && T && T.glass != null && G.dread >= T.glass && pax.visible && otherT.t && otherT.t.every(t => t.image)) { if (pM.u.oa.value !== otherT.t[0]) setT4(pM.u, 'o', otherT.t); const u = pM.u.uTwo.value; pM.u.uTwo.value = 1; pM.run(rtR); pM.u.uTwo.value = u; alt = true; } },
+    draw() { if (k <= 0 || pC.u.uGone.value > .5) return; P.u.tR.value = alt ? rtR.texture : rtM.texture; P.u.uK.value = alt ? k * 1.35 : k; const ac = R.autoClear; R.autoClear = false; P.run(rtC); R.autoClear = ac; } };
+} catch (e) { console.warn('E5', e); return null; } })();
+
+/* ---------- v2.7 the ones who stand where nobody should (by the road, in a tunnel, in the lightning, outside the railing over the gorge): the same pictures, but the eyes sunk black
+   as a rider's are just before it comes, and the clothes wet and muddy. img/figs_dirt.jpg holds only the five figures of plants_a, at half size, in their places. The riders keep the clean ones ---------- */
+{ const t = new THREE.Texture(), im = new Image(); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  im.onload = () => { t.image = im; t.needsUpdate = true; for (const k in scFigs) scFigs[k].material.uniforms.pa.value = t;
+    for (const n in zoneDefs) zoneDefs[n].group.traverse(o => { const u = o.material && o.material.uniforms; if (u && u.uAt && u.pa && u.pa.value === T.pa) u.pa.value = t; }); };
+  fetch('img/figs_dirt.jpg').then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => { im.src = URL.createObjectURL(b); }).catch(() => {}); }
 
 /* ---------- loop ---------- */
 let shown = '', lastF = '', blinkAt = 3, blinkT = 0, alt = 0, altAt = 9, oncWait = 5, slow = .016, frames = 0, expo = 1, lagN = 0, fineT = 0, qTop = quality, qAt = 0, qUp = -99;
