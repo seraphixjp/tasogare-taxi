@@ -5926,11 +5926,16 @@ const SC = {
   dome:   {e: 1, c: () => nf > .5,                go: () => { SCR.dome = 4.5 + Math.random() * 3; click(1500, .10, .008); }},
   /* a voice from the empty back seat (written, never heard) */
   whisper:{e: 1, c: () => !G.calling && !G.busy,  go: () => { nz('bandpass', 850, .8, .035, .35, 1.6); say('', pick2(SC_WHIS), 4.2); }},
+  /* v2.8.3 for a moment the station goes under and a woman is on the radio: 'あそぼ', or a laugh */
+  rvoice: {c: () => SET.radio && nf > .4 && save.day > 1 && !YO.on && !(G.air && G.air.on) && !G.calling, go: () => { const a = Math.random() < .5; dial(.6); rvo(a ? 'yo_asobo' : 'yo_warai', .9, .45); cap('ラジオ（女の声）　' + (a ? '……あそぼ' : '……ふふ、ふふふ')); setTimeout(() => { if (!(G.air && G.air.on) && !YO.on) cap(''); }, 3000); }},
+  /* v2.8.3 a woman's voice right behind him in the empty car: 'うしろ……'. Look in the mirror and she is there, leaning forward, until she has been seen */
+  usiro:  {e: 1, wait: () => nf > .3 && !st.mirror && !G.calling && $('say').hidden && mirLoad('woman', 'n2').every(t => t.image), arm: () => { mirLoad('woman', 'n2'); clip('usiro'); }, go: () => usGo()},
   /* the headlights die on a dark road; when they come back, someone is standing in it */
   dark:   {c: () => nf > .6 && !G.old && !(zone.def && zone.def.tunnel) && (st.v0 || 0) > 5, go: () => { SCR.hl = 1.7; click(240, .14, .02); }},
 };
+const usGo = () => { SCR.us = 8; SCR.usS = 0; SCR.usV = 0; if (!A) return; const id = run; clip('usiro').then(b => { if (!b || id !== run || G.atk || G.cut) return; const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 5200; v.gain.value = 1.5; p.pan.value = .12; s.connect(f).connect(v).connect(p).connect(A.fear); s.start(); }); say('', '「……うしろ」', 3); };
 const SC_WHIS = ['……まだ、着きませんか', '……運転手さん。そこを、左です', '……ここで、いいです。……ここで', '……ねえ。……ねえ', '……どうして、止まってくれなかったの'];
-const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.memo = false; SCR.win = 0; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
+const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.us = 0; SCR.memo = false; SCR.win = 0; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
 /* v1.9.7 while something plainly wrong is going on outside (red lamps, a figure on the road, the phone box, the meter or clock acting up), the radio loses the station: only noise */
 const scLoud = () => SCR.lamp > 0 || !!SCR.fig || (onc.visible && onc.position.z > -190 && (oncU.uFace.value > 0 || onc.vz < 0)) || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.dome > 0 || SCR.hl > 0 || !!G.flick || bkOn();
 const scNoise = (tune, hiss) => { if (YO.on) return yoNoise(); if (!scLoud()) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
@@ -6182,12 +6187,16 @@ const YOB = [
   {id: 'w3', g: 'w', l: ['おか……え…り……なさ……い', 'ごは……んが…さめ……ます……よ', 'くつ……は…ぬい……で……きて…ね', '……はやく、あがって']},
   {id: 'w4', g: 'w', l: ['おど……り…ま……しょ……う', 'ひと……り…たり……ない……の', 'わ……の…なか……へ……どう…ぞ', '……これで、そろった']},
   {id: 'w5', g: 'w', l: ['うん……てん…しゅ……さ……ん', 'まえ……の…かた……も……ここ…に', 'せき……を…あけて……あり……ます', '……となりへ、どうぞ']},
+  /* v2.8.3 the last line is a real voice (img/yo_asobo.mp3), and before the click she laughs (img/yo_warai.mp3) */
+  {id: 'w6', g: 'w', v: 'yo_asobo', w: 'yo_warai', l: ['あ……そ…ぼ……う', 'ひと……り…で……さび……しい…の', 'ずっ……と…まど……の……そと…に', '……あそぼ']},
   {id: 'm1', g: 'm', l: ['さん……ごう…しゃ……きこ……える…か', 'その……みち…は……ちが……う…ぞ', 'ひだ……り…へ……きる……ん…だ', '……ハンドルを、はなせ']},
   {id: 'm2', g: 'm', l: ['おー……い……おー……い', 'そこ……に…いる……の……か', 'かわ……を…さがし……て……いる…ぞ', '……いた。みつけたぞ']},
   {id: 'm3', g: 'm', l: ['こっち……だ…こっち……へ……こい', 'あかり……を…けし……て……くれ', 'まぶ……しくて…かお……が……みえ…ん', '……よし。きえた']},
   {id: 'm4', g: 'm', l: ['もう……かえ…ろ……う……や', 'むら……の…もの……は……みんな…いる', 'おま……え…の……せき……も……ある', '……さあ、すわれ']},
   {id: 'm5', g: 'm', l: ['ほん……じつ…の……ほう……そう…は', 'これ……で…おわ……り……で…す', 'まだ……きい…て……いる……かた…へ', '……おむかえに、あがります']}];
 const YOT = [2.6, 8.2, 13.8, 20], YOE = 23.4;
+/* v2.8.3 a recording played through the radio's own small speaker (mono, the same filters as the station) */
+const rvo = (f, g = 1, d = 0) => { if (!A || !A.rb) return; const id = run; clip(f).then(b => { if (!b || id !== run) return; const s = A.ctx.createBufferSource(), v = A.ctx.createGain(); s.buffer = b; v.gain.value = g; s.connect(v).connect(A.rb); s.start(A.ctx.currentTime + d); }); };
 /* never two endings at once, never on a night when the office has ordered the radio on */
 const yoCan = () => !YO.on && SET.sc > 0 && SET.radio && !CK.on && save.day > 1 && !G.watch && !G.fin && !G.finN && !ruleOn('do', 'vol') && !KW.look && !KW.mir && !(KW.hush > 0) && !bkOn() && !scLoud();
 const yoDue = () => { if (YO.day !== save.day) { YO.day = save.day; const n = save.yoN || 0, p = (SET.sc < 2 ? .5 : 1) * (!n && save.day > 2 ? 1 : .42 + .06 * save.day); YO.at = Math.random() < p ? 160 + Math.random() * (endOf() - 90 - 160) : 999; } return self.YOF ? st.min > 150 : st.min >= YO.at; };
@@ -6195,7 +6204,7 @@ const yoDue = () => { if (YO.day !== save.day) { YO.day = save.day; const n = sa
 const yoRoam = () => { if (!yoCan() || st.min > endOf() - 60 || !yoDue()) return false; kwRoad('yobi', 40); yoGo(); return true; };
 const yoRide = p => { if (!yoCan() || G.roam || G.busy || G.out || G.arr || G.talking || G.calling || G.fork && G.fork.s !== 3 || $('fade').className === 'dip' || G.belt > 0 || G.late || G.kaii && (G.stuck || G.dread > .6) || U.uZc.value > .05 || zone.cover > .05 || G.T < 12 || (.86 - p) * G.len < 30 || G.vk < .8 || !$('say').hidden || !yoDue()) return; yoGo(); };
 const yoPick = g => { const u = save.yoU || [], L = YOB.filter(b => !g || b.g === g), N = L.filter(b => !u.includes(b.id)); return pick2(N.length ? N : L); };
-const yoGo = b => { const q = b || YOB.find(x => x.id === self.YOF) || yoPick(); Object.assign(YO, {run, on: 1, t: 0, q, li: -1, ci: 0, nx: 0, hn: 0, re: 0, at: 999}); airStop(); SCR.arm = null; SCR.mir = null; SCR.memo = false; dial(.7, .3);
+const yoGo = b => { const q = b || YOB.find(x => x.id === self.YOF) || yoPick(); Object.assign(YO, {run, on: 1, t: 0, q, li: -1, ci: 0, nx: 0, hn: 0, re: 0, at: 999, wl: 0}); if (q.v) clip(q.v); if (q.w) clip(q.w); airStop(); SCR.arm = null; SCR.mir = null; SCR.memo = false; dial(.7, .3);
   if (!CK.on) { YO.first = !save.yoN; both(s => { s.yoN = (s.yoN || 0) + 1; s.yoU = [...(s.yoU || []), q.id].slice(-7); }); (G.yoL = G.yoL || []).push({at: st.min, g: q.g}); } };
 /* it lets go: the light comes back from the middle outwards */
 const yoEnd = off => { if (!YO.on) return; YO.on = 0; cap(''); $('cap').classList.remove('yo'); YO.re = off ? G.clock + 7 : 0; const r = G.roam; if (r && r.kw === 'yobi') r.wait = Math.min(r.wait, 8.5);
@@ -6211,8 +6220,9 @@ const yoStep = dt => { const u = pF.u.uYo.value; if (YO.run !== run) { if (YO.on
   if (YO.on) { YO.t += dt; const t = YO.t, q = YO.q; SCR.cd = Math.max(SCR.cd, 9); QT.t = 0;
     if (G.atk || G.cut || G.over || G.end || G.out || G.late || G.arr === 2 || G.kaii && G.stuck) yoEnd(); else if (!SET.radio) yoEnd(1);
     else { if (A) set(A.spk.gain, RADV * (1 + 1.5 * sst(t, 0, 6) + 1.1 * sst(t, 12, YOE)), .2);
-      const i = YOT.filter(x => t >= x).length - 1; if (i !== YO.li) { YO.li = i; YO.ci = 0; YO.nx = t; yoCap(); if (i === 3) buzz('heart'); }
-      if (i >= 0 && YO.ci < q.l[i].length && t >= YO.nx) { const c = q.l[i][YO.ci++]; yoCap(); YO.nx = t + (c === '…' ? .20 : i === 3 ? .13 : .17); yoSyl(c.replace(/[ァ-ヶ]/, x => String.fromCharCode(x.charCodeAt(0) - 96)), q.g, i === 3 ? 1.5 : 1.0); }
+      const i = YOT.filter(x => t >= x).length - 1; if (i !== YO.li) { YO.li = i; YO.ci = 0; YO.nx = t; yoCap(); if (i === 3) { buzz('heart'); if (q.v) rvo(q.v, 1.1, .15); } }
+      if (i >= 0 && YO.ci < q.l[i].length && t >= YO.nx) { const c = q.l[i][YO.ci++]; yoCap(); YO.nx = t + (c === '…' ? .20 : i === 3 ? .13 : .17); if (!(i === 3 && q.v)) yoSyl(c.replace(/[ァ-ヶ]/, x => String.fromCharCode(x.charCodeAt(0) - 96)), q.g, i === 3 ? 1.5 : 1.0); }
+      if (q.w && !YO.wl && t >= YOT[3] + 1.9) { YO.wl = 1; rvo(q.w, 1.0); }
       if (i >= 0 && i < 3 && YO.ci >= q.l[i].length && t > YO.nx + 1.5 && !$('cap').hidden) cap('');
       if (YO.first && !YO.hint && t > 6.8) { YO.hint = 1; if ($('say').hidden) say('', 'ラジオの雑音に、声が混じっている', 5); }
       YO.k = Math.max(YO.k, 0) + (sst(t, 4.5, YOE) - YO.k) * Math.min(1, dt * 3);
@@ -6223,7 +6233,9 @@ const yoStep = dt => { const u = pF.u.uYo.value; if (YO.run !== run) { if (YO.on
 /* a click, and the dark. With the charm on the mirror he wakes up somewhere else, as after any other attack */
 const yoCut = () => { const rd = !G.roam && pax.visible; cap(''); $('cap').classList.remove('yo'); YO.on = 0; YO.k = 0; pF.u.uYo.value.x = 0; G.yoD = {id: YO.q.id, g: YO.q.g, last: YO.q.l[3], rd, kaii: rd && G.kaii, dest: rd ? G.dest : null, at: (G.yoL && G.yoL.length ? G.yoL[G.yoL.length - 1].at : st.min)};
   if (A) { const o = A.to; A.to = A.fearD; nz('bandpass', 1700, .7, .55, .001, .035); nz('lowpass', 170, .9, 1.1, .001, .11, 60); A.to = o; } G.roam = null; G.kaii = false; G.hold = true; $('pick').hidden = $('exc').hidden = true; document.body.classList.remove('empty'); if (CK.on) { G.watch = true; G.yoD = null; } cut(); };
-CKG.push(['ラジオの声', CKL.length, CKL.length + 2]); CKL.push(['ラジオの声（女）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('w')}], ['ラジオの声（男）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('m')}]);
+CKG.push(['ラジオの声', CKL.length, CKL.length + 4]); CKL.push(['ラジオの声（女）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('w')}], ['ラジオの声（男）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => ckYo('m')}],
+  ['ラジオの声（あそぼ）', 'ラジオの声', {v: 'front', empty: 1, t: 300, s: 30, go: () => { SET.radio = true; radioKnob(); yoGo(YOB.find(b => b.id === 'w6')); }}], ['ラジオに一瞬、女の声', 'ラジオの声', {...ckSc('rvoice', 'front', {t: 300, pre() { SET.radio = true; radioKnob(); SC.rvoice.go(); }}), s: 6}]);
+{ const a = CKL.length; CKL.push(['「うしろ」とミラーの女', 'ミラー', {...ckSc('usiro', 'front', {t: 300, pre() { mirLoad('woman', 'n2'); clip('usiro'); CK.us = 0; }, step() { if (!CK.us && mirLoad('woman', 'n2').every(t => t.image) && CK.t > 1.5) { CK.us = 1; usGo(); } if (CK.us === 1 && CK.t > 3.2) { CK.us = 2; ckLook('mir'); } }}), s: 9}]); CKG.push(['うしろの声', a, CKL.length]); }
 { const a = CKL.length, X = (n, o) => CKL.push([n, '大きなびっくり', {v: 'front', empty: 1, t: 300, s: 9, ...o}]); X('フロントガラスに手形', {go: hpGo}); X('あおってくる後続車', {go: tgGo}); X('稲光と人影', {go: blGo});
   X('運転席の窓に顔', {s: 11, atk: 'A', go() { SCR.wk = CK.kind; atkLoad(SCR.wk, 'A'); G.vk = G.vt = 0; CK.w = 0; }, step() { if (!CK.w && atkReady(atkT[SCR.wk + 'A'])) { CK.w = 1; wfGo(() => {}); } }}); CKG.push(['大きなびっくり', a, CKL.length]); }
 /* ---------- text that breaks where a reader would pause. Lines turn between phrases; when only a few letters would be left on the last line, the size comes down a little until they fit ---------- */
@@ -6380,7 +6392,8 @@ const step = dt => {
   if (st.odd) st.oddT = Math.min(1, st.oddT + dt / 7); const d = G.on ? (G.kaii ? odd2(G.seen) : G.end ? G.seen : 0) : st.oddT, human = G.on ? !G.kaii && !G.end : !st.odd;
   blinkAt -= dt; if (blinkAt < 0) { blinkAt = 2.4 + Math.random() * 4.2; blinkT = human || d < .05 && G.on && G.dread < .34 ? .13 : 0; } blinkT -= dt; altAt -= dt; if (altAt < 0 && !vis) { alt = 1 - alt; altAt = 6 + Math.random() * 8; }
   if (DR.on && DR.f > 0 && DR.f < 1 && mirLoad(st.kind, 'd00').every(t => t.image)) { /* getting in or out, if he happens to be watching the mirror */ setT4(pM.u, 'm', mirLoad('none', 'd00')); setT4(pM.u, 'o', mirLoad(st.kind, 'd00')); pM.u.uMf.value.set(DR.f, -1, 1); shown = ''; }
-  else if (KW.mir && KW.run === run && !pax.visible) showFrame(KW.mir.k, KW.mir.f); else if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; accent(); } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (mirSeq(d, dt, vis)) {} else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
+  else if (KW.mir && KW.run === run && !pax.visible) showFrame(KW.mir.k, KW.mir.f); else if (!pax.visible && SCR.us > 0) { /* she is there .8 s after the voice; gone once looked at closely for a second, or after 2.6 s of the mirror in sight */ SCR.us -= dt; const on = SCR.us < 7.2; if (on && vis) { if (!SCR.usV) { SCR.usV = 1; accent(); } SCR.usS += dt * (st.mirror ? 2.6 : 1); } if (SCR.usS > 2.6 || G.atk || G.cut) SCR.us = 0; if (SCR.us > 0) showFrame(on ? 'woman' : 'none', on ? 'n2' : 'd00'); else { showFrame('none', 'd00'); if (SCR.usV && !G.atk && !G.cut) say('', 'ミラーには、誰も映っていない', 3.4); } }
+  else if (!pax.visible) { if (SCR.mir === 1 && vis && G.on && (st.mirror || Math.random() < dt * .2)) { SCR.mir = 2; SCR.mirT = .5; accent(); } if (SCR.mirT > 0) { SCR.mirT -= dt; showFrame(st.kind, 'd00'); } else showFrame('none', 'd00'); } else if (mirSeq(d, dt, vis)) {} else if ((G.on || G.demo) && G.kaii && G.mf) showFrame(st.kind, G.mf); else showFrame(st.kind, ((human || G.on && G.dread < .34) && alt) ? (blinkT > 0 ? 'ab0' : 'a00') : blinkT > 0 ? 'b00' : 'd00');
   if (!G.atk) pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; k.value += ((G.kaii && (G.stuck || mq.p > 2) ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; } pC.u.uPax.value = (pax.visible || DR.on) && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
   { const m = document.body.dataset.mode, w = [0, .55, 1][SET.per] * (G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' || m === 'check' ? 0 : 1); pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
