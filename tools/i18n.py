@@ -19,7 +19,7 @@ JP = re.compile(r'[\u3000-\u30ff\u3400-\u9fff\uff01-\uff60]')
 
 
 # the one-character words that stand alone on screen (a settings tab, a button)
-ONE = set('音客大高中低雨夜')
+ONE = set('音客大高中低雨夜（）')
 
 
 def gather(html):
