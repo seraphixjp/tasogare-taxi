@@ -41,6 +41,11 @@ input[type=range]{flex:1;accent-color:#d9822b;height:44px;font-size:16px}
 /* v2.5 loading: the fuel gauge of the car (tools/gauge3d.py). The needle goes from E to F as the game is put together */
 #load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:20px;background:radial-gradient(60vmin 60vmin at 50% 42%,#1a0f0a,#08070a 62%,#050609);text-align:center;transition:opacity .9s ease}
 #load.off{opacity:0;pointer-events:none}
+/* v2.9 the maker's mark, before the gauge. The gauge fills behind it all the while */
+#brand{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#050609;transition:opacity .7s ease}#brand.off{opacity:0;pointer-events:none}
+#brand img{width:min(62vw,52vh,520px);height:auto;opacity:0}#brand.go img{animation:brand 2.8s ease-in-out .2s forwards}
+@keyframes brand{0%{opacity:0;transform:scale(.985)}28%,74%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#brand.go img{animation:none;opacity:1}}
 #ldg{position:relative;flex:none;width:min(72vw,50vh,360px);aspect-ratio:1;container-type:inline-size}#ldg img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ldn{position:absolute;left:49%;top:24%;width:2%;height:40%;transform-origin:50% 100%;transform:rotate(-58deg);transition:transform .5s cubic-bezier(.3,.1,.3,1);will-change:transform}
 #ldn::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#b3260f,#ff6b3d 45%,#d63a17);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #ff5a2a)}
@@ -176,8 +181,16 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 </head>
 <body data-mode="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="t"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 -.12" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .42" result="m"/><feComposite in="t" in2="g" operator="in"/><feComposite in2="m" operator="in"/></filter></svg>
-<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
+<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="brand"><img src="img/seraphix.png" alt="SERAPHIX" width="1024" height="512"></div><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
 <script>
+/* v2.9 the mark stays 3.2 s from when its picture is there, or until a press; that press only puts it away. If the picture is not there within 1.5 s, it is not shown at all */
+(function () { var b = document.getElementById('brand'), im = b.querySelector('img'), gone = 0, E = ['click', 'pointerdown', 'pointerup', 'keydown', 'touchend'],
+  off = function () { if (gone) return; gone = 1; b.classList.add('off'); setTimeout(function () { b.remove(); E.forEach(function (t) { window.removeEventListener(t, eat, true); }); }, 750); },
+  eat = function (e) { if (gone || !e.isTrusted) return; e.stopImmediatePropagation(); if (e.type === 'click' || e.type === 'keydown') off(); };
+  E.forEach(function (t) { window.addEventListener(t, eat, true); });
+  var drop = function () { if (gone) return; gone = 1; b.remove(); E.forEach(function (t) { window.removeEventListener(t, eat, true); }); }, late = setTimeout(drop, 1500),
+    go = function () { if (gone) return; clearTimeout(late); b.classList.add('go'); setTimeout(off, 3200); };
+  im.onerror = drop; if (im.complete && im.naturalWidth) go(); else im.onload = go; })();
 /* this runs before anything else, so that the gauge is there while the rest is still on its way */
 var LD = (function () { var q = function (i) { return document.getElementById(i); }, p = 0, end = 0, t0 = Date.now(), seen = 0, calm = 2; try { calm = JSON.parse(localStorage.getItem('tt-set') || '{}').sc; } catch (e) {}
   var T = [[0, '車庫の灯りを、つけています'], [.06, '座席のカバーを、かけ直しています'], [.2, 'ルームミラーを、合わせています'], [.36, '料金メーターを、確かめています'], [.54, '山道の灯りを、確かめています'], [.72, '旧道の入口を、見てきました'], [.84, '国道を、ひと回りしています'], [.95, '後部座席には、誰も乗っていません']];
