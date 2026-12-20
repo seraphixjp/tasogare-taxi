@@ -275,6 +275,7 @@ def build_steam(html):
         link_or_copy(os.path.join(SRC_IMG, f), os.path.join(out, 'img', f))
         n += os.path.getsize(os.path.join(SRC_IMG, f))
     page = vendor_fonts(vendor_three(strip_marks(html, 'steam'), out), out)
+    page = re.sub(r'<title>[^<]*</title>', '<title>黄昏タクシー</title>', page, count=1)  # the window's name on the PC
     if re.search(r'<(script|link)[^>]+https?://', page):
         raise SystemExit('steam: something is still read from the network')
     write_top(out, page)
