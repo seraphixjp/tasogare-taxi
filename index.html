@@ -175,7 +175,7 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:100%;padding:0 10px
 #menu button:is(:hover,:focus-visible):not(:disabled){color:#ffcf8d;outline:none}#menu button:is(:hover,:focus-visible):not(:disabled)::before{opacity:1}
 #menu button:disabled{color:#8b8478;cursor:default}#menu small{display:block;margin-top:2px;font:13px/1.5 'Noto Sans JP',sans-serif;letter-spacing:.06em;color:#d9a36a}#menu small:empty{display:none}#menu small span{display:inline-block;white-space:nowrap;margin-right:.9em}
 #foot{position:fixed;left:0;right:0;bottom:0;padding:26px max(24px,8vw) calc(12px + env(safe-area-inset-bottom));font-size:12px;line-height:1.7;color:#a39b8b;background:linear-gradient(#05060a00,#05060ae6 45%);max-height:100%;overflow:auto}#foot p{margin:0}
-#credit{max-width:46em}#credit summary{cursor:pointer;min-height:32px;line-height:32px}#credit a{color:inherit}
+#pp{display:inline-block;min-height:32px;line-height:32px;color:inherit}#credit{max-width:46em}#credit summary{cursor:pointer;min-height:32px;line-height:32px}#credit a{color:inherit}
 @media (max-width:640px){#title{background:linear-gradient(#05060ab3,#05060a73 45%,#05060ae6)}}@media (max-height:480px){#title{flex-direction:row;align-items:center;justify-content:flex-start;gap:4vw;padding-bottom:52px}#logo{width:min(50vw,106vh)}#menu button{min-height:44px;font-size:19px}}
 body:not([data-mode=title]) .tonly{display:none!important}.tonly{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff1f}
 /* the rules, on the company's paper */
@@ -274,7 +274,7 @@ var LD = (function () { var q = function (i) { return document.getElementById(i)
 <section id="title">
 <h1 id="logo"><img class="face" src="img/logo_face.webp" alt="" width="672" height="564"><img src="img/logo_off.webp" alt="" width="1400" height="1050"><img class="on" src="img/logo_on.webp" alt="黄昏タクシー" width="1400" height="1050"><span id="logoen" lang="en" aria-hidden="true">Twilight Taxi</span></h1>
 <nav id="menu" aria-label="メニュー"><button id="start">乗務開始</button><button id="cont" disabled>乗務再開<small id="left"></small></button><button id="tset">設定</button><!--@steam--><button id="quit" hidden>ゲームを終了</button><!--@/steam--></nav>
-<div id="foot"><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音、息づかい: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
+<div id="foot"><!--@mobile--><a id="pp" href="https://seraphixjp.github.io/twilight-taxi-privacy/" target="_blank" rel="noopener">プライバシーポリシー</a><!--@/mobile--><details id="credit"><summary>使用した音の素材</summary>悲鳴: <a href="https://opengameart.org/content/female-screams" target="_blank" rel="noopener">Female screams</a>（congusbongus／tcrocker68、pushkin、Archeos、thanvannispen）、<a href="https://opengameart.org/content/aargh-male-screams" target="_blank" rel="noopener">Aargh! (male screams)</a>（congusbongus／thanvannispen、JohnsonBrandEditing）、<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、どちらも加工して使用。効果音: <a href="https://otologic.jp/" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>、加工して使用）。ラジオの雑音、ドアの開閉、虫の音、降ろせなくなった後の音、息づかい: <a href="https://taira-komori.net/" target="_blank" rel="noopener">小森平</a></details></div>
 </section>
 <section id="report"><div class="desk"><div id="paper" class="sheet"><div class="ink">
 <h2>乗務日報</h2>
@@ -375,6 +375,7 @@ const imgBlob = n => { const b = n.slice(0, -2), L = META.pk && META.pk[b]; if (
 /* v2.9 which build this is: 'web' as it stands here; tools/build.py writes 'steam' or 'mobile' in its place. Code only one of them needs is wrapped in comment marks
    (@steam and @/steam, or @mobile and @/mobile; see tools/build.py), and the build drops it from the other. The mobile build ships the pictures already made smaller */
 const BUILD = 'web';
+if (BUILD === 'web') document.getElementById('pp')?.remove(); /* v2.9.5 the policy is the phone app's */
 const PHONE = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700;
 const IMG = (n, o = {}) => { loadN.t++; if (BUILD === 'web' && PHONE && META.small && META.small.includes(n)) n += '_s'; const t = new THREE.Texture(); const im = new Image(); im.decoding = 'async';
   t.ready = new Promise((ok, ng) => { im.onload = () => { t.image = im; t.needsUpdate = true; loadN.n++; progress(); ok(t); }; im.onerror = () => ng(new Error('画像を読み込めませんでした ' + n)); });
