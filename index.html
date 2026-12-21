@@ -200,7 +200,7 @@ dd small{display:block;font:500 14px/1.65 'Shippori Mincho B1','Shippori Mincho'
 </head>
 <body data-mode="load">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".3" result="t"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 -.12" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .42" result="m"/><feComposite in="t" in2="g" operator="in"/><feComposite in2="m" operator="in"/></filter></svg>
-<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="brand"><img src="img/seraphix.png" alt="SERAPHIX" width="1024" height="512"></div><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
+<div id="load" role="progressbar" aria-label="読み込み" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="brand"><img src="img/seraphix.png" alt="SERAPHIX" width="1968" height="692"></div><div id="ldg"><img src="img/ld_dial.webp" alt="" width="720" height="720"><i id="ldc"><b>0</b><b>0</b><b>0</b></i><i id="ldn"></i><i id="ldh"></i><i id="ldw"></i><i id="ldl"></i><img src="img/ld_glass.webp" alt="" width="720" height="720"></div><div><p id="ldt">車庫の灯りを、つけています</p><p id="lds"></p></div></div>
 <script>
 /* v2.9 the mark stays 3.2 s from when its picture is there, or until a press; that press only puts it away. If the picture is not there within 1.5 s, it is not shown at all */
 (function () { var b = document.getElementById('brand'), im = b.querySelector('img'), gone = 0, E = ['click', 'pointerdown', 'pointerup', 'keydown', 'touchend'],
@@ -1086,11 +1086,11 @@ const mkKit = sd0 => { const t0 = performance.now(), PI = Math.PI, V3 = (x, y, z
   const atlas = (f, big = 1) => { const t = cTex(1024 * big, 1024 * big, (c, w, h) => { c.clearRect(0, 0, w, h); c.scale(big, big); c.textAlign = 'center'; c.textBaseline = 'middle'; f(c); }); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
   const down = (c, s, x, y, px, st, col, f = mi, wt = 900) => { c.fillStyle = col; c.font = `${wt} ${px}px ${f}`; [...s].forEach((k, i) => c.fillText(k, x, y + i * st)); };
   /* everything into one mesh, plus the plants. up to 8 shadow boxes and 4 lamps: the same program for all three places */
-  const mesh = (tx, em, fr, cut, ts = 0) => { const NB = 8, NL = 6, far = V3(0, -999, 0); while (boxes.length < NB) boxes.push([far, far]); while (lts.length < NL) lts.push([0, -99, 0, 0x000000, 0]);
+  const mesh = (tx, em, fr, cut, ts = 0, old = 0) => { const NB = 8, NL = 6, far = V3(0, -999, 0); while (boxes.length < NB) boxes.push([far, far]); while (lts.length < NL) lts.push([0, -99, 0, 0x000000, 0]);
     const G0 = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', A.p, 3], ['normal', A.n, 3], ['uv', A.u, 2], ['color', A.c, 3], ['aE', A.e, 3]]) G0.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
-    const m = new THREE.Mesh(G0, SM(MK_VS, MK_FS, {map: {value: tx}, con: {value: T.con}, soil: {value: T.soil}, leaf: {value: T.leaf}, uEm: em, uSw: MKU.sw, uPv: {value: new THREE.Vector2()}, uTs: {value: ts}, uFr: {value: new THREE.Vector4(...(fr || [0, 0, 1, 0]))}, uCut: {value: new THREE.Vector4(...(cut || [0, 0, 0, 0]))}, uB0: {value: boxes.map(b => b[0])}, uB1: {value: boxes.map(b => b[1])}, uLt: {value: lts.map(l => new THREE.Vector4(l[0], l[1], l[2], l[4]))}, uLc: {value: lts.map(l => new THREE.Color(l[3]))}}, {side: THREE.DoubleSide, alphaToCoverage: true}));
+    const m = new THREE.Mesh(G0, SM(MK_VS, MK_FS, {map: {value: tx}, con: {value: T.con}, soil: {value: T.soil}, leaf: {value: T.leaf}, uEm: em, uSw: MKU.sw, uPv: {value: new THREE.Vector2()}, uTs: {value: ts}, uWorn: {value: old}, uFr: {value: new THREE.Vector4(...(fr || [0, 0, 1, 0]))}, uCut: {value: new THREE.Vector4(...(cut || [0, 0, 0, 0]))}, uB0: {value: boxes.map(b => b[0])}, uB1: {value: boxes.map(b => b[1])}, uLt: {value: lts.map(l => new THREE.Vector4(l[0], l[1], l[2], l[4]))}, uLc: {value: lts.map(l => new THREE.Color(l[3]))}}, {side: THREE.DoubleSide, alphaToCoverage: true}));
     m.frustumCulled = false; return m; };
-  const done = (id, tx, em, rng, fr, cut) => { const g = new THREE.Group(), m = mesh(tx, em, fr, cut);
+  const done = (id, tx, em, rng, fr, cut) => { const g = new THREE.Group(), m = mesh(tx, em, fr, cut, 0, {house: .9, shop: .7}[id] || 0);
     g.add(m); const s0 = seed, crd = cards(CL, true); seed = s0; S.add(crd); Object.defineProperty(crd, 'visible', {get: () => g.visible, set() {}}); MKS.push({id, ms: performance.now() - t0, g, crd, rng, m, tris: A.p.length / 9 + CL.length * 2}); return g; };
   return {A, mesh, PI, V3, r, rr, pk, at, atM, add, bm, cm, qd, beam, rod, cell, pl, roof, box, lts, CL, gr, bu, pic, dirt, atlas, down, done, mi}; };
 /* the plants follow the stop; how much of the roadside is cleared away for the place that stands there */
@@ -1098,17 +1098,37 @@ const markStep = () => { for (const k of MKS) if (k.g.visible) k.crd.material.un
 /* the stretch of road the standing place takes up, in world z: [far end, near end] */
 const siteZ = () => { const k = MKS.find(q => q.g.visible); return k ? [stop.position.z - k.rng[0], stop.position.z + k.rng[1]] : null; };
 const markRoom = id => { const k = MKS.find(q => q.id === id); if (k) { U.uStopR.value.set(k.rng[0], k.rng[1]); U.uStopD.value.set(k.rng[2], 17); } else U.uStopD.value.set(-9, 0); };
+const WORN = `/* v2.9.1 years of rain on an old house. k: how old 0..1; u: metres on the face; q: where in the place. Shared by the roadside houses and the village */
+vec3 worn(vec3 a,float ty,vec2 u,vec3 q,float up,float k,float dust,vec3 c1,vec3 s1,inout float gl,inout float h){
+ float n1=ns(u*.55+q.xz*.13),n2=ns(u*2.3+7.),run=texture2D(con,vec2(u.x*1.35+.17,u.y*.045+.3)).r,fine=texture2D(con,vec2(u.x*4.1,u.y*.11)).r,dr=smoothstep(.50,.90,ns(vec2(u.x*3.7+1.3*ns(u*.9),u.y*.55)))*smoothstep(.25,.75,ns(vec2(u.x*17.,u.y*.8)))*smoothstep(.30,.62,ns(u*vec2(.7,.5)+11.)),g=dot(a,vec3(.33));
+ if(ty==4.){/* plaster: yellowed, streaked under the eaves, black at the foot, cracked, and gone in places down to the clay */
+  a=mix(a,g*vec3(.96,.83,.62),.62*k);a*=1.-k*(.22+.34*smoothstep(.30,.62,n1*.6+dust*.45));
+  a*=1.-.50*k*smoothstep(.34,.60,run*.72+fine*.34);a=mix(a,a*vec3(.34,.31,.26),dr*.85*k);
+  float mo=smoothstep(.50,.80,n1*.45+c1.r*.35+.42*smoothstep(1.5,.1,u.y+.7*n2));a=mix(a,vec3(.040,.040,.028)*(.6+s1.r),mo*.72*k);
+  float cr=abs(ns(u*vec2(1.5,1.1)+.35*n2)-.5);a*=1.-.60*k*smoothstep(.012,.003,cr)*smoothstep(.42,.56,n1);
+  float ls=n1*.50+ns(u*1.25+21.)*.42+c1.r*.16+.10*smoothstep(1.2,.2,u.y),ed=.735-.125*k,pe=smoothstep(ed,ed+.018,ls);
+  a*=1.-.45*k*smoothstep(ed-.05,ed,ls)*(1.-pe);a=mix(a,vec3(.155,.108,.062)*(.45+.75*c1.r+.45*s1.r)*(.8+.4*ns(u*vec2(9.,38.))),pe*step(.05,k));h-=.012*pe;}
+ else if(ty==1.||ty==8.){/* boards: silvered where the sun and rain reach, dark and rotten at the foot */
+  float si=smoothstep(.30,.72,fine*.55+n1*.55);a=mix(a,vec3(.150,.140,.122)*(.35+1.1*c1.r)*(.55+.9*fine),si*.78*k);a*=1.-.35*dr*k;a*=1.-.42*k*smoothstep(.45,.72,run*.8+dust*.3);
+  a=mix(a,vec3(.032,.034,.020)*(.6+s1.g),.55*k*smoothstep(.62,.95,.45*n2+.35*s1.r+.45*smoothstep(.75,.0,u.y)));}
+ else if(ty==3.){/* tiles: no two the same grey, lichen, moss in the laps */
+  vec2 i=floor(vec2(u.x/.265,-u.y/.235));float id=hs(i+3.);a=mix(a,g*vec3(1.05,.98,.86),.70*k);a*=mix(1.,.50+.85*id,k);a=mix(a,a*vec3(1.35,.98,.74),k*step(.90,id)*.7);
+  float li=smoothstep(.56,.72,n1*.5+c1.r*.55);a=mix(a,vec3(.150,.152,.120)*(.5+c1.r),li*.42*k);float ms=smoothstep(.50,.76,ns(u*.8+3.)*.62+s1.r*.45);a=mix(a,vec3(.046,.056,.020)*(.5+1.6*s1.g),ms*.78*k);gl*=1.-.75*k;}
+ else if(ty==2.){float rs=smoothstep(.30,.56,run*.55+n1*.40+.18*c1.r);a=mix(a,g*vec3(1.25,.92,.78),.45*k);a=mix(a,mix(vec3(.105,.044,.018),vec3(.050,.026,.016),smoothstep(.35,.7,c1.r))*(.55+.9*s1.r),rs*.88*k);gl*=1.-k*(.55+.4*rs);}
+ else if(ty==9.||ty==6.){a*=1.-.38*k*smoothstep(.38,.70,run*.7+dust*.35);a=mix(a,vec3(.075,.062,.042)*(.6+c1.r),.30*k*smoothstep(.4,.75,n1*.6+c1.r*.4));gl*=1.-.5*k;}
+ return a;}
+`;
 const MK_VS = `attribute vec3 color,aE;varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform float uSw;uniform vec2 uPv;
 void main(){vec3 q=position,n=normal;if(aE.z>76.5&&aE.z<77.5){float a=uSw*.16*sin(uTime*1.55),c=cos(a),s=sin(a);vec2 d=q.xy-uPv;q.xy=uPv+vec2(c*d.x-s*d.y,s*d.x+c*d.y);}
  L=q;q=(modelMatrix*vec4(q,1.)).xyz;N_=n;col=color;uv_=uv;E=aE;PQ=q;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
-const MK_FS = `varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform sampler2D map,con,soil,leaf;uniform float uEm,uTs;uniform vec3 uB0[8],uB1[8];uniform vec4 uLt[6],uFr,uCut;uniform vec3 uLc[6];
+const MK_FS = `varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform sampler2D map,con,soil,leaf;uniform float uEm,uTs,uWorn;uniform vec3 uB0[8],uB1[8];uniform vec4 uLt[6],uFr,uCut;uniform vec3 uLc[6];
 vec3 toF(vec3 o){vec2 d=o.xz-uFr.xy;return vec3(uFr.z*d.x-uFr.w*d.y,o.y,uFr.w*d.x+uFr.z*d.y);}vec3 dirF(vec3 o){return vec3(uFr.z*o.x-uFr.w*o.z,o.y,uFr.w*o.x+uFr.z*o.z);}
 float fd(float f){return 1.-smoothstep(.22,.75,f);}
 float shad(vec3 o){o=toF(o);vec3 iv=1./dirF(uSunD);float s=1.;for(int i=0;i<8;i++){vec3 a=(uB0[i]-o)*iv,b=(uB1[i]-o)*iv;vec3 m=min(a,b),M=max(a,b);float t0=max(max(m.x,m.y),m.z),t1=min(min(M.x,M.y),M.z);if(t1>max(t0,.35))s=min(s,1.-clamp((t1-max(t0,0.))*.9,0.,1.));}return s;}
 float occ(vec3 o){o=toF(o);float s=1.;for(int i=0;i<8;i++){vec2 d=max(max(uB0[i].xz-o.xz,o.xz-uB1[i].xz),0.);s*=1.-.62*exp(-length(d)*1.15)*step(uB0[i].y-.4,o.y)*step(o.y,uB1[i].y);}return s;}
 vec3 bump(vec3 N,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*N-g);}
 vec3 stone(vec2 q,out float edge){vec2 i=floor(q),f=fract(q);float a=8.,b=8.;vec2 id=i;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=vec2(hs(i+g),hs(i+g+37.))*.72+.14;float d=length((g+o-f)*vec2(1.,1.15));if(d<a){b=a;a=d;id=i+g;}else b=min(b,d);}edge=b-a;return vec3(hs(id),hs(id+11.),a);}
-/* one room behind a pane. sd: 1.. classroom, 20.. sickroom, 40.. dark house. e: lamp inside */
+${WORN}/* one room behind a pane. sd: 1.. classroom, 20.. sickroom, 40.. dark house. e: lamp inside */
 vec3 room(vec3 d,vec3 n,float sd,float e,float s0){vec3 T=normalize(vec3(-n.z,0.,n.x));float s=dot(L,T),y=L.y,dn=max(-dot(d,n),.06),D=sd<20.?5.6:3.2;vec3 wm=vec3(1.,.66,.32);float t=D/dn,sb=s+dot(d,T)*t,yb=y+d.y*t,fl=sd<20.?(y>3.6?3.75:.62):.55,cl=fl+(sd<20.?2.75:2.7);vec3 c;
  if(yb<fl){float tf=(fl-y)/min(d.y,-.001);vec2 q=vec2(s+dot(d,T)*tf,tf*dn);float bd=.75+.5*hs(vec2(floor(q.x/.11),3.));c=vec3(.060,.042,.026)*bd*(uAmb*.55+e*wm*.5);if(sd<20.){vec2 g=fract(vec2(q.x/1.35,q.y/1.2))-.5;c*=1.-.75*step(abs(g.x),.30)*step(abs(g.y),.22);}}
  else if(yb>cl){c=vec3(.05,.045,.036)*(uAmb*.4+e*wm*.8);}
@@ -1159,6 +1179,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 gN
  else if(ty==18.){/* copper sheets laid in courses, gone green where the rain runs */float ch=.21,k=u.y/ch,i=floor(k),f=fract(k),cx=u.x/.42+.5*mod(i,2.),j=floor(cx),g=fract(cx),F=fd(max(w.y/ch,w.x/.42));float st=texture2D(con,vec2(u.x*.55,u.y*.07)).r,t2=texture2D(con,u*.8).r,id=hs(vec2(i,j));vec3 br=vec3(.085,.062,.046),gn=mix(vec3(.105,.165,.135),vec3(.17,.235,.195),t2);float pt=smoothstep(.30,.62,st*.7+dust*.35+.14*(id-.5));a=mix(br*(.6+.8*t2),gn*(.55+.75*t2),pt)*(.84+.26*id)*col*2.;a*=mix(.82,(.42+.58*smoothstep(0.,.13,f))*(.62+.38*smoothstep(0.,.035,min(g,1.-g))),F);a*=1.-.45*smoothstep(.45,.75,texture2D(con,vec2(u.x*1.3,u.y*.05+.4)).r);h=(.004*smoothstep(0.,.5,f)*(1.-smoothstep(.8,1.,f))+.002*t2)*F;float ms=smoothstep(.60,.84,dust*.7+s1.r*.45);a=mix(a,vec3(.045,.055,.024)*(.5+s1.g),ms*.5);gl=.10*(1.-ms)*(1.-.5*pt);f0=.05;}
  else if(ty==20.){/* shallow running water over stones */float fl=uTime*.55;vec2 q=toF(L).xz;float n1=ns(vec2(q.x*2.2-fl*2.2,q.y*5.))+.5*ns(vec2(q.x*5.5-fl*4.,q.y*11.+3.));vec3 b=texture2D(soil,q*.5+n1*.015).rgb;a=vec3(.030,.038,.026)*(.4+1.3*b.r);h=.010*n1;refl=.95;}
  else if(ty==0.){a*=.6+.6*c1.r;}
+ if(uWorn>0.)a=worn(a,ty,u,L,gN.y,uWorn,dust,c1,s1,gl,h);
  if(alpha<.05)discard;
  N=bump(N,h*(1.-smoothstep(25.,90.,df)));
  float up=smoothstep(.5,.95,gN.y);a*=1.-.32*uWet*(ty==7.||ty==14.?0.:1.);gl=max(gl,uWet*.35*up*step(ty,11.5));if(ty==18.)gl=max(gl,uWet*.4);
@@ -1712,7 +1733,7 @@ const mkHouse = (kind, v, side, px, py, n) => { const K = mkKit(7717 + n * 911),
     bb(-w / 2, w / 2, -6, y2, d / 2, -d / 2); bb(-w / 2, w / 2, h1 + .3, y2, z2, d / 2 - .2); bb(-w / 2 - .85, w / 2 + .85, y2 + .05, y2 + .5, d / 2 + jet + .75, -d / 2 - .9); bb(-1.9, 1.9, y2 + 1, H + 1, 1.1, -.6); }
 
   F(); detail(); for (let i = 0; i < late.length; i++) late[i](); F();
-  const m = K.mesh(tx, houseEm, [px, 0, C, S_], null, 1), N_ = A.p.length / 3; m.userData = {near: N_, far: cut, ph, bb: [px - DIM[1] / 2 - .4, px + DIM[1] / 2 + .4, -DIM[0] / 2 - .4, DIM[0] / 2 + .4, py + HH]}; m.geometry.setDrawRange(0, cut); return m; };
+  const m = K.mesh(tx, houseEm, [px, 0, C, S_], null, 1, v.old ?? [1, .85, 1, 1, .9, .9, .95, .9, 1, .95][n % 10]), N_ = A.p.length / 3; m.userData = {near: N_, far: cut, ph, bb: [px - DIM[1] / 2 - .4, px + DIM[1] / 2 + .4, -DIM[0] / 2 - .4, DIM[0] / 2 + .4, py + HH]}; m.geometry.setDrawRange(0, cut); return m; };
 /* ---------- v2.1 the last five places that were boxes with a picture on them: the taxi depot, the housing estate, the shop, the Kambe house, the tin shed. Built like the shrine and the houses ---------- */
 const mkBits = K => { const {V3, r, rr, pk, at, add, bm, cm, qd, beam, rod, CL, gr, bu} = K, {PLAIN, WOOD, TIN, STONE, CONC, PAINT, KAWARA, GRASS, LIT, CLOTH, GRAVEL, DIRT, PANE} = MKN, PI = Math.PI, TB = 0x46372a, TD = 0x35291f;
   const B = (w, h, d, c, x, y, z, ty = PAINT, sd = .5, em = 0, rx = 0, ry = 0, rz = 0) => add(bm(w, h, d), c, MX(x, y, z, rx, ry, rz), ty, em, sd), T = (a, b, w, c, n = 6, ty = PAINT) => rod(V3(...a), V3(...b), w, w, c, ty, n);
@@ -4294,7 +4315,7 @@ SCN.village = () => { const g = new THREE.Group(), seed0 = seed, LEN = 224, PI =
   /* ---------- 柿の木: bare, with fruit nobody picked ---------- */
   const kaki = (x, y, z, sc, sd, N = 5) => { s_ = sd; at(x, y, z); const tips = []; const grow = (p, d, l, a, n) => { const q = p.clone().add(d.clone().multiplyScalar(l)); rod(p, q, a, a * .72, 0x4a4036, BARK, n > 3 ? 7 : n > 1 ? 4 : 3); if (n <= 2) tips.push(q); if (!n) return; const k = n > 3 ? 3 : 2 + (r() < .45); for (let i = 0; i < k; i++) { const e = d.clone().add(V3(rr(-1, 1), rr(-.35, .55), rr(-1, 1)).multiplyScalar(n > 3 ? .85 : .95)).normalize(); grow(q, e, l * rr(.62, .88), a * rr(.55, .72), n - 1); } }; grow(V3(0, -.1, 0), V3(.06, 1, .04).normalize(), 1.45 * sc, .15 * sc, N);
     tips.forEach((t, i) => { if (i % 3 === 0) add(new THREE.SphereGeometry(.056 * sc, 6, 4), pk(0xe0660e, 0xd2580c, 0xe87a1a), MX(t.x, t.y - .07, t.z), PAINT, 0, .2); if (i % 5 === 1) add(pl(.09, .06), pk(0x7a3c16, 0x8a5a1c, 0x5c3a1c), MX(t.x + rr(-.15, .15), t.y + rr(-.15, .1), t.z + rr(-.15, .15), r() * 3, r() * 6, r()), CLOTH); }); };
-  kaki(11.0, YH, -79.5, 1.15, 4441); kaki(9.8, YR, -150, .95, 771, 4); s_ = 5150;
+  kaki(11.0, YH, -79.5, 1.15, 4441); kaki(10.4, YR, -175, .95, 771, 4); /* v2.9.1 it stood inside the greenhouse */ s_ = 5150;
 
   cnt_.kaki = A.p.length / 9;
   /* ---------- ビニールハウス ---------- */
@@ -4357,17 +4378,17 @@ SCN.village = () => { const g = new THREE.Group(), seed0 = seed, LEN = 224, PI =
   const crd = cards(CL, true); S.add(crd); Object.defineProperty(crd, 'visible', {get: () => g.visible, set() {}}); seed = seed0;
 
   /* ---------- one mesh, one material ---------- */
-  const NB = boxes.length, NL = lts.length, un = {map: {value: atlas}, con: {value: T.con}, soil: {value: T.soil}, leaf: {value: T.leaf}, uOz: {value: 0}, uOd: {value: 0}, uOe: {value: 0}, uEm: {value: 1}, uTv: {value: 1}, uB0: {value: boxes.map(b => b[0])}, uB1: {value: boxes.map(b => b[1])}, uLt: {value: lts.map(l => new THREE.Vector4(l[0], l[1], l[2], l[4]))}, uLc: {value: lts.map(l => new THREE.Color(l[3]))}};
+  const NB = boxes.length, NL = lts.length, un = {map: {value: atlas}, con: {value: T.con}, soil: {value: T.soil}, leaf: {value: T.leaf}, uOz: {value: 0}, uOd: {value: 0}, uOe: {value: 0}, uEm: {value: 1}, uTv: {value: 1}, uWorn: {value: .9}, uB0: {value: boxes.map(b => b[0])}, uB1: {value: boxes.map(b => b[1])}, uLt: {value: lts.map(l => new THREE.Vector4(l[0], l[1], l[2], l[4]))}, uLc: {value: lts.map(l => new THREE.Color(l[3]))}};
   const G0 = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', A.p, 3], ['normal', A.n, 3], ['uv', A.u, 2], ['color', A.c, 3], ['aE', A.e, 3], ['aV', A.v, 4]]) G0.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
   const mat = SM(`attribute vec3 color,aE;attribute vec4 aV;varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform float uOz,uOd,uOe;
 void main(){vec3 q=position,n=normal;if(aV.w>-.5){float zc=uOz+aV.y,look=atan(.3-aV.x,-zc),a=aV.z;a=mix(a,look,aV.w>.5?1.:uOd*smoothstep(2.,4.5,zc));a+=.035*sin(uTime*1.3+aV.y)*(1.-uOd);float c=cos(a),s=sin(a);q.xz=vec2(c*q.x+s*q.z,c*q.z-s*q.x)+aV.xy;n.xz=vec2(c*n.x+s*n.z,c*n.z-s*n.x);if(aV.w>.5&&(aV.w>3.5?uOe*step(12.,zc):aV.w>2.5?uOd*step(11.,zc):aV.w>1.5?uOe:uOd)<.5)q.y-=900.;}
  L=q;q.z+=uOz;N_=n;col=color;uv_=uv;E=aE;PQ=q;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
-`varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform sampler2D map,con,soil,leaf;uniform float uEm,uTv;uniform vec3 uB0[${NB}],uB1[${NB}];uniform vec4 uLt[${NL}];uniform vec3 uLc[${NL}];
+`varying vec3 P,PQ,L,N_,col,E;varying vec2 uv_;uniform sampler2D map,con,soil,leaf;uniform float uEm,uTv,uWorn;uniform vec3 uB0[${NB}],uB1[${NB}];uniform vec4 uLt[${NL}];uniform vec3 uLc[${NL}];
 float fd(float f){return 1.-smoothstep(.22,.75,f);}
 /* what the buildings do to the sun, and to the ground at their feet */
 float shad(vec3 o){vec3 iv=1./uSunD;float s=1.;for(int i=0;i<${NB};i++){vec3 a=(uB0[i]-o)*iv,b=(uB1[i]-o)*iv;vec3 m=min(a,b),M=max(a,b);float t0=max(max(m.x,m.y),m.z),t1=min(min(M.x,M.y),M.z);if(t1>max(t0,.35))s=min(s,1.-clamp((t1-max(t0,0.))*.9,0.,1.));}return s;}
 float occ(vec3 o){float s=1.;for(int i=0;i<${NB};i++){vec2 d=max(max(uB0[i].xz-o.xz,o.xz-uB1[i].xz),0.);s*=1.-.62*exp(-length(d)*1.15)*step(uB0[i].y-.4,o.y);}return s;}
-vec3 bump(vec3 N,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*N-g);}
+${WORN}vec3 bump(vec3 N,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float dt=dot(dx,r1);vec3 g=sign(dt)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(dt)*N-g);}
 vec3 stone(vec2 q,out float edge){vec2 i=floor(q),f=fract(q);float a=8.,b=8.;vec2 id=i;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=vec2(hs(i+g),hs(i+g+37.))*.72+.14;float d=length((g+o-f)*vec2(1.,1.15));if(d<a){b=a;a=d;id=i+g;}else b=min(b,d);}edge=b-a;return vec3(hs(id),hs(id+11.),a);}
 void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 gN=N;vec2 u=uv_,w=fwidth(u);float ty=floor(E.y+.5),sd=E.z,h=0.,gl=0.,f0=.03,ao=1.,alpha=1.,wrap=.1,tr=0.,refl=0.;vec3 a=col,emi=vec3(0.);
  vec3 c1=texture2D(con,u*.45+sd*.13).rgb,c2=texture2D(con,u*.09+sd*.31+.2).rgb,s1=texture2D(soil,u*.42).rgb;float dust=c2.r,df=length(P-uCam);
@@ -4391,6 +4412,7 @@ void main(){vec3 N=normalize(N_),V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 gN
  else if(ty==17.){float k=u.x/.21,i=floor(k),f=fract(k),F=fd(w.x/.07);float ht=.50+.45*hs(vec2(i,sd*7.+floor(L.x/.31)));float cw=.36+.10*hs(vec2(i,9.));float sp=abs(f-.5)/(cw*(.62+.5*u.y));float bl=ns(vec2(u.x*150.,i));float on=step(sp,1.)*step(u.y,ht*(1.-.45*sp*sp)*(.72+.4*bl))*step(.30-.28*(1.-u.y),bl);float av=.72*step(u.y,.62)*(1.-u.y*.6);alpha=mix(av,on,F);a*=(.35+.9*bl)*(.45+.85*u.y);a=mix(a,vec3(.13,.14,.05),.35*step(.6,hs(vec2(i,4.))));wrap=.5;tr=.2;N=normalize(N*.5+vec3(0,1,0));alpha*=1.-smoothstep(45.,75.,df);}
  else if(ty==20.){float b=texture2D(con,vec2(u.x*2.2,u.y*.5)).r;a*=.4+1.2*b;h=.012*b;}
  else if(ty==0.){a*=.6+.6*c1.r;}
+ if(uWorn>0.)a=worn(a,ty,u,L,gN.y,uWorn,dust,c1,s1,gl,h);
  if(alpha<.05)discard;
  N=bump(N,h*(1.-smoothstep(25.,90.,df)));
  float up=smoothstep(.5,.95,gN.y);a*=1.-.32*uWet*(ty==7.||ty==14.?0.:1.);gl=max(gl,uWet*.35*up*step(ty,10.5));
