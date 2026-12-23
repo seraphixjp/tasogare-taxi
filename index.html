@@ -348,7 +348,7 @@ float groundY(float x,float w){float y=groundB(x,w);if(uZn.z<.5||(x>=-3.3&&x<=5.
  dd=max(dd,.3);
 #endif
  float yr=kdR(t)*(1.-smoothstep(4.,36.,abs(k.y+t*t/170.)-4.2));return mix(y,yr+(dd>0.?prof(dd,uZr)+smoothstep(3.,16.,dd)*.7*sin(k.y*.13+x*.2):0.),z);}
- float q=prof(t,x<0.?uZl:uZr)+(x<0.&&uZl.z<-1.&&uZl.w<1.?vdrop(t-uZl.x):0.)+smoothstep(3.,16.,t)*.7*sin(w*.13+x*.2)*step(.01,abs(x<0.?uZl.z:uZr.z));return mix(y,q,z);}
+ float q=prof(t,x<0.?uZl:uZr)+(x<0.&&uZl.z<-1.&&uZl.w<1.?vdrop(t-uZl.x):0.)+smoothstep(3.,16.,t)*.7*sin(w*.13+x*.2)*step(.01,abs(x<0.?uZl.z:uZr.z));if(x<0.&&uKd.y>.5)q=mix(q,y,smoothstep(50.,110.,t));/* 旧道口の左の山は尾根。奥は谷へ下る */return mix(y,q,z);}
 /* v1.9 how much of the low sun reaches a point (q unbent, z on the road). gnd: a point on the ground; self: a house, which its own shadow must not cover */
 /* noise with nothing in it finer than a dot of the screen. f: how many of its cells one dot covers */
 float nb(vec2 q,float f){return f>1.4?.5:mix(ns(q),.5,smoothstep(.45,1.4,f));}
@@ -2489,9 +2489,29 @@ vec3 shade(vec3 a,vec3 N){vec3 amb=mix(uGnd,uAmb,N.y*.5+.5);vec3 Lh=normalize(ve
   const byStop = (x, z) => x < -2.35 && x > -5.2 && z > 16 && z < 31 || x < -3 && x > -7 && z > 9.5 && z < 27;
   for (let i = 0; i < 620; i++) { const x = -rr(2.45, 4.4), z = rr(Z0, Z1); if (!byStop(x, z)) put(i % 4 ? A : B, i % 4 ? 'g' + Math.floor(rnd() * 6) : pk('w0', 'w1', 'f0', 'f1'), x, z, rr(.5, 1.15), -.04, 1.5); }
   for (let i = 0; i < 300; i++) { const x = -3.6 - rnd() ** 1.4 * 11, z = rr(Z0, Z1); if (!byStop(x, z)) put(i % 3 ? A : B, i % 3 ? 'b' + Math.floor(rnd() * 6) : pk('h0', 'h1', 'h2', 'h3'), x, z, rr(.6, 1.25), -100.15, 1); }
-  const crd = [cards(A, true), cards(B, true)]; for (const m of crd) { S.add(m); Object.defineProperty(m, 'visible', {get: () => g.visible, set() {}}); } seed = seed0;
+  /* 左の山の木と、区切りの前後の道ばた。山は区切りの外まで続くので、端は道から離れるほど遠くまで植える。z は交差点から、手前が＋ */
+  const A2 = [], B2 = []; { const s1 = seed; seed = 461223;
+    const zf = t => KJ + 17 + .5 * t, zb = t => KJ - KLEN - 17 - .42 * t, one = (k, x, z, wd, sw = 1.1, sh = .45) => { const c = CELL[k]; (c[5] ? B2 : A2).push([k, x, z - KJ, wd / c[4], -100 - .07 * wd, sw, sh]); };
+    const low = ['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'w0', 'w1', 'g0', 'g3', 'g5'], tall = ['b0', 'b2', 'b4', 'b1', 'b3', 'b5', 'h0', 'h1', 'h2', 'h3', 'h2', 'h3'], fir = ['t0', 't1', 't0', 't1', 't2', 't3', 't4', 't0', 't1', 'n3', 'n4', 't2'];
+    const tree = (x, z, s) => { const k = pk(...fir), c = CELL[k]; (c[5] ? B2 : A2).push([k, x, z - KJ, s, -100.55, .5, .5]); };
+    /* one tree to a square of the slope, somewhere inside it: no two in one place, and no bare patches */
+    const wood = (sx, x0, x1, za, zz, dx, dz, s0, s1_) => { for (let x = x0; x < x1; x += dx) for (let z = za(x); z < zz(x); z += dz) { const X = x + rnd() * dx, Z = z + rnd() * dz; tree(sx * X, Z, rr(s0, s1_)); } };
+    const row = (x, dx, st, a, b, K, za, zz) => { for (let z = za + rnd() * st; z < zz; z += st * (.7 + .6 * rnd())) one(K[Math.floor(rnd() * K.length)], x + (rnd() - .5) * dx, z, rr(a, b)); };
+    /* the hill: inside the set piece the trees that are there already stay, these fill in behind them */
+    wood(-1, 21, 80, () => Z0, () => Z1, 7.4, 7.4, .85, 1.25);
+    wood(-1, 9, 21, () => Z1, () => KJ + 18, 5, 5.5, .75, 1.1); wood(-1, 9, 21, () => KJ - KLEN - 18, () => Z0, 5, 5.5, .75, 1.1);
+    wood(-1, 21, 80, () => Z1, t => zf(t), 6.6, 6.2, .8, 1.25); wood(-1, 21, 80, t => zb(t), () => Z0, 7.4, 7.4, .8, 1.2);
+    for (const [x, dx, st, a, b] of [[10.5, 1.8, 1.6, 2.1, 3.1], [13, 2.2, 2.0, 2.3, 3.4], [16, 2.6, 2.2, 2.5, 3.7], [19.5, 3, 2.6, 2.7, 4.0]]) row(-x, dx, st, a, b, tall, Z0, Z1);
+    for (const [x, dx, st, a, b] of [[24, 4, 2.7, 3.0, 4.6], [29, 5, 3.0, 3.3, 5.0], [35, 6, 3.4, 3.6, 5.4], [42, 7, 3.9, 4.0, 5.8], [50, 8, 4.4, 4.4, 6.2], [60, 9, 5.2, 4.6, 6.6], [71, 10, 6.4, 5, 7]]) row(-x, dx, st, a, b, tall, zb(x), zf(x));
+    /* the two ends: what grows along the ordinary road, up to where that begins again */
+    for (const [za, zz] of [[Z1, KJ + 18.5], [KJ - KLEN - 18.5, Z0]]) {
+      for (const [x, dx, st, a, b, K] of [[2.55, .2, .5, .4, .75, low], [2.95, .3, .5, .6, 1, low], [3.35, .3, .6, .8, 1.35, low], [3.9, .5, .85, 1.3, 2, tall], [4.4, .6, .8, 1, 1.6, low], [5.2, .8, 1.1, 1.5, 2.3, tall], [6.4, 1, 1.3, 1.7, 2.6, tall], [7.9, 1.4, 1.5, 1.9, 2.9, tall], [9.8, 1.8, 1.8, 2.2, 3.2, tall], [12.5, 2.4, 2, 2.4, 3.4, tall], [16, 3, 2.3, 2.5, 3.7, tall], [20, 3, 2.6, 2.7, 4, tall]]) row(-x, dx, st, a, b, K, za, zz);
+      for (const [x, dx, st, a, b, K] of [[5.41, .07, .34, .28, .55, ['w0', 'w1', 'g2', 'g4']], [5.48, .12, .42, .6, 1.1, low], [5.62, .2, .85, 1.2, 1.9, tall], [5.95, .4, .5, 1, 1.7, low], [6.25, .5, .85, 1.5, 2.3, tall], [6.7, .6, .85, 1.5, 2.3, tall], [7, .7, .7, 1, 1.7, low], [7.8, .8, 1.15, 1.6, 2.5, tall], [8.6, .9, 1, 1.1, 1.8, low], [9.7, 1.1, 1.3, 1.8, 2.8, tall], [11.3, 1.4, 1.5, 2, 3, tall], [13.3, 1.8, 1.8, 2.2, 3.2, tall], [15.8, 2.2, 2.1, 2.4, 3.5, tall], [19, 3, 2.6, 2.6, 3.8, tall], [24.5, 5, 2.8, 3, 4.4, tall], [31, 7, 3.6, 3.6, 5.2, tall], [40, 9, 5, 4.4, 6.2, tall]]) row(x, dx, st, a, b, K, za, zz);
+      wood(1, 9, 62, () => za, () => zz, 6, 5.6, .8, 1.25); }
+    for (const L of [A2, B2]) L.sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])); seed = s1; }
+  const crd = [cards(A, true), cards(B, true)]; { const s1 = seed; crd.push(cards(A2, true), cards(B2, true)); seed = s1; } for (const m of crd) { S.add(m); Object.defineProperty(m, 'visible', {get: () => g.visible, set() {}}); } seed = seed0;
   let tm = 0;
-  return {len: KLEN, edge: 22, left: [6.5, 0, 34, .62], right: [.35, 1.6, 46, .74], clear: [90, 90], hide: {rail: 0, poles: 0}, nosign: 1, group: g, tris: (A.length + B.length) * 2,
+  return {len: KLEN, edge: 22, left: [6.5, 0, 34, .62], right: [.35, 1.6, 46, .74], clear: [90, 90], hide: {rail: 0, poles: 0}, nosign: 1, group: g, tris: (A.length + B.length + A2.length + B2.length) * 2,
     step(z, dt) { tm += dt; U.uKd.value.set(z - KJ, 1); for (const m of crd) m.material.uniforms.uObj.value.z = z; const b = tm % 1.2 < .6 ? 1 : 0; em.y.value = b * 2.6; em.r.value = (1 - b) * 2; lit.value.set(b, b * .55, 0); }}; };
 const zoneInit = () => { for (const k in SCN) { const d = zoneDefs[k] = SCN[k](); d.group.visible = false; S.add(d.group); } };
 const zoneOff = () => { U.uKd.value.y = 0; for (const m of movers) if (m.o !== stop) m.o.visible = true; U.uRoof.value.z = 0; zone.cover = 0; if (zone.def) zone.def.group.visible = false; zone.def = null; zone.name = ''; U.uZn.value.z = 0; U.uZe.value = U.uZc.value = 0; U.uZp.value.w = 0; U.uZh.value.set(0, 0, 0, 0); };
@@ -6515,7 +6535,7 @@ const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) =>
     if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
     if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
     if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); B.append(mk('p', 'sp', 'コントローラーでは、Yでミラー、Xで話しかける、LTで途中で降ろす、RBで無線、LBでラジオ、Viewで日報、Menuで設定、右スティックの押し込みで前を向きます。十字キーで選び、Aで決めて、Bで戻ります。')); continue; }
-    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.15版')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.16版')); continue; }
     const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
     const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
     if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
