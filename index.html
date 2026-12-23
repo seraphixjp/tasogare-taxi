@@ -311,7 +311,7 @@ const U = {
   uTop: {value: new THREE.Color()}, uBot: {value: new THREE.Color()}, uGlow: {value: new THREE.Color()}, uCov: {value: 0}, uSunD: {value: new THREE.Vector3(-.49, .2, -.85).normalize()},
   uAmb: {value: new THREE.Color()}, uGnd: {value: new THREE.Color()}, uSunC: {value: new THREE.Color()}, uHead: {value: new THREE.Color()}, uLampC: {value: new THREE.Color(.62, 1, .86)},
   uLamp: {value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0))}, uOnc: {value: new THREE.Vector4(2.9, .68, -400, 0)}, uVend: {value: new THREE.Vector4(0, 0, 0, 0)}, uVendC: {value: new THREE.Color(.85, .94, 1)},
-  uFog: {value: .004}, uCam: {value: new THREE.Vector3()}, sky0: {value: null}, sky1: {value: null}, uTail: {value: 0},
+  uFog: {value: .004}, uHz: {value: 0}, uCam: {value: new THREE.Vector3()}, sky0: {value: null}, sky1: {value: null}, uTail: {value: 0},
   /* the scenery zone now on the road: entry z, exit z, on, edge length / ground left, right / clearing left, right, hide rail, hide poles / lamp x, y, period, power */
   uZn: {value: new THREE.Vector4(0, 0, 0, 1)}, uZl: {value: new THREE.Vector4()}, uZr: {value: new THREE.Vector4()}, uZh: {value: new THREE.Vector4()}, uZp: {value: new THREE.Vector4(0, 5, 16, 0)}, uZpc: {value: new THREE.Color(1, .55, .2)}, uZe: {value: 0}, uZc: {value: 0}, uRoof: {value: new THREE.Vector3()}, uLand: {value: 0}, uOld: {value: 0}, /* v2.3 uOld: 1 on the old road */ uDry: {value: 0}, uKd: {value: new THREE.Vector2()}, /* v2.6 a flash of lightning */ uBolt: {value: 0}, /* one lamp of the tunnel, and how much of it is left */ uKl: {value: new THREE.Vector3(-99, 1, 1)},
   /* v1.9 the evening shadows of trees and houses (see roadside.js) */
@@ -320,7 +320,7 @@ const U = {
 const COMMON = `
 precision highp float;uniform vec3 uRoof;
 uniform float uDist,uBend,uHill,uTime,uWet,uN,uCov,uFog,uStopZ,uTail;uniform vec2 uStopR;uniform vec2 uStopD;
-uniform vec3 uTop,uBot,uGlow,uSunD,uAmb,uGnd,uSunC,uHead,uLampC,uCam;
+uniform vec3 uTop,uBot,uGlow,uSunD,uAmb,uGnd,uSunC,uHead,uLampC,uCam;uniform float uHz;
 uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld,uBolt;uniform vec3 uKl;uniform sampler2D uShT;uniform float uHv[10];
 uniform sampler2D sky0,sky1;
 #define TAU 6.2831853
@@ -384,11 +384,11 @@ if(kOn.x>0.)return 1.-.94*kOn.x*kWide(kaS(q),0.,.004,.0062);
 return 1.;}
 /* low beams with a cut-off that rises to the left (left-hand traffic) */
 float headAt0(vec3 P){float s=0.;for(int i=0;i<2;i++){vec3 d=P-vec3(i==0?-.62:.62,.66,-2.35);float r2=dot(d,d);if(d.z>-.2)continue;float iz=1./-d.z,ax=d.x*iz,ay=d.y*iz;
- float h=exp(-ax*ax*7.)*.80+exp(-ax*ax*.9)*.34;float c=-.012+max(0.,-ax-.02)*.2;
- float v=smoothstep(c+.022,c-.02,ay)*exp(min((ay-c)*5.,20.))+.055*exp(-ay*ay*5.);s+=h*v/(r2+42.);}return s;}
+ float h=exp(-ax*ax*7.)*(.80+.10*uHz)+exp(-ax*ax*.9)*(.34-.13*uHz);float c=-.012+max(0.,-ax-.02)*.2;
+ float v=smoothstep(c+.022,c-.02,ay)*exp(min((ay-c)*5.,20.))+.055*exp(-ay*ay*5.);s+=h*v/(r2+42.)*exp(-uHz*.007*sqrt(r2));}return s;}
 float headAt(vec3 P){float s=0.;for(int i=0;i<2;i++){vec3 d=P-vec3(i==0?-.62:.62,.66,-2.35);float r2=dot(d,d);if(d.z>-.2)continue;float iz=1./-d.z,ax=d.x*iz,ay=d.y*iz;
- float h=exp(-ax*ax*7.)*.80+exp(-ax*ax*.9)*.34;float c=-.012+max(0.,-ax-.02)*.2;
- float v=smoothstep(c+.022,c-.02,ay)*exp(min((ay-c)*5.,20.))+.055*exp(-ay*ay*5.);float a_=h*v/(r2+42.);
+ float h=exp(-ax*ax*7.)*(.80+.10*uHz)+exp(-ax*ax*.9)*(.34-.13*uHz);float c=-.012+max(0.,-ax-.02)*.2;
+ float v=smoothstep(c+.022,c-.02,ay)*exp(min((ay-c)*5.,20.))+.055*exp(-ay*ay*5.);float a_=h*v/(r2+42.)*exp(-uHz*.007*sqrt(r2));
 #ifdef KFR
 if(kOn.y>0.)a_*=1.-.96*kOn.y*kWide(kaL(P,float(i)),float(i)+1.,.005,.0035);
 #endif
@@ -407,7 +407,7 @@ vec3 fogged(vec3 c,vec3 P){
 #endif
  vec3 v=P-uCam;float d=length(v);v/=d;float f=1.-exp(-pow(d*uFog,1.25));vec3 fc=skyFog(vec3(v.x,.035,v.z))*.72*(1.-.985*uZc);
  float g=0.;for(int i=0;i<4;i++){vec3 L=uLamp[i].xyz-uCam;float t=clamp(dot(L,v),0.,d);vec3 e=uLamp[i].xyz-(uCam+v*t);g+=uLamp[i].w/(dot(e,e)+.6);}
- c=mix(c,fc,f);return c+uLampC*g*.0030*(1.+2.5*uWet);}
+ c=mix(c,fc,f);return c+uLampC*g*(.0030+.0010*uHz)*(1.+2.5*uWet);}
 /* diffuse light from the near sources, N may be zero-length for foliage */
 vec3 pointL(vec3 P,vec3 N,float wrap){vec3 s=vec3(0.);float op=1.;
  if(uZp.w>0.&&uZn.z>.5){op=opn(P);float i0=(uZn.x-P.z)/uZp.z;if(i0>-1.2&&P.z>uZn.y-uZp.z*1.2){for(int k=-1;k<=1;k++){float i=floor(i0)+float(k);float lz=uZn.x-(i+.5)*uZp.z;if(lz>uZn.x||lz<uZn.y)continue;float q=fract(sin(i*91.7)*437.5);float on=step(uZl.w*0.+.06,q)*(abs(i-uKl.x)<.5?uKl.y:uKl.z);vec3 L=vec3(uZp.x,uZp.y,lz)-P;float r2=dot(L,L);s+=uZpc*uZp.w*on*max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap))/(r2+.6);}}}
@@ -4877,7 +4877,7 @@ const cardLoad = () => { for (let i = 1; i < 5; i++) if (!cardT[i]) { const im =
 const cardSet = n => { if (!papT || n === papN || !papT.image) return; if (n && !(cardT[n] && cardT[n].complete && cardT[n].naturalWidth)) return; papN = n; papO.then(im => { if (n !== papN) return; const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 2048, 1024); if (n) g.drawImage(cardT[n], 1280, 0, 768, 512); papT.image = c; papT.needsUpdate = true; }); };
 
 const pC = pass(SUMU + SUMF(META.pano, 'p') + SUMF(META.pano, 's') + PALE + `
-uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec4 uAtkQ,uAtkC;uniform float uAtkF;uniform vec2 uTan;uniform sampler2D tHand;uniform vec4 uHp;uniform float uAtkO;uniform float uSpd,uHaze,uDoor,uRad;uniform vec2 uNdl;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe;varying vec2 vUv;
+uniform sampler2D tO,tM,tLive,tAtk,tClk,tPap,tFM;uniform mat4 uMP;uniform float uPap;uniform mat3 uBas,uAtkB;uniform vec3 uAtk;uniform vec4 uAtkQ,uAtkC;uniform float uAtkF;uniform vec2 uTan;uniform sampler2D tHand;uniform vec4 uHp;uniform float uAtkO;uniform float uSpd,uHaze,uDoor,uRad;uniform vec2 uNdl;uniform float uPale,uStk,uCold,uBrt,uHand,uGone,uDirt,uBelt,uPax,uRain,uTime,uLive,uMirB,uAsp,uWipe,uAir;varying vec2 vUv;
 float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 const vec3 EYE=vec3(.37,1.16,.06);
@@ -4933,6 +4933,7 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
   float t=dot(vec3(0.,1.20,-.66)-EYE,vec3(0.,.826,-.563))/dot(d,vec3(0.,.826,-.563));vec3 p=EYE+d*t-vec3(0.,1.20,-.66);vec2 g=vec2(p.x,dot(p,vec3(0.,.563,.826)));
   float n=ns(g*vec2(7.,9.))*.55+ns(g*vec2(19.,23.))*.28+ns(g*61.)*.17;float lv=-.44+uCold*(.12+.24*smoothstep(.20,.74,abs(g.x)));float k=smoothstep(lv+.10,lv-.08,g.y+(n-.5)*.16)*step(.0,t)*smoothstep(.86,.78,abs(g.x))*(.60+.40*n);
   vec3 bl=(texture2D(tO,ou+vec2(.012,.004)).rgb+texture2D(tO,ou-vec2(.011,.006)).rgb+texture2D(tO,ou+vec2(-.005,.016)).rgb)/3.;o=mix(o,bl*.55+amb*.34+cl*(w2.x+w2.y)*.25+cd*w1.z*.02,k*.62*min(1.,uCold*1.6));}
+ if(uAir>0.&&d.z<-.2&&c.a<.98){float a=d.x/-d.z,e=d.y/-d.z+.040;float b=exp(-a*a*3.2)*exp(-e*e*(e>0.?95.:60.));if(b>.004){vec2 w=vec2(a*3.2+uTime*.05,e*13.-uTime*.16);float n=ns(w)*.6+ns(w*2.3+vec2(uTime*.11,4.))*.4;o+=vec3(1.,.90,.70)*uAir*b*(.25+1.35*n*n);}}
  vec3 col=c.rgb+(1.-c.a)*o*.90;
  /* v1.9.8 the dashboard (and at night the lit meters) faintly mirrored in the windscreen */
  float gm=0.;if(d.z<0.&&c.a<.98){vec3 nw=vec3(0.,.826,-.563);vec3 r=reflect(d,nw);if(r.y<-.05){float raz=atan(r.x,-r.z),rel=asin(clamp(r.y,-1.,1.));vec2 ru=vec2(raz/6.2831853+.5,((rel/3.14159265+.5)*3072.-200.)/2450.);ru.y=clamp(ru.y,.001,.999);
@@ -4958,14 +4959,14 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
    float k=smoothstep(.22,.86,f)*.80+pow(th,2.)*.10*smoothstep(.30,.62,f);k*=exp(-rr*1.7)*smoothstep(0.,.26,q1)*pow(1.-q1,1.35)*uBrt;
    vec3 li=amb*.80+cs*w1.x*.07+cl*(w2.x+w2.y+w2.z)*.62+cd*w1.z*.040;k=min(k*.72,1.);col=col*(1.-.30*k)+li*k*1.15;}}}
  if(uAtk.z>0.){vec3 l=d*uAtkB;if(l.z<0.){vec2 a=l.xy/(-l.z*uAtk.x*vec2(1.5,1.));vec2 e2=smoothstep(vec2(1.),vec2(.90,.93),abs(a));if(abs(a.x)<1.&&abs(a.y)<1.){vec2 u=(a*.5+.5-uAtkC.xy)/uAtkC.zw;float w=uAtkQ.w;vec4 t=mix(acell(u-w*afl(u,2.*uAtkF),uAtkQ.z),acell(u-(1.-w)*afl(u,2.*uAtkF+1.),uAtkQ.z+1.),w)*e2.x*e2.y*uAtk.z;t*=mix(1.,1.-c.a,uAtkO);vec3 q=t.rgb/max(t.a,.004);vec3 aq=pow(q,vec3(2.2))*uAtk.y;/* v1.9.9 the skin is bloodless in the picture; the eye sees it a little lighter than the cloth */{float l=dot(aq,vec3(.34,.52,.14));aq=mix(aq,l*vec3(1.16,1.02,.84),.55);}aq/=1.+1.6*max(aq.r,max(aq.g,aq.b));col=col*(1.-t.a)+aq*t.a;}}}
- gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uHp: {value: new THREE.Vector4()}, uAtkO: {value: 0}, uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
+ gl_FragColor=vec4(max(col,0.),c.a<.98?c.a-1.:0.);}`, Object.assign({uAir: {value: 0}, uHp: {value: new THREE.Vector4()}, uAtkO: {value: 0}, uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
-const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes,uYo;uniform vec3 uSunS,uPt;varying vec2 vUv;
+const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes,uYo;uniform vec3 uSunS,uPt;uniform vec4 uPT;uniform vec3 uPl;varying vec2 vUv;
 float vh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233))+uTime)*43758.5453);}
 vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
-void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=uPer<0.?0.:c4.a;
+void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gl=max(0.,-c4.a),gm=(uBas*vec3((vUv*2.-1.)*uTan,-1.)).z<0.?abs(c4.a):max(0.,c4.a);
  /* v1.9.8 a little colour fringing toward the edges, as through any lens */
  {vec2 co=p*dot(p,p)*.0065;c.r=texture2D(t,vUv-co).r;c.b=texture2D(t,vUv+co).b;}
  if(uPer>0.){/* degrees away from where he is looking; the field is a little wider than it is high */
@@ -4983,8 +4984,15 @@ void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=uPer<0
   c*=uExp;float v=dot(p,p);c*=1.-.75*v;if(uPt.z>0.){vec2 q=(vUv-uPt.xy)*vec2(uRes.x/uRes.y,1.);c*=mix(1.,.22+.78*exp(-dot(q,q)*4.5),uPt.z);}
  /* v2.6 the dark that closes in from the edges while the radio calls */
  if(uYo.x>.001){float d=length(p)*1.42+(vn(p*5.+vec2(uYo.y*.21,-uYo.y*.13))-.5)*.20+(vn(p*13.-uYo.y*.31)-.5)*.07;float r=mix(1.28,.16,uYo.x);c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722)))*vec3(.96,1.,1.03),smoothstep(0.,.62,uYo.x)*.94);c*=(1.-smoothstep(r-.52,r,d))*(1.-.30*uYo.x);}
+ if(uPT.x>0.){vec3 vd=normalize(uBas*vec3((vUv*2.-1.)*uTan,-1.));vec2 ma=abs(degrees(vec2(atan(-vd.x,-vd.z),asin(vd.y))-uMirA))/vec2(13.,4.4);ma*=ma;ma*=ma;float mk=1.-smoothstep(.7,1.5,ma.x+ma.y);
+  float l=dot(c,vec3(.2126,.7152,.0722)),m=max(c.r,max(c.g,c.b)),rd=smoothstep(.30,.75,(c.r-max(c.g,c.b))/max(m,1e-4));
+  /* green and blue wither, red stays; in the mirror the colour of a face still counts */vec3 q=mix(vec3(l),c,mix(mix(mix(.52,.34,smoothstep(.02,.30,(c.g-c.r)/max(m,1e-4))),.96,rd),.80,mk*.85));
+  /* old lamp light: yellow where it falls, brown where it does not */q*=mix(vec3(1.02,.98,.80),mix(vec3(1.12,.96,.68),vec3(1.),rd),smoothstep(.004,.22,l));
+  /* what a lamp falls on hard keeps its own colour: only the half light withers */q=mix(q,c,uPl.z*smoothstep(uPl.x,uPl.y,l));
+  /* the dark is not black: things are there, only just */q*=1.+uPT.y*exp(-l*30.);q*=1.-.85*dot(p,p)*(1.-uPT.w);c=mix(c,q,uPT.x);}
  float l=dot(c,vec3(.2126,.7152,.0722));float sh=exp(-l*7.);c=mix(c,vec3(l),.10);c*=mix(vec3(1.),mix(vec3(1.02,.99,.98),vec3(.86,1.02,1.08),uNight),sh*.8);
- c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPt: {value: new THREE.Vector3()}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uYo: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
+ c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);/* a trace everywhere, less than one step of the screen, so that the dark does not fall into bands */c+=(hs(vUv*uRes+3.)-.5)*.0036;
+ /* grain only on what is seen through the glass: the inside of the car stays clean */gl=smoothstep(.15,.75,gl);if(gl>0.){if(uPT.x>0.)g=g*.62+(hs(floor(vUv*uRes/2.4)+7.)-.5)*.55;c+=gl*uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight)*uPT.z*mix(1.,smoothstep(-.02,.10,c.g)*.75+.25,uPT.x);}gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPt: {value: new THREE.Vector3()}, /* how much of the night's own colour, how far the dark comes up, grain, how far the eye has opened */ uPl: {value: new THREE.Vector3(.022, .115, 1)}, uPT: {value: new THREE.Vector4(0, 0, 1, 0)}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uYo: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
 let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
@@ -6339,7 +6347,7 @@ const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) =>
     if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
     if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
     if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); B.append(mk('p', 'sp', 'コントローラーでは、Yでミラー、Xで話しかける、LTで途中で降ろす、RBで無線、LBでラジオ、Viewで日報、Menuで設定、右スティックの押し込みで前を向きます。十字キーで選び、Aで決めて、Bで戻ります。')); continue; }
-    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.11版')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.12版')); continue; }
     const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
     const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
     if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
@@ -7079,6 +7087,28 @@ const mirSeq = (d, dt, vis) => {
   /* and the same one when you look over your shoulder; changed only while you are not looking */
   if (G.on && G.kaii && Math.abs(st.yaw) < .75) { const v = p >= 4.5 ? '4' : p >= .9 ? '3' : ''; if (v && (G.seatV || '') < v) seatPut(v); }
   return true; };
+/* ---------- the air of the night (render/pt41/kuuki.js). After dark the picture is not black and bright any more: dim, stained and grainy, with one weak light and what it does not reach.
+   Green and blue wither, red stays. The eye gets used to the dark: what is in the back seat comes up out of the grain only after a moment. The head is never quite still.
+   Under all of it a note that is more felt than heard; it swells while something is about to come, and when every sound stops, it stops too ---------- */
+const KUU = {k: 0, a: 0, h: 0, r: .3, b: 0, t: 0, lift: 0, S: null}, KUV = {sat: 1, lit: 1, /* what is lit hard keeps its colour */ lift: 1.45, haze: 1, road: .3, /* the ordinary road: this much of the haze */ sway: 1, snd: 1};
+/* how much of it: none by day, less while one of them stands in its own hard light or is upon him (those pictures have their own light) */
+const kuStep = dt => { KUU.t += dt; const m = document.body.dataset.mode, on = G.on && !G.end && m !== 'title', n = sst(nf, .35, .85), to = on ? n * (1 - .75 * KG.ka) * (G.atk || G.cut ? .25 : 1) : 0;
+  KUU.k += (to - KUU.k) * Math.min(1, dt * (G.atk || G.cut ? 14 : to < KUU.k ? 4 : 1.6)); if (KUU.k < .002) KUU.k = 0;
+  /* he looks into the dark: over his shoulder, into the mirror, along a road without lamps */
+  const bk = sst(Math.abs(st.yaw), .8, 1.5), lit = Math.min(1, W.dome.value * 6), w = on && !G.atk && !G.cut ? n * (1 - lit) * Math.max(bk, st.mirror ? .45 : 0, G.old ? .22 : 0) : 0; KUU.a += (w - KUU.a) * Math.min(1, dt * (w > KUU.a ? .8 : 3.5));
+  /* the air clears where somebody stands: nothing may hang between him and the black of that shadow */
+  const cl = SCR.fig || KG.f || G.farP && G.farP.z <= 0 || BK.hp || BK.bl || SCR.hl > 0 || KW.dark > 0 || G.atk || G.cut ? 0 : G.on && ghost.visible && stop.position.z > -110 && stop.position.z < 6 ? .2 : 1; KUU.h += (cl - KUU.h) * Math.min(1, dt * (cl < KUU.h ? 3.2 : .5));
+  /* the ordinary road is nearly clear; the old one and the tunnel hold the air */ KUU.r += ((G.old ? 1 : KUV.road + (1 - KUV.road) * U.uZc.value) - KUU.r) * Math.min(1, dt * .9);
+  pF.u.uPl.value.z = KUV.lit; U.uHz.value = KUU.k; pC.u.uAir.value = KUU.k * KUU.h * KUU.r * KUV.haze * .034 * U.uHead.value.r / 640; /* in its hard light the black stays black */ pF.u.uPT.value.set(KUU.k * KUV.sat, KUV.lift * (.45 + .55 * Math.max(KUU.r, KUU.a)) * (1 - Math.min(1, 4 * KG.ka)), 1 + .7 * KUU.k * (1 - .6 * KG.ka) + 1.1 * KUU.a, KUU.a); kuSnd(dt); };
+/* breath and pulse move the head; more of it the worse the night gets */
+const kuSway = () => { const k = SHK[SET.shk] * KUV.sway * KUU.k * (st.mirror || GL.s ? .35 : 1) * (SET.calm ? .5 : 1) * (1 + 1.2 * Math.max(KK.q, G.kaii && !G.roam ? Math.min(1, G.dread) : 0)), t = KUU.t; return [k * (.0026 * Math.sin(t * 1.55) + .0012 * Math.sin(t * .71 + 1)), k * (.0030 * Math.sin(t * .53) + .0016 * Math.sin(t * 1.13 + 2)), k * (.0034 * Math.sin(t * .77 + .6) + .0010 * Math.sin(t * 1.55 + .4))]; };
+const kuSnd = dt => { if (!A) return; let s = KUU.S; if (!s) { if (!KUU.k) return; const c = A.ctx, o = c.createGain(), lp = c.createBiquadFilter(), ws = c.createWaveShaper(), cv = new Float32Array(513); for (let i = 0; i < 513; i++) cv[i] = Math.tanh((i / 256 - 1) * 2.4); ws.curve = cv; lp.type = 'lowpass'; lp.frequency.value = 210; o.gain.value = 0; ws.connect(lp).connect(o).connect(A.fearM);
+    /* two notes that do not agree, and the partials a small speaker can give */
+    for (const [f, g] of [[41.2, .50], [43.0, .42], [61.9, .16], [87.3, .13], [130.4, .08]]) { const q = c.createOscillator(), v = c.createGain(); q.type = 'sine'; q.frequency.value = f; v.gain.value = g; q.connect(v).connect(ws); q.start(); }
+    /* wind in a pipe somewhere: a thin band of noise that wanders */
+    const n = c.createBufferSource(), b = c.createBiquadFilter(), m = c.createGain(), l = c.createOscillator(), lg = c.createGain(); n.buffer = A.nb; n.loop = true; b.type = 'bandpass'; b.frequency.value = 196; b.Q.value = 14; l.frequency.value = .061; lg.gain.value = 34; l.connect(lg).connect(b.frequency); m.gain.value = 0; n.connect(b).connect(m).connect(A.fearM); n.start(); l.start(); s = KUU.S = {o, m}; }
+  const d = document.body.dataset.mode === 'ride' && G.on && !G.atk && !G.cut && !G.end && !G.over ? KUU.k * KUV.snd : 0, dr = G.kaii && !G.roam ? Math.min(1, G.dread) : 0, tn = U.uZc.value;
+  if ((KUU.sT = (KUU.sT || 0) - dt) > 0) return; KUU.sT = .1; set(s.o.gain, d * (.030 + .085 * KK.q + .050 * dr + (G.old ? .022 : 0) + .020 * tn), .8); set(s.m.gain, d * (.10 + .34 * tn + .36 * KK.q + (G.old ? .15 : 0)), 1.1); };
 const SHK = [0, .45, 1], aimNow = () => { cam.updateProjectionMatrix(); };
 const step = dt => {
   time += dt; U.uTime.value = time; if (G.on) rideStep(dt); else { titleSnd(dt); higStep(); if (G.demo) demoStep(dt); pC.u.uDirt.value = pC.u.uBelt.value = pM.u.uHand.value = 0; }
@@ -7118,7 +7148,7 @@ const step = dt => {
   glG.attributes.aI.needsUpdate = glG.attributes.aK.needsUpdate = true;
   /* eyes */
   glStep(dt);
-  st.yaw += (st.ty - st.yaw) * Math.min(1, dt * 6); st.pitch += (st.tp - st.pitch) * Math.min(1, dt * 6); { const k = (st.shake || 0) * SHK[SET.shk], q = time * 61; cam.rotation.set(st.pitch + k * (Math.sin(q) + Math.sin(q * 1.73 + 1)) * .5, st.yaw + k * (Math.sin(q * 1.31 + 2) + Math.sin(q * 2.07)) * .5, k * .8 * Math.sin(q * .91)); st.shake = Math.max(0, (st.shake || 0) * (1 - dt * 3.2)); }
+  st.yaw += (st.ty - st.yaw) * Math.min(1, dt * 6); st.pitch += (st.tp - st.pitch) * Math.min(1, dt * 6); { const k = (st.shake || 0) * SHK[SET.shk], q = time * 61; const sw = kuSway(); cam.rotation.set(st.pitch + sw[0] + k * (Math.sin(q) + Math.sin(q * 1.73 + 1)) * .5, st.yaw + sw[1] + k * (Math.sin(q * 1.31 + 2) + Math.sin(q * 2.07)) * .5, sw[2] + k * .8 * Math.sin(q * .91)); st.shake = Math.max(0, (st.shake || 0) * (1 - dt * 3.2)); }
   cam.fov += ((st.fovT ? st.fovT : st.mirror ? (cam.aspect < .8 ? 36 : 17) : st.baseFov) - cam.fov) * Math.min(1, dt * (st.fovT ? G.roam ? 1.8 : 12 : G.roam ? 2 : 4)); cam.updateProjectionMatrix();
   const mv = Math.min(1, v / 10) * SHK[SET.shk]; cam.position.set(EYE.x, EYE.y + (Math.sin(time * 31) * .0016 + Math.sin(time * 2.3) * .004 + Math.sin(time * 13.1) * .0014) * mv - .016 * DR.dip * Math.cos((1 - DR.dip) * 9), EYE.z);
   mcam.position.y = 1.33 + Math.sin(time * 29) * .0012 * mv;
@@ -7132,7 +7162,8 @@ const step = dt => {
   if (!G.atk) pC.u.uHand.value = pM.u.uHand.value; pC.u.uPale.value = pM.u.uPale.value; { const k = pM.u.uStk; if (k.value0 != null) { k.value = k.value0; k.value0 = null; } k.value += ((G.kaii && (G.stuck || mq.p > (NFK[st.kind] ? 4 : 2)) ? 1 : 0) - k.value) * Math.min(1, dt * .5); if (k.value < .002) k.value = 0; pC.u.uStk.value = k.value; if (NFK[st.kind] && pax.visible && mq.p > 0) { k.value0 = k.value; k.value = 0; pM.u.uPale.value *= 1 - c01((mq.p - 4) / 2); } } pC.u.uPax.value = (pax.visible || DR.on) && !pC.u.uGone.value ? 1 : 0; pC.u.uRain.value = w * (1 - inn) * (1 - (zone.cover || 0)) > .03 ? w * (1 - inn) * (1 - (zone.cover || 0)) : 0; pM.u.uWetG.value = w; pC.u.uMirB.value = mix(1.15, 2.5, n);
   { const m = document.body.dataset.mode, w = [0, .55, 1][SET.per] * (G.atk || m === 'title' || m === 'load' || m === 'end' ? 0 : m === 'watch' || m === 'check' ? 0 : 1); pF.u.uPer.value += (w - pF.u.uPer.value) * Math.min(1, dt * (G.atk ? 14 : 2.5)); }
   /* the eye adapts */
-  const want = (1 + .85 * (st.hlT || 0) * (1 - n)) * mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5); expo += (want - expo) * Math.min(1, dt * (want > expo ? .55 : 2.2)); /* v1.9.8 the eye opens up slowly in the dark of a tunnel, and is dazzled for a moment coming out */ pC.u.uSpd.value = Math.min(1.4, (st.v0 || 0) / 17); pC.u.uHaze.value = (1 - n) * (st.rain ? 0 : 1) * (1 - sst(st.t, 0, .30)); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
+  kuStep(dt);
+  const want = (1 + .85 * (st.hlT || 0) * (1 - n)) * mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5) * (1 + 1.5 * KUU.a); expo += (want - expo) * Math.min(1, dt * (want > expo ? .55 : 2.2)); /* v1.9.8 the eye opens up slowly in the dark of a tunnel, and is dazzled for a moment coming out */ pC.u.uSpd.value = Math.min(1.4, (st.v0 || 0) / 17); pC.u.uHaze.value = (1 - n) * (st.rain ? 0 : 1) * (1 - sst(st.t, 0, .30)); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
 };
 const clock = new THREE.Clock(); let fpsT = 0, fmT = 0, fmN = 0;
 /* ---------- オートプレイ（?auto=1）: 触らなくても、七日間を最後まで進める。記録は別の名前（tt-save-auto）に置く ---------- */
