@@ -309,7 +309,7 @@ const U = {
   uDist: {value: 0}, uBend: {value: 0}, uHill: {value: 0}, uTime: {value: 0}, uWet: {value: 0}, uN: {value: 0}, uStopZ: {value: -60}, uStopR: {value: new THREE.Vector2(8.5, 6.5)}, uStopD: {value: new THREE.Vector2(-9, 0)},
   kT: {value: null}, kC: {value: new THREE.Vector3()}, kSr: {value: new THREE.Vector3()}, kSu: {value: new THREE.Vector3()}, kSl: {value: new THREE.Vector3()}, kOn: {value: new THREE.Vector3()}, uKy: {value: new THREE.Vector4()}, uKr: {value: new THREE.Vector3(1, 0, 0)},
   uTop: {value: new THREE.Color()}, uBot: {value: new THREE.Color()}, uGlow: {value: new THREE.Color()}, uCov: {value: 0}, uSunD: {value: new THREE.Vector3(-.49, .2, -.85).normalize()},
-  uAmb: {value: new THREE.Color()}, uGnd: {value: new THREE.Color()}, uSunC: {value: new THREE.Color()}, uHead: {value: new THREE.Color()}, uPax: {value: new THREE.Vector4()}, uHS: {value: null}, uHPV: {value: new THREE.Matrix4()}, uHSo: {value: new THREE.Vector4()}, uDP: {value: 0}, uSS: {value: null}, uSPV: {value: new THREE.Matrix4()}, uSSo: {value: new THREE.Vector4()}, uShK: {value: 1}, uRf: {value: null}, uRfB: {value: new THREE.Vector4()}, uRfS: {value: new THREE.Vector4()}, uPaxC: {value: new THREE.Vector4()}, uPaxT: {value: null}, uLampC: {value: new THREE.Color(.62, 1, .86)},
+  uAmb: {value: new THREE.Color()}, uGnd: {value: new THREE.Color()}, uSunC: {value: new THREE.Color()}, uHead: {value: new THREE.Color()}, uPax: {value: new THREE.Vector4()}, uHS: {value: null}, uHPV: {value: new THREE.Matrix4()}, uHSo: {value: new THREE.Vector4()}, uDP: {value: 0}, uSS: {value: null}, uSPV: {value: new THREE.Matrix4()}, uSSo: {value: new THREE.Vector4()}, uShK: {value: 1}, uCz: {value: new THREE.Vector3()}, uRf: {value: null}, uRfB: {value: new THREE.Vector4()}, uRfS: {value: new THREE.Vector4()}, uPaxC: {value: new THREE.Vector4()}, uPaxT: {value: null}, uLampC: {value: new THREE.Color(.62, 1, .86)},
   uLamp: {value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0))}, uOnc: {value: new THREE.Vector4(2.9, .68, -400, 0)}, uVend: {value: new THREE.Vector4(0, 0, 0, 0)}, uVendC: {value: new THREE.Color(.85, .94, 1)},
   uFog: {value: .004}, uHz: {value: 0}, uCam: {value: new THREE.Vector3()}, sky0: {value: null}, sky1: {value: null}, uTail: {value: 0},
   /* the scenery zone now on the road: entry z, exit z, on, edge length / ground left, right / clearing left, right, hide rail, hide poles / lamp x, y, period, power */
@@ -318,7 +318,7 @@ const U = {
   uShT: {value: null}, uHv: {value: new Array(10).fill(0)}
 };
 const COMMON = `
-precision highp float;uniform vec3 uRoof;
+precision highp float;uniform vec3 uRoof;uniform vec3 uCz;
 uniform float uDist,uBend,uHill,uTime,uWet,uN,uCov,uFog,uStopZ,uTail;uniform vec2 uStopR;uniform vec2 uStopD;
 uniform vec3 uTop,uBot,uGlow,uSunD,uAmb,uGnd,uSunC,uHead,uLampC,uCam;uniform float uHz;
 uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld,uBolt;uniform vec3 uKl;uniform sampler2D uShT;uniform float uHv[10];
@@ -464,7 +464,18 @@ const IMG = (n, o = {}) => { loadN.t++; if (BUILD === 'web' && PHONE && META.sma
   t.colorSpace = o.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = o.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.wrapT = o.rep ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   if (o.mip) { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = o.an || 8; } else { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; }
   return t; };
-const SM = (vs, fs, un = {}, o = {}) => new THREE.ShaderMaterial(Object.assign({uniforms: Object.assign({}, U, un), defines: DEF_, vertexShader: COMMON + vs, fragmentShader: '#define KFR\n' + COMMON + fs.replace(/void\s+main\s*\(\s*\)/, 'void main_()') + (/discard/.test(fs) ? '\nvoid main(){main_();if(uDP>.5)gl_FragColor=hsPk(gl_FragCoord.z);}' : '\nvoid main(){if(uDP>.5){gl_FragColor=hsPk(gl_FragCoord.z);return;}main_();}'), extensions: {derivatives: true}, userData: {hs: 1}}, o));
+/* v2.18 in a depth picture a cut-out (leaves, grass, the ground with its holes) is done once its last discard has been passed: return at the first place after it that is back at the level of main (past any if/else around it), before the light is worked out. Not when a loop is around it. Only while uDP is 2, so it can be compared with 1 */
+const dpCut = f0 => { const f = f0.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' '); if (/#define[^\n]*discard/.test(f) || /#\s*(if|else|endif)/.test(f)) return f0; const m = f.search(/void\s+main\s*\(\s*\)/); if (m < 0) return f0; const mb = f.indexOf('{', m), i = f.lastIndexOf('discard;'); if (mb < 0 || i < mb) return f0;
+  /* the blocks around the discard: none may be a loop, and the outermost must be main's */
+  let d = 0; for (let j = i; j >= mb; j--) { const c = f[j]; if (c === '}') d++; else if (c === '{') { if (d) { d--; continue; } if (j === mb) break; let p = j - 1; while (p > 0 && /\s/.test(f[p])) p--; if (f[p] === ')') { let q = 1; for (p--; p > 0 && q; p--) { if (f[p] === ')') q++; else if (f[p] === '(') q--; } while (p > 0 && /\s/.test(f[p])) p--; } const e = p + 1; while (p >= 0 && /\w/.test(f[p])) p--; const w = f.slice(p + 1, e); if (w === 'for' || w === 'while' || w === 'do') return f0; } if (j === mb + 1 && d) return f0; }
+  let lv = 0; for (let j = mb + 1; j < i; j++) { if (f[j] === '{') lv++; else if (f[j] === '}') lv--; } if (lv < 0) return f0;
+  const sp = p => { while (p < f.length && /\s/.test(f[p])) p++; return p; }, blk = p => { let q = 0; for (; p < f.length; p++) { if (f[p] === '{') q++; else if (f[p] === '}') { q--; if (!q) return p + 1; } } return -1; };
+  const stmt = p => { p = sp(p); if (f[p] === '{') return blk(p); if (/^if\s*\(/.test(f.slice(p, p + 8))) { let q = 0, k = f.indexOf('(', p); for (; k < f.length; k++) { if (f[k] === '(') q++; else if (f[k] === ')') { q--; if (!q) break; } } return stmt(k + 1); } let q = 0; for (; p < f.length; p++) { if (f[p] === '(') q++; else if (f[p] === ')') q--; else if (f[p] === ';' && !q) return p + 1; else if (f[p] === '{' || f[p] === '}') return -1; } return -1; };
+  let p = i + 8; for (let n = 0; n < 64 && p > 0; n++) { if (lv > 0) { for (; p < f.length; p++) { if (f[p] === '{') lv++; else if (f[p] === '}') { lv--; if (!lv) { p++; break; } } } if (lv) return f0; }
+    const q = sp(p); if (/^else\b/.test(f.slice(q, q + 5))) { p = stmt(q + 4); continue; } if (f[q] === '}' ) { if (q >= f.indexOf('}', q) && blk(mb) - 1 === q) return f.slice(0, p) + 'if(uDP>1.5)return;' + f.slice(p); return f0; }
+    return f.slice(0, p) + 'if(uDP>1.5)return;' + f.slice(p); }
+  return f0; };
+const SM = (vs, fs, un = {}, o = {}) => new THREE.ShaderMaterial(Object.assign({uniforms: Object.assign({}, U, un), defines: DEF_, vertexShader: COMMON + vs, fragmentShader: '#define KFR\n' + COMMON + (/discard/.test(fs) ? dpCut(fs) : fs).replace(/void\s+main\s*\(\s*\)/, 'void main_()') + (/discard/.test(fs) ? '\nvoid main(){main_();if(uDP>.5)gl_FragColor=hsPk(gl_FragCoord.z);}' : '\nvoid main(){if(uDP>.5){gl_FragColor=hsPk(gl_FragCoord.z);return;}main_();}'), extensions: {derivatives: true}, userData: {hs: 1}}, o));
 const DEF_ = {SUNU: SKYM.sunU.toFixed(4), SKY0L: SKYM.l0.toFixed(4), SKY1L: SKYM.l1.toFixed(4)};
 
 const T = {kl: IMG('kd_leaf', {srgb: 1, rep: 1, mip: 1}), kr: IMG('kd_road', {clamp: 1, rep: 1, mip: 1, an: 8}), ks: IMG('kd_stain', {rep: 1, mip: 1, an: 4}), kw: IMG('kd_wood', {rep: 1, mip: 1, an: 8}), kg: IMG('kd_soil_n', {rep: 1, mip: 1, an: 4}), asp: IMG('asp', {srgb: 1, rep: 1, mip: 1, an: 16}), aspN: IMG('asp_n', {rep: 1, mip: 1, an: 16}), con: IMG('conc', {srgb: 1, rep: 1, mip: 1}), soil: IMG('soil', {srgb: 1, rep: 1, mip: 1}), soilN: IMG('soil_n', {rep: 1, mip: 1}), leaf: IMG('leaf', {srgb: 1, rep: 1, mip: 1}),
@@ -661,7 +672,7 @@ void main(){/* far off, the picture next to it on the sheet bled in along the ed
 /* v1.9.7 the ground as the terrain sheet draws it: straight between its columns, so a tree far out stands on the drawn slope, not above or under it */
 const GROUNDM = /* v2.9.3 the stretch x falls in is picked first and the ground worked out once at each of its ends. One pair of groundY for every stretch was put into the shader some 160 times, and getting it ready took a browser most of a minute. s: the two ends and the width; x itself where the ground is drawn as it is */ 'float groundM(float x,float w){vec3 s=vec3(x,x,1.);' + GXS.slice(1).map((b, i) => { const a = GXS[i]; return a < -3.3 || a >= 5.35 ? `if(x<${b.toFixed(3)})s=vec3(${a.toFixed(3)},${b.toFixed(3)},${(b - a).toFixed(3)});` : a < 5.35 && b >= 5.35 ? /* v1.9.9 the grass at the foot of the wall stands at its foot, not half way up */ 'if(x<5.35)s=vec3(x,x,1.);' : ''; }).reverse().join('') + 'return mix(groundY(s.x,w),groundY(s.y,w),(x-s.x)/s.z);}\n';
 const CARD_VS = fixed => GROUNDM + `attribute vec4 aI;attribute vec4 aC;attribute vec4 aR;${fixed ? 'attribute float aS;' : ''}varying float ex_,ey_;varying vec2 lq_;varying vec2 uv_;varying vec3 P,PQ;varying float shd,hue,up,wl;uniform vec3 uObj;
-void main(){ey_=position.y;ex_=aC.z<1.?0.:position.x*2.;float z=${fixed ? 'uObj.z+aI.y' : 'mod(aI.y+uDist+372.,480.)-372.'};float w=z-uDist;vec3 b=vec3(aI.x,${fixed ? 'aI.w' : 'groundM(aI.x,w)+aI.w'},z);${fixed ? 'b.x+=uObj.x;/* v1.9.7 a height below -60 means: stand on the drawn ground, this much above it (+100) */if(aI.w<-60.)b.y=(kdIn(b.x,z)?groundY(b.x,w):groundM(b.x,w))+aI.w+100.;' : 'if(aI.x<-2.&&aI.x>uStopD.x&&z>uStopZ-uStopR.x&&z<uStopZ+uStopR.y+uStopD.y)b.y-=60.;if(zk(z)>.03&&(aI.x<0.?-3.3-aI.x<uZh.x:aI.x-5.<uZh.y))b.y-=900.;'}vec2 f=normalize(uCam.xz-b.xz);vec3 r=vec3(f.y,0.,-f.x);float rw=aC.w>2.5?1.:aC.w,cw=aR.w>1.5?2.:1.,W=aC.z*aI.z,H=W*min(aC.w,2.)/cw;
+void main(){ey_=position.y;ex_=aC.z<1.?0.:position.x*2.;float z=${fixed ? 'uObj.z+aI.y' : 'mod(aI.y+uDist+372.,480.)-372.'};float w=z-uDist;${fixed ? '' : 'if(uCz.z>.5){float zc=(modelMatrix*vec4(0.,0.,z,1.)).z;if(zc<uCz.x||zc>uCz.y){gl_Position=vec4(0.,0.,2.,1.);return;}}'}vec3 b=vec3(aI.x,${fixed ? 'aI.w' : 'groundM(aI.x,w)+aI.w'},z);${fixed ? 'b.x+=uObj.x;/* v1.9.7 a height below -60 means: stand on the drawn ground, this much above it (+100) */if(aI.w<-60.)b.y=(kdIn(b.x,z)?groundY(b.x,w):groundM(b.x,w))+aI.w+100.;' : 'if(aI.x<-2.&&aI.x>uStopD.x&&z>uStopZ-uStopR.x&&z<uStopZ+uStopR.y+uStopD.y)b.y-=60.;if(zk(z)>.03&&(aI.x<0.?-3.3-aI.x<uZh.x:aI.x-5.<uZh.y))b.y-=900.;'}vec2 f=normalize(uCam.xz-b.xz);vec3 r=vec3(f.y,0.,-f.x);float rw=aC.w>2.5?1.:aC.w,cw=aR.w>1.5?2.:1.,W=aC.z*aI.z,H=W*min(aC.w,2.)/cw;
  float sw=aR.y*sin(uTime*(1.1+aR.x)+aR.x*40.)*.018*position.y*position.y*H;vec3 q=b+r*(position.x*W+sw)*1.+vec3(0,position.y*H,0);lq_=vec2(position.x*W,position.y*H);
  /* v1.9.9 on a slope the foot of the card follows the ground, so its downhill half does not hang in the air; wl: the top of the retaining wall it grows on */wl=-99.;${fixed ? '/* a set piece has its own ground: aS is its slope where the plant stands */if(aS>-5.)q.y+=aS*r.x*position.x*W;else ' : ''}if(b.x>5.1||b.x<-3.4){float x0=b.x-.6,x1=b.x+.6;if(b.x>0.){x0=max(x0,5.36);x1=max(x1,5.96);}else{x1=min(x1,-3.4);x0=min(x0,-4.);}float sl=clamp((groundM(x1,w)-groundM(x0,w))/(x1-x0),-1.,1.);q.y+=sl*r.x*position.x*W*(H>5.?1.-position.y:1.);}
  ${fixed ? '' : 'if(b.x>5.1)wl=groundY(5.36,w+q.z-b.z);'}up=position.y*H/1.2;shd=aR.z;hue=aR.x;
@@ -743,7 +754,7 @@ void main(){float rst=0.;vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,
 #endif
  c+=(uMap>.5?texture2D(map,uv_).rgb:col)*em*uEm*eL;gl_FragColor=vec4(fogged(c,P),1.);}`;
 const PROP_VS = inst => `attribute vec3 color;attribute vec2 aE;${inst ? 'attribute vec2 aW;' : ''}varying vec3 P,PQ,PL,N_,col;varying vec2 uv_;varying float em,rr;
-void main(){vec3 q=position;PL=q;N_=normal;${inst ? `PL.z+=aW.x;float z=mod(aW.x+uDist+372.,480.)-372.;q.z+=z;if(aW.y>2.5)q.y+=wallH(aW.x);if(aW.y>.5&&aW.y<1.5&&z>uStopZ-uStopR.x-1.&&z<uStopZ+max(7.5,uStopR.y-5.))q.y-=60.;if(zk(z-1.5)>.03&&(aW.y>2.5||(aW.y<1.5?uZh.z:uZh.w)>.5))q.y-=900.;
+void main(){vec3 q=position;PL=q;N_=normal;${inst ? `PL.z+=aW.x;float z=mod(aW.x+uDist+372.,480.)-372.;if(uCz.z>.5){float zc=(modelMatrix*vec4(0.,0.,z,1.)).z;if(zc<uCz.x||zc>uCz.y){gl_Position=vec4(0.,0.,2.,1.);return;}}q.z+=z;if(aW.y>2.5)q.y+=wallH(aW.x);if(aW.y>.5&&aW.y<1.5&&z>uStopZ-uStopR.x-1.&&z<uStopZ+max(7.5,uStopR.y-5.))q.y-=60.;if(zk(z-1.5)>.03&&(aW.y>2.5||(aW.y<1.5?uZh.z:uZh.w)>.5))q.y-=900.;
 #ifdef RUST
  if(uOld>.5&&q.x<0.){/* pushed out and sunk by years of earth and snow */float k=mod(q.z-uDist,480.),t=k*TAU/480.,nk=smoothstep(4.,9.,abs(k-268.));q.x-=nk*max(q.y,0.)*(.09+.10*sin(t*23.)+.09*sin(t*61.+2.));q.y-=nk*(.04+.05*sin(t*37.+1.)+.03*sin(t*83.));}
 #endif
@@ -5145,7 +5156,7 @@ vec4 acell(vec2 u,float i){if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0.);vec
 vec2 afl(vec2 u,float i){u=clamp(u,vec2(.006,.009),vec2(.994,.991));vec3 v=texture2D(tHand,(vec2(mod(i,6.),5.-floor(i/6.+.001))+u)/6.).rgb;return (v.rg*255.-128.)/127.*v.b*.5;}
 void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
  float az=atan(d.x,-d.z),el=asin(clamp(d.y,-1.,1.));vec2 fu=vec2(az/6.2831853+.5,el/3.14159265+.5);vec2 uv=vec2(fu.x,(fu.y*3072.-200.)/2450.);uv.y=clamp(uv.y,.001,.999);
- RK=mix(1.,rk,smoothstep(-.1,.5,d.z));vec4 c=pL(uv);
+ RK=mix(1.,rk,smoothstep(-.1,.5,d.z));vec4 c=pL(uv);float pLum=dot(c.rgb,vec3(.30,.59,.11));
  /* papers: baked as blank white sheets, the print laid over them. blue channel of pd: below .5 paper, above .5 glove */
  float pk=(texture2D(pd,uv).b-.5)*2.;
  vec2 a0;bool k0=rect(d,vec3(-0.42000,1.03450,-0.59450),vec3(1.00000,0.00000,-0.00000),vec3(-0.00000,0.97815,-0.20791),vec2(0.0760,0.0500),a0);a0=(a0*.5+.5)*vec2(.375,.5)+vec2(.625,.5);vec2 x0=dFdx(a0),y0=dFdy(a0);
@@ -5161,8 +5172,8 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
   for(int i=0;i<2;i++){float R=i==0?262.:200.,f=i==0?uNdl.x:uNdl.y,an=2.3561945+4.7123890*f;vec2 v=px-(i==0?vec2(1024.,318.):vec2(1600.,330.)),dr=vec2(cos(an),sin(an));
    for(int j=0;j<2;j++){vec2 w=v-(j==0?vec2(5.,9.):vec2(0.));float al=dot(w,dr),ac=abs(dot(w,vec2(-dr.y,dr.x)));float wd=10.*(1.-(al+.18*R)/(1.04*R))+1.2;float m=smoothstep(wd+aa,wd-aa,ac)*smoothstep(-.18*R-aa,-.18*R+aa,al)*smoothstep(.86*R+aa,.86*R-aa,al)*smoothstep(24.-aa,24.+aa,length(v))*rim;
     if(j==0)c.rgb*=1.-.45*m;else c.rgb=mix(c.rgb,amb*vec3(.0283,.0050,.0036)+vec3(2.5,.50,.22)*(cs*w1.x*.0075+cd*w1.z*.105+cl*(w2.x+w2.y)*.003),m);}}}
- vec2 off=vec2(0.);float film=0.,hpS=99.;
- if(c.a<.995&&(uRain>0.||uHp.y>0.&&d.z<0.)){vec3 bd=vec3(0.);
+ vec2 off=vec2(0.);float film=0.,hpS=99.;/* v2.18 the white bonnet and the fender mirrors are outside the glass: the wiper is in front of them */float ext=smoothstep(.05,.14,pLum)*step(-.05,pk)*step(.5,c.a);
+ if((c.a<.995||ext>0.)&&(uRain>0.||uHp.y>0.&&d.z<0.)){vec3 bd=vec3(0.);
   vec3 wn=vec3(0.,.826,-.563);vec3 wc=vec3(0.,1.20,-.66);float t=dot(wc-EYE,wn)/dot(d,wn);vec3 p=EYE+d*t-wc;
   if(d.z<0.&&t>0.&&abs(p.x)<.80&&t<3.){vec2 q=vec2(p.x,dot(p,vec3(0.,.563,.826)));
    /* tandem wipers of a right-hand-drive saloon: pivots at the driver's corner and near the middle, both parked pointing left */
@@ -5171,7 +5182,7 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
      float u=ph<2.*WT?.5-.5*cos(ph/WT*3.14159):0.;float bl=A0+(A1-A0)*u;vec2 bd2=vec2(-cos(bl),sin(bl)),bn=vec2(-bd2.y,bd2.x);float al=dot(r,bd2),ac=dot(r,bn);
      float w=mix(.0062,.0038,smoothstep(.34,LW,al)+smoothstep(.36,.08,al)*.8);float m=smoothstep(w+.0016,w-.001,abs(ac))*step(.07,al)*step(al,LW);
      vec2 e0=vec2(0.,-.020),e1=vec2(.42,-.002),pq=vec2(al,ac)-e0,ed=e1-e0;float h=clamp(dot(pq,ed)/dot(ed,ed),0.,1.);float aw=mix(.0085,.0042,h);m=max(m,smoothstep(aw+.0016,aw-.001,length(pq-ed*h)));
-     float gl=smoothstep(.0022,.0,abs(ac-w*.45))*step(.07,al);c.rgb=mix(c.rgb,vec3(.0025)+c.rgb*.2+vec3(.010)*gl,m*(1.-c.a));c.a=max(c.a,m*.975);}
+     float gl=smoothstep(.0022,.0,abs(ac-w*.45))*step(.07,al);float vw=1.-c.a*(1.-ext);c.rgb=mix(c.rgb,vec3(.0025)+c.rgb*.2+vec3(.010)*gl,m*vw);c.a=max(c.a,m*.975*vw);}
    hpS=since;float wet=uRain*smoothstep(0.,2.0,since);bd=beads(q,.62,wet,0.);vec3 rn=runs(q,uRain*smoothstep(1.2,2.6,since));bd+=rn;film=.10*uRain*smoothstep(.0,.25,since)*smoothstep(.9,.25,since);
   }else{vec2 q=vec2(az*.8,el);bd=beads(q*1.1,.5,uRain,3.)+runs(q*vec2(1.2,1.),uRain);}
   off=-bd.xy*vec2(1./uAsp,1.)*.055/uTan.y;film+=bd.z*.06;}
@@ -5254,17 +5265,26 @@ const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h
 const HS = {rt: null, cam: new THREE.PerspectiveCamera(64, 2.4, .2, 140), dummy: null, hide: [], col: new THREE.Color(), n: 0};
 /* the sun's and the lamps' depth pictures share one target, so a shader needs only one texture unit for both (the road has 16, all in use) */
 const SHM = {rt: null}, shmRT = () => SHM.rt || (SHM.rt = new THREE.WebGLRenderTarget(2048, 1664, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true}));
+/* v2.18 a mesh whose bounding ball, bent the way the road bends it, is out of a camera's view is not drawn for it (the depth pictures and the mirror). Never an instanced one, nor one the shader moves along the road */
+const SHC = {F: new THREE.Frustum(), M: new THREE.Matrix4(), S: new THREE.Sphere(), V: new THREE.Vector3(), b: 0, h: 0, bs: 0, hs: 0, hide: []}, SHC_MOVE = /\b(uDist|uO[zde]|uZn|uKd|uMd|uObj|uAt|groundY|zk|opn|kdIn)\b/;
+const shAim = c => { S.updateMatrixWorld(); c.updateMatrixWorld(); SHC.M.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); SHC.F.setFromProjectionMatrix(SHC.M); SHC.bs = U.uBend.value; SHC.hs = U.uHill.value; SHC.b = Math.abs(SHC.bs); SHC.h = Math.abs(SHC.hs); };
+const shOut = o => { if (window.SH_ALL) return false; const g = o.geometry, ud = o.userData; if (ud.shCu === undefined) { const v = o.material.vertexShader || ''; ud.shCu = !!(g && g.attributes && g.attributes.position && !o.isInstancedMesh && !g.isInstancedBufferGeometry && !o.isSkinnedMesh && !g.morphAttributes.position && v.startsWith(COMMON) && !SHC_MOVE.test(v.slice(COMMON.length))); } if (!ud.shCu) return false;
+  if (!g.boundingSphere) g.computeBoundingSphere(); const q = SHC.S.copy(g.boundingSphere).applyMatrix4(o.matrixWorld), z = Math.min(q.center.z, 0); q.center.x += SHC.bs * z * z; q.center.y += SHC.hs * z * z; q.radius = q.radius * (1 + 2 * (SHC.b + SHC.h) * (Math.abs(z) + q.radius)) + 3; return !SHC.F.intersectsSphere(q); };
+/* the mirror: hide what it cannot see, then put it back */
+const mirCull = c => { SHC.hide.length = 0; if (window.SH_ALL) return; shAim(c); S.traverse(o => { if (o.visible && o.isMesh && o.material && !Array.isArray(o.material) && o.material.userData && o.material.userData.hs && shOut(o)) { o.visible = false; SHC.hide.push(o); } }); }, mirBack = () => { for (const o of SHC.hide) o.visible = true; SHC.hide.length = 0; };
+/* v2.18 the z a camera can see, so the things set along the road stop their vertex work at once when out of it. 25 m to spare for their own size */
+const czOn = c => { if (window.CZ_OFF) return; c.updateMatrixWorld(); let a = 1e9, b = -1e9; for (let i = 0; i < 8; i++) { SHC.V.set(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1).unproject(c); a = Math.min(a, SHC.V.z); b = Math.max(b, SHC.V.z); } U.uCz.value.set(a - 25, b + 25, 1); }, czOff = () => { U.uCz.value.z = 0; };
 const shmAt = (rt, x, y, w, h) => { rt.viewport.set(x, y, w, h); rt.scissor.set(x, y, w, h); rt.scissorTest = true; };
 window.HSP = HS; const hsPass = () => {
   if (window.HS_OFF || !(U.uHead && U.uHead.value && (U.uHead.value.r + U.uHead.value.g + U.uHead.value.b) > .5)) { U.uHSo.value.x = 0; return; }
   if (!HS.rt) { HS.rt = shmRT(); HS.dummy = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); HS.dummy.needsUpdate = true; }
-  const c = HS.cam; c.position.set(0, .66, -2.35); c.lookAt(0, .5, -14); c.updateMatrixWorld(); c.updateProjectionMatrix();
+  const c = HS.cam; c.position.set(0, .66, -2.35); c.lookAt(0, .5, -14); c.updateMatrixWorld(); c.updateProjectionMatrix(); shAim(c);
   HS.hide.length = 0; S.traverse(o => { if (!o.visible || !o.material) return; const m = o.material; if (o.userData.hsFlat === undefined) { const g = o.geometry; let f = false; if (g && g.attributes && g.attributes.position && !g.isInstancedBufferGeometry) { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; f = b.max.y - b.min.y < .03 && (b.max.x - b.min.x > 6 || b.max.z - b.min.z > 6); } o.userData.hsFlat = f; }
-    if (Array.isArray(m) || !m.userData || !m.userData.hs || m.transparent || o.userData.noHS || o.userData.hsFlat) { o.visible = false; HS.hide.push(o); } });
+    if (Array.isArray(m) || !m.userData || !m.userData.hs || m.transparent || o.userData.noHS || o.userData.hsFlat || shOut(o)) { o.visible = false; HS.hide.push(o); } });
   if (typeof ghosts !== 'undefined') for (const k in ghosts) if (ghosts[k].visible) { ghosts[k].visible = false; HS.hide.push(ghosts[k]); }
   const t0 = U.uHS.value, cc = R.getClearColor(HS.col), ca = R.getClearAlpha(), cu = U.uCam.value.clone();
-  U.uHS.value = HS.dummy; U.uHSo.value.x = 0; U.uDP.value = 1; U.uCam.value.copy(c.position);
-  const sob = S.onBeforeRender, sab = S.onAfterRender; S.onBeforeRender = () => {}; S.onAfterRender = () => {}; shmAt(HS.rt, 0, 1024, 1536, 640); R.setRenderTarget(HS.rt); R.setClearColor(0xffffff, 1); R.clear(true, true, true); R.render(S, c); S.onBeforeRender = sob; S.onAfterRender = sab;
+  U.uHS.value = HS.dummy; U.uHSo.value.x = 0; U.uDP.value = window.DP_OFF ? 1 : 2; U.uCam.value.copy(c.position);
+  const sob = S.onBeforeRender, sab = S.onAfterRender; S.onBeforeRender = () => {}; S.onAfterRender = () => {}; shmAt(HS.rt, 0, 1024, 1536, 640); R.setRenderTarget(HS.rt); R.setClearColor(0xffffff, 1); R.clear(true, true, true); czOn(c); R.render(S, c); czOff(); S.onBeforeRender = sob; S.onAfterRender = sab;
   U.uDP.value = 0; U.uCam.value.copy(cu); R.setClearColor(cc, ca); for (const o of HS.hide) o.visible = true;
   U.uHS.value = HS.rt.texture; U.uHPV.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); U.uHSo.value.set(1, c.near, c.far, 1 / 640); HS.n++;
 };
@@ -5277,22 +5297,22 @@ const ssPass = () => {
   const c = SS.cam; c.up.set(0, Math.abs(sd.y) > .95 ? 0 : 1, Math.abs(sd.y) > .95 ? -1 : 0); c.position.copy(SS.C).addScaledVector(sd, 300); c.lookAt(SS.C); c.updateMatrixWorld();
   { const v = SS.v || (SS.v = new THREE.Vector3()), B = SS.box; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (let i = 0; i < 8; i++) { v.set(B[i & 1 ? 3 : 0], B[i & 2 ? 4 : 1], B[i & 4 ? 5 : 2]).applyMatrix4(c.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); }
-    c.left = x0; c.right = x1; c.bottom = y0; c.top = y1; c.near = Math.max(.5, -z1 - 160); c.far = -z0 + 2; c.updateProjectionMatrix(); }
+    c.left = x0; c.right = x1; c.bottom = y0; c.top = y1; c.near = Math.max(.5, -z1 - 160); c.far = -z0 + 2; c.updateProjectionMatrix(); } shAim(c);
   SS.hide.length = 0; S.traverse(o => { if (!o.visible || !o.material) return; const m = o.material; if (o.userData.hsFlat === undefined) { const g = o.geometry; let f = false; if (g && g.attributes && g.attributes.position && !g.isInstancedBufferGeometry) { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; f = b.max.y - b.min.y < .03 && (b.max.x - b.min.x > 6 || b.max.z - b.min.z > 6); } o.userData.hsFlat = f; }
     if (o.userData.ssBig === undefined) { const g = o.geometry; let f = false; if (g && g.attributes && g.attributes.position && !g.isInstancedBufferGeometry) { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, w = b.max.x - b.min.x, h = b.max.y - b.min.y, d = b.max.z - b.min.z; f = Math.max(w, d) > 40 && (h > 3 || Math.min(w, d) > 8); } o.userData.ssBig = f; }
-    if (Array.isArray(m) || !m.userData || !m.userData.hs || m.transparent || o.userData.noHS || o.userData.hsFlat || o.userData.ssBig) { o.visible = false; SS.hide.push(o); } });
+    if (Array.isArray(m) || !m.userData || !m.userData.hs || m.transparent || o.userData.noHS || o.userData.hsFlat || o.userData.ssBig || shOut(o)) { o.visible = false; SS.hide.push(o); } });
   if (typeof ghosts !== 'undefined') for (const k in ghosts) if (ghosts[k].visible) { ghosts[k].visible = false; SS.hide.push(ghosts[k]); }
   const t0 = U.uSS.value, th = U.uHS.value, hx = U.uHSo.value.x, cc = R.getClearColor(SS.col), ca = R.getClearAlpha();
-  U.uSS.value = SS.dummy; U.uHS.value = SS.dummy; U.uSSo.value.x = 0; U.uHSo.value.x = 0; U.uDP.value = 1;
-  const sob = S.onBeforeRender, sab = S.onAfterRender; S.onBeforeRender = () => {}; S.onAfterRender = () => {}; shmAt(SS.rt, 0, 0, SS.N, SS.N / 2); R.setRenderTarget(SS.rt); R.setClearColor(0xffffff, 1); R.clear(true, true, true); R.render(S, c); S.onBeforeRender = sob; S.onAfterRender = sab;
+  U.uSS.value = SS.dummy; U.uHS.value = SS.dummy; U.uSSo.value.x = 0; U.uHSo.value.x = 0; U.uDP.value = window.DP_OFF ? 1 : 2;
+  const sob = S.onBeforeRender, sab = S.onAfterRender; S.onBeforeRender = () => {}; S.onAfterRender = () => {}; shmAt(SS.rt, 0, 0, SS.N, SS.N / 2); R.setRenderTarget(SS.rt); R.setClearColor(0xffffff, 1); R.clear(true, true, true); czOn(c); R.render(S, c); czOff(); S.onBeforeRender = sob; S.onAfterRender = sab;
   U.uDP.value = 0; U.uHSo.value.x = hx; R.setClearColor(cc, ca); for (const o of SS.hide) o.visible = true;
   U.uSS.value = SS.rt.texture; U.uHS.value = SS.rt.texture; U.uSPV.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); U.uSSo.value.set(1, .08 / (c.far - c.near), 2 / SS.N, 1 / SS.N); SS.n++;
 };
 window.SSP = SS;
 const drawAll = () => {
   signClash(); cam.updateMatrixWorld(); doorComp(); if (typeof WKS !== 'undefined' && WKS) WKS.draw();
-  ssPass(); hsPass(); U.uCam.value.copy(mcam.position); if (DR.un) DR.un.uG.value = 1 / .62; R.setRenderTarget(rtMO); R.render(S, mcam); pM.run(rtM); pC.u.uMP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse); if (self.TTE5) TTE5.pre();
-  U.uCam.value.copy(cam.position); if (DR.un) DR.un.uG.value = 1 / .90; R.setRenderTarget(rtOut); R.render(S, cam);
+  ssPass(); hsPass(); U.uCam.value.copy(mcam.position); if (DR.un) DR.un.uG.value = 1 / .62; R.setRenderTarget(rtMO); mirCull(mcam); czOn(mcam); R.render(S, mcam); czOff(); mirBack(); pM.run(rtM); pC.u.uMP.value.multiplyMatrices(mcam.projectionMatrix, mcam.matrixWorldInverse); if (self.TTE5) TTE5.pre();
+  U.uCam.value.copy(cam.position); if (DR.un) DR.un.uG.value = 1 / .90; R.setRenderTarget(rtOut); czOn(cam); R.render(S, cam); czOff();
   pC.u.uBas.value.setFromMatrix4(cam.matrixWorld); const t = Math.tan(cam.fov * Math.PI / 360); pC.u.uTan.value.set(t * cam.aspect, t); pC.run(rtC); if (self.TTE5) TTE5.draw(); strDraw(); mamDraw();
   { const v = SUN_V.copy(U.uSunD.value).transformDirection(cam.matrixWorldInverse), c = U.uSunC.value, L = c.r * .3 + c.g * .6 + c.b * .1; let k = 0;
     if (v.z < -.05) { const x = v.x / -v.z / (t * cam.aspect), y = v.y / -v.z / t; k = Math.min(1, L / 2.2) * Math.max(0, 1 - Math.max(Math.abs(x), Math.abs(y)) / 1.6); pF.u.uSunS.value.set(.5 + .5 * x, .5 + .5 * y, k); } pF.u.uSunS.value.z = k; }
@@ -6645,7 +6665,7 @@ const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) =>
     if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
     if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
     if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); B.append(mk('p', 'sp', 'コントローラーでは、Yでミラー、Xで話しかける、LTで途中で降ろす、RBで無線、LBでラジオ、Viewで日報、Menuで設定、右スティックの押し込みで前を向きます。十字キーで選び、Aで決めて、Bで戻ります。')); continue; }
-    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.17版')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.18版')); continue; }
     const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
     const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
     if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
