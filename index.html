@@ -307,13 +307,13 @@ const SKYM = {sunU: .644 + 30 / 360, l0: 1 * META.sky0[0] / META.sky0[1], l1: ME
 const LOOP = 480, STOP_LOOP = 360;
 const U = {
   uDist: {value: 0}, uBend: {value: 0}, uHill: {value: 0}, uTime: {value: 0}, uWet: {value: 0}, uN: {value: 0}, uStopZ: {value: -60}, uStopR: {value: new THREE.Vector2(8.5, 6.5)}, uStopD: {value: new THREE.Vector2(-9, 0)},
-  kT: {value: null}, kC: {value: new THREE.Vector3()}, kSr: {value: new THREE.Vector3()}, kSu: {value: new THREE.Vector3()}, kSl: {value: new THREE.Vector3()}, kOn: {value: new THREE.Vector3()},
+  kT: {value: null}, kC: {value: new THREE.Vector3()}, kSr: {value: new THREE.Vector3()}, kSu: {value: new THREE.Vector3()}, kSl: {value: new THREE.Vector3()}, kOn: {value: new THREE.Vector3()}, uKy: {value: new THREE.Vector4()}, uKr: {value: new THREE.Vector3(1, 0, 0)},
   uTop: {value: new THREE.Color()}, uBot: {value: new THREE.Color()}, uGlow: {value: new THREE.Color()}, uCov: {value: 0}, uSunD: {value: new THREE.Vector3(-.49, .2, -.85).normalize()},
   uAmb: {value: new THREE.Color()}, uGnd: {value: new THREE.Color()}, uSunC: {value: new THREE.Color()}, uHead: {value: new THREE.Color()}, uLampC: {value: new THREE.Color(.62, 1, .86)},
   uLamp: {value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, -99, 0, 0))}, uOnc: {value: new THREE.Vector4(2.9, .68, -400, 0)}, uVend: {value: new THREE.Vector4(0, 0, 0, 0)}, uVendC: {value: new THREE.Color(.85, .94, 1)},
   uFog: {value: .004}, uCam: {value: new THREE.Vector3()}, sky0: {value: null}, sky1: {value: null}, uTail: {value: 0},
   /* the scenery zone now on the road: entry z, exit z, on, edge length / ground left, right / clearing left, right, hide rail, hide poles / lamp x, y, period, power */
-  uZn: {value: new THREE.Vector4(0, 0, 0, 1)}, uZl: {value: new THREE.Vector4()}, uZr: {value: new THREE.Vector4()}, uZh: {value: new THREE.Vector4()}, uZp: {value: new THREE.Vector4(0, 5, 16, 0)}, uZpc: {value: new THREE.Color(1, .55, .2)}, uZe: {value: 0}, uZc: {value: 0}, uRoof: {value: new THREE.Vector3()}, uLand: {value: 0}, uOld: {value: 0}, /* v2.3 uOld: 1 on the old road */ uDry: {value: 0}, uKd: {value: new THREE.Vector2()}, /* v2.6 a flash of lightning */ uBolt: {value: 0},
+  uZn: {value: new THREE.Vector4(0, 0, 0, 1)}, uZl: {value: new THREE.Vector4()}, uZr: {value: new THREE.Vector4()}, uZh: {value: new THREE.Vector4()}, uZp: {value: new THREE.Vector4(0, 5, 16, 0)}, uZpc: {value: new THREE.Color(1, .55, .2)}, uZe: {value: 0}, uZc: {value: 0}, uRoof: {value: new THREE.Vector3()}, uLand: {value: 0}, uOld: {value: 0}, /* v2.3 uOld: 1 on the old road */ uDry: {value: 0}, uKd: {value: new THREE.Vector2()}, /* v2.6 a flash of lightning */ uBolt: {value: 0}, /* one lamp of the tunnel, and how much of it is left */ uKl: {value: new THREE.Vector3(-99, 1, 1)},
   /* v1.9 the evening shadows of trees and houses (see roadside.js) */
   uShT: {value: null}, uHv: {value: new Array(10).fill(0)}
 };
@@ -321,7 +321,7 @@ const COMMON = `
 precision highp float;uniform vec3 uRoof;
 uniform float uDist,uBend,uHill,uTime,uWet,uN,uCov,uFog,uStopZ,uTail;uniform vec2 uStopR;uniform vec2 uStopD;
 uniform vec3 uTop,uBot,uGlow,uSunD,uAmb,uGnd,uSunC,uHead,uLampC,uCam;
-uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld,uBolt;uniform sampler2D uShT;uniform float uHv[10];
+uniform vec3 uVendC;uniform vec4 uLamp[4],uOnc,uVend,uZn,uZl,uZr,uZh,uZp;uniform vec3 uZpc;uniform float uZe,uZc,uLand,uDry,uOld,uBolt;uniform vec3 uKl;uniform sampler2D uShT;uniform float uHv[10];
 uniform sampler2D sky0,sky1;
 #define TAU 6.2831853
 vec3 bendP(vec3 p){float z=min(p.z,0.);p.x+=uBend*z*z;p.y+=uHill*z*z;return p;}
@@ -363,7 +363,7 @@ float sunLit0(vec3 q,float gnd,float self){vec2 uv=vec2((q.x+24.)/50.,fract((q.z
  s*=1.-zk(q.z);s=max(s,ho*(1.-self));return 1.-s;}
 /* kage36 */
 /* the shadow of the one who walks. kT holds how near the light his body is, seen from the sun (left half) and from each headlight (right half) */
-uniform sampler2D kT;uniform vec3 kC,kSr,kSu,kSl,kOn;
+uniform sampler2D kT;uniform vec3 kC,kSr,kSu,kSl,kOn;uniform vec4 uKy;uniform vec3 uKr;
 vec3 kaS(vec3 p){vec3 v=p-kC;return vec3(dot(v,kSr)/1.2*.5+.5,dot(v,kSu)/1.2*.5+.5,dot(v,kSl)+2.2);}
 vec3 kaL(vec3 p,float i){vec3 l=vec3(i<.5?-.62:.62,.66,-2.35),f=kC-l;float D=length(f);f/=D;vec3 r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f),v=p-l;float z=max(dot(v,f),.05);return vec3(dot(v,r)/z*D/1.2*.5+.5,dot(v,u)/z*D/1.2*.5+.5,D-z+2.2);}
 float kTap(vec3 q,float c,float b){if(q.x<=.003||q.x>=.997||q.y<=.003||q.y>=.997)return 0.;vec2 u=c<.5?vec2(q.x*.5,q.y):vec2(.5+q.x*.25,(q.y+c-1.)*.5);float d=textureLod(kT,u,0.).r;return d<.01?0.:smoothstep(b,b*1.8,d-q.z);}
@@ -401,16 +401,23 @@ vec3 skyCol(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,
  vec3 c0=b*(.28+.80*l)+uGlow*.22*f*l*l*exp(-h*2.);vec3 c1=mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.99,1.08),mix(.45,.88,uWet))*(.10+.95*o*o);
  return mix(c0,c1,uCov);}
 vec3 skyFog(vec3 d){float h=max(d.y,0.);vec3 b=mix(uBot,uTop,smoothstep(-.02,.5,h))+vec3(.40,.48,.70)*uBolt;vec2 a=normalize(d.xz+1e-5),s=normalize(uSunD.xz);float f=max(0.,dot(a,s));f*=f;vec3 c=mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.98,1.14),.55)*.80+uGlow*exp(-h*6.5)*(.03+.34*f*f);return mix(c,mix(b,vec3(dot(b,vec3(.333)))*vec3(.90,.99,1.08),mix(.45,.88,uWet))*mix(.92,.62,uWet),uCov);}
-vec3 fogged(vec3 c,vec3 P){vec3 v=P-uCam;float d=length(v);v/=d;float f=1.-exp(-pow(d*uFog,1.25));vec3 fc=skyFog(vec3(v.x,.035,v.z))*.72*(1.-.985*uZc);
+vec3 fogged(vec3 c,vec3 P){
+#if defined(KFR) && !defined(KGB)
+ if(uKy.w>0.){float z=min(P.z,0.);vec3 q=P-vec3(uBend*z*z,uHill*z*z,0.),e=q-kC;if(dot(e.xz,e.xz)<64.){if(uKr.z>0.){float a=max(0.,-dot(e.xz,normalize(kSl.xz)));q.y-=a*uKr.z;q.z=kC.z+e.z*mix(1.,.36,smoothstep(.5,1.1,a));}else if(q.y<.26&&q.x>-3.3){e.xz=vec2(uKr.x*e.x-uKr.y*e.z,uKr.y*e.x+uKr.x*e.z);q=kC+e;}c*=1.-uKy.w*kWide(kaS(q),0.,.0018,.0026);}}
+#endif
+ vec3 v=P-uCam;float d=length(v);v/=d;float f=1.-exp(-pow(d*uFog,1.25));vec3 fc=skyFog(vec3(v.x,.035,v.z))*.72*(1.-.985*uZc);
  float g=0.;for(int i=0;i<4;i++){vec3 L=uLamp[i].xyz-uCam;float t=clamp(dot(L,v),0.,d);vec3 e=uLamp[i].xyz-(uCam+v*t);g+=uLamp[i].w/(dot(e,e)+.6);}
  c=mix(c,fc,f);return c+uLampC*g*.0030*(1.+2.5*uWet);}
 /* diffuse light from the near sources, N may be zero-length for foliage */
 vec3 pointL(vec3 P,vec3 N,float wrap){vec3 s=vec3(0.);float op=1.;
- if(uZp.w>0.&&uZn.z>.5){op=opn(P);float i0=(uZn.x-P.z)/uZp.z;if(i0>-1.2&&P.z>uZn.y-uZp.z*1.2){for(int k=-1;k<=1;k++){float i=floor(i0)+float(k);float lz=uZn.x-(i+.5)*uZp.z;if(lz>uZn.x||lz<uZn.y)continue;float q=fract(sin(i*91.7)*437.5);float on=step(uZl.w*0.+.06,q);vec3 L=vec3(uZp.x,uZp.y,lz)-P;float r2=dot(L,L);s+=uZpc*uZp.w*on*max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap))/(r2+.6);}}}
+ if(uZp.w>0.&&uZn.z>.5){op=opn(P);float i0=(uZn.x-P.z)/uZp.z;if(i0>-1.2&&P.z>uZn.y-uZp.z*1.2){for(int k=-1;k<=1;k++){float i=floor(i0)+float(k);float lz=uZn.x-(i+.5)*uZp.z;if(lz>uZn.x||lz<uZn.y)continue;float q=fract(sin(i*91.7)*437.5);float on=step(uZl.w*0.+.06,q)*(abs(i-uKl.x)<.5?uKl.y:uKl.z);vec3 L=vec3(uZp.x,uZp.y,lz)-P;float r2=dot(L,L);s+=uZpc*uZp.w*on*max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap))/(r2+.6);}}}
  for(int i=0;i<4;i++){if(op<.5)break;vec3 L=uLamp[i].xyz-P;float r2=dot(L,L);float nl=max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap));s+=uLampC*uLamp[i].w*nl*smoothstep(-.3,.5,L.y/sqrt(r2))/(r2+.5);}
  vec3 L=uOnc.xyz-P;float r2=dot(L,L);float r=sqrt(r2);float ax=-L.z/max(r,.1);s+=vec3(1.,.93,.78)*uOnc.w*max(0.,(dot(N,L)/r+wrap)/(1.+wrap))*smoothstep(.1,.97,-ax*-1.)*.9/(r2+3.);
  L=uVend.xyz-P;r2=dot(L,L);s+=uVendC*uVend.w*max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap))/(r2+.4);
  L=vec3(0.,.8,2.3)-P;r2=dot(L,L);s+=vec3(1.,.05,.02)*uTail*max(0.,(dot(N,L)/sqrt(r2)+wrap)/(1.+wrap))*smoothstep(.2,-.6,L.z)/(r2+1.);
+#ifdef KFR
+ if(uKy.w>0.){vec3 e=P-kC;float d=dot(e.xz,e.xz);if(d<90.){s+=uKy.rgb*max(0.,(dot(N,kSl)+wrap*.3)/(1.+wrap*.3))*exp(-d*.16);}}
+#endif
  return s;}
 `;
 const loadN = {n: 0, t: 0};
@@ -688,7 +695,11 @@ const OLDM = []; { const sv = seed, ap = (a, b, p = 1) => a + (b - a) * rnd() **
   OLDM.push(put(L)); seed = sv; }
 
 /* solid props: vertex colour, optional map, optional glow */
-const PROP_FS = `varying vec3 P,PQ,N_,col;varying vec2 uv_;varying float em,rr;uniform sampler2D map,con,ks;uniform float uMap,uEm,uSelf,uRough;
+const PROP_FS = `
+#ifdef GTV
+uniform float uLv[6];
+#endif
+varying vec3 P,PQ,N_,col;varying vec2 uv_;varying float em,rr;uniform sampler2D map,con,ks;uniform float uMap,uEm,uSelf,uRough;
 void main(){float rst=0.;vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,V)<0.)N=-N;vec3 a=col;float gr=texture2D(con,PQ.zy*.35+PQ.xx*.2).r;if(abs(N_.y)>.8&&uMap<.5){float g2=texture2D(con,PQ.xz*.42).r*texture2D(con,PQ.xz*.13+.3).r;a*=.35+2.1*g2;}else a*=.62+.62*gr;if(uMap>.5)a=texture2D(map,uv_).rgb*mix(.8+.25*gr,.93,uRough);
 #ifdef RUST
   if(uOld<.5){/* k32 thirty years by the road: grime run down from the top edge and the bolts, chalky paint, scrapes, rust at the seams, mud thrown up from below */float w=mod(PQ.z-uDist,480.),jn=abs(fract(w/4.+.5)-.5)*4.;vec2 q=vec2(w,PQ.y);float dn=clamp(.785-PQ.y,0.,1.),wv=w+.006*ns(vec2(PQ.y*30.,w*3.));float ra=smoothstep(.52,.86,ns(vec2(wv*17.,1.)))*smoothstep(.05+.30*ns(vec2(wv*17.,7.)),0.,dn),rb=smoothstep(.55,.85,ns(vec2(wv*61.,3.)))*smoothstep(.03+.22*ns(vec2(wv*61.,9.)),0.,dn);float d1r=clamp(ra+.6*rb,0.,1.);vec3 d2=texture2D(ks,q*vec2(.45,.9)).rgb,d3=texture2D(ks,q*vec2(1.9,2.7)+.3).rgb;
@@ -701,7 +712,11 @@ void main(){float rst=0.;vec3 N=normalize(N_);vec3 V=normalize(uCam-P);if(dot(N,
 #endif
  float op=opn(PQ);vec3 amb=mix(uGnd,uAmb,N.y*.5+.5)*op;vec3 Lh=normalize(vec3(0.,.9,-2.)-P);float h=headAt(P);vec3 c=a*(amb*mix(.85,.52,uSelf)+uSunC*op*max(0.,dot(N,uSunD))*mix(.6,.74,uSelf)*sunLit(PQ,0.,uSelf)+uHead*h*(max(dot(N,Lh),0.)*.9+.08)+pointL(PQ,N,.1));
  c+=col*rr*uHead*h*14.*(1.-.75*uOld);vec3 R=reflect(-V,N);float F=(.03+.5*pow(1.-max(dot(N,V),0.),5.))*(1.-.9*rst);c+=F*op*skyCol(normalize(vec3(R.x,abs(R.y)+.05,R.z)))*(abs(N.y)>.8&&uMap<.5?.04+.2*uWet:abs(N.y)>.3&&uMap>.5?.05+.16*uWet:.45)*mix(1.,.18*uWet,uRough);
- c+=(uMap>.5?texture2D(map,uv_).rgb:col)*em*uEm;gl_FragColor=vec4(fogged(c,P),1.);}`;
+ float eL=1.;
+#ifdef GTV
+ eL=.008+.992*uLv[int(mod(floor((uDist-P.z)/80.+.5),6.))];
+#endif
+ c+=(uMap>.5?texture2D(map,uv_).rgb:col)*em*uEm*eL;gl_FragColor=vec4(fogged(c,P),1.);}`;
 const PROP_VS = inst => `attribute vec3 color;attribute vec2 aE;${inst ? 'attribute vec2 aW;' : ''}varying vec3 P,PQ,N_,col;varying vec2 uv_;varying float em,rr;
 void main(){vec3 q=position;N_=normal;${inst ? `float z=mod(aW.x+uDist+372.,480.)-372.;q.z+=z;if(aW.y>2.5)q.y+=wallH(aW.x);if(aW.y>.5&&aW.y<1.5&&z>uStopZ-uStopR.x-1.&&z<uStopZ+max(7.5,uStopR.y-5.))q.y-=60.;if(zk(z-1.5)>.03&&(aW.y>2.5||(aW.y<1.5?uZh.z:uZh.w)>.5))q.y-=900.;
 #ifdef RUST
@@ -799,7 +814,7 @@ const rod = (a, b, r, c, n = 6) => { const d = new THREE.Vector3(b[0] - a[0], b[
   for (let k = 0; k < 8; k++) { const a = k / 8 * .3, b = (k + 1) / 8 * .3, p = t => foot.map((v, j) => v + (top[j] - v) * t); st.push(rod(p(a), p(b), .03, k % 2 ? 0x141413 : 0xd8b21c, 10)); }
   propI(st, ws.filter((_, i) => i % 2 === 1), undefined, 3); }
 /* poles, lamps, wires */
-const lampEm = {value: 0}, POLE = 40, LAMP_P = 80, LAMP_M = [];
+const lampEm = {value: 0}, /* how much of each of the six is left */ GT_V = [1, 1, 1, 1, 1, 1], POLE = 40, LAMP_P = 80, LAMP_M = [];
 { const pc = 0x9a978e, ws = [...Array(12)].map((_, i) => -i * POLE);
   propI([[cy(.105, .165, 11, 20), pc, MX(5.62, 5.5, 0)], [bx(1.9, .09, .09), 0x77766f, MX(5.62, 10.2, 0)], [bx(1.3, .08, .08), 0x77766f, MX(5.62, 9.3, 0)], [bx(.05, .05, .9), 0x77766f, MX(5.45, 6.9, 0)], [cy(.02, .02, 1.1, 8), 0x77766f, MX(5.2, 9.9, 0, 0, 0, .9)],
     ...[-.85, 0, .85].map(x => [cy(.045, .06, .16, 12), 0xd8d4c8, MX(5.62 + x, 10.33, 0)]), ...[-.55, .55].map(x => [cy(.045, .06, .14, 12), 0xd8d4c8, MX(5.62 + x, 9.42, 0)]), [bx(.015, 1.1, .16), 0xd0a21c, MX(5.47, 1.2, .0), 0, .06]], ws, undefined, 2);
@@ -807,7 +822,7 @@ const lampEm = {value: 0}, POLE = 40, LAMP_P = 80, LAMP_M = [];
   const lw = ws.filter((_, i) => i % 2 === 0);
   /* v1.9.7 LAMP_M: the street lamps themselves, taken away on the old road (it has none) */
   LAMP_M.push(propI([[cy(.028, .028, 2.1, 10), 0x8b8b86, MX(4.62, 6.62, 0, 0, 0, 1.36)], [bx(.62, .11, .24), 0x9a9a94, MX(3.5, 6.83, 0, 0, 0, -.12)]], lw, undefined, 2),
-    propI([[bx(.46, .03, .17), 0xd2fff0, MX(3.46, 6.765, 0, 0, 0, -.12), 1]], lw, lampEm, 2));
+    propI([[bx(.46, .03, .17), 0xd2fff0, MX(3.46, 6.765, 0, 0, 0, -.12), 1]], lw, lampEm, 2)); { const m = LAMP_M[1].material; m.defines = Object.assign({}, m.defines, {GTV: ''}); m.uniforms.uLv = {value: GT_V}; }
   const wp = [], seg = 14; for (const [x, y, s] of [[4.77, 10.4, .5], [5.62, 10.4, .5], [6.47, 10.4, .5], [5.07, 9.5, .6], [6.17, 9.5, .6], [5.45, 6.95, .75], [5.45, 6.5, .9]]) for (let i = 0; i < seg; i++) for (const k of [i, i + 1]) { const t = k / seg; wp.push(x, y - 4 * s * t * (1 - t), -t * POLE); }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); g.setAttribute('aW', new THREE.InstancedBufferAttribute(new Float32Array(ws), 1)); g.instanceCount = ws.length;
   const m = new THREE.LineSegments(g, SM(`attribute float aW;varying vec3 P;void main(){vec3 q=position;float z0=mod(aW+uDist+372.,480.)-372.;q.z+=z0;if(uZh.w>.5&&(zk(z0)>.03||zk(z0-40.)>.03||zk(z0-20.)>.03))q.y-=900.;P=bendP(q);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`, `varying vec3 P;void main(){gl_FragColor=vec4(fogged(uAmb*.03,P),1.);}`)); m.frustumCulled = false; S.add(m); }
@@ -2353,7 +2368,7 @@ const COL_LAMP = new THREE.Color(.62, 1, .86), _cl = new THREE.Color(), LAMP_NOW
 const zoneLight = (gs, n) => { const inn = U.uZc.value, d = zone.def; U.uLampC.value.copy(LAMP_NOW); W.cl.value.copy(LAMP_NOW); if (d && d.sweep && zone.z > -10) { const s = d.sweep, a = sst(zone.z, d.roof[0] - 6, d.roof[0] + 4) * sst(d.roof[1] - zone.z, -4, 6); if (a > 0) { let lf = 0, lt = 0, lr = 0; for (let i = 0; i < s.n; i++) { const on = s.off === i ? 0 : lampsOn(), z = zone.z - s.z - i * s.p; lf += on * gs(z + 6, 2.6); lt += on * gs(z + .4, 2.1); lr += on * gs(z - 6, 2.6); } W.cl.value.lerp(_cl.set(s.color), a); W.w2.value.lerp(new THREE.Vector3(lf, lt, lr).multiplyScalar(.055 * mix(.12, 1, n)), a); } return inn; }
   if (!d || !d.tunnel || !d.lamp) return inn;
   const a = sst(zone.z, -8, 6) * sst(d.len - zone.z, -4, 10); if (a <= 0) return inn; const p = d.lamp.period, i0 = Math.floor(zone.z / p); let lf = 0, lt = 0, lr = 0;
-  for (let k = 0; k < 4; k++) { const i = i0 + [0, 1, 2, -1][k], z = zone.z - (i + .5) * p, q = Math.sin(i * 91.7) * 437.5, on = i >= 0 && (i + .5) * p < d.len && q - Math.floor(q) >= .06 ? U.uZp.value.w / d.lamp.power : 0; U.uLamp.value[k].set(d.lamp.x, d.lamp.y, z, d.lamp.power * .7 * on); lf += on * gs(z + 6, 3.2); lt += on * gs(z + .4, 2.4); lr += on * gs(z - 6, 3.2); }
+  for (let k = 0; k < 4; k++) { const i = i0 + [0, 1, 2, -1][k], z = zone.z - (i + .5) * p, q = Math.sin(i * 91.7) * 437.5, on = i >= 0 && (i + .5) * p < d.len && q - Math.floor(q) >= .06 ? U.uZp.value.w / d.lamp.power * (i === U.uKl.value.x ? U.uKl.value.y : U.uKl.value.z) : 0; U.uLamp.value[k].set(d.lamp.x, d.lamp.y, z, d.lamp.power * .7 * on); lf += on * gs(z + 6, 3.2); lt += on * gs(z + .4, 2.4); lr += on * gs(z - 6, 3.2); }
   U.uLampC.value.copy(_cl.set(d.lamp.color)); W.cl.value.copy(_cl); W.w2.value.lerp(new THREE.Vector3(lf, lt, lr).multiplyScalar(.075), a); return inn; };
 
 /* 下千原橋: a two-span curved-chord Warren through truss of 1963, high over a gorge */
@@ -4284,7 +4299,7 @@ SCN.tunnel = () => {
 
   /* own lamp model: shielded fittings, lamps beyond uCut are dead, a little bounce, glossy reflections on damp surfaces */
   const VA = `varying vec3 P,Q,N_;varying vec2 vT;`, TL = `uniform sampler2D con,soil,soilN,leaf,aspN;uniform float uCut,uRed,uPw;
-float on(float i){if(i<0.||i>${NL - .5})return 0.;float q=fract(sin(i*91.7)*437.5);return step(.06,q)*smoothstep(0.,.3,uCut-i);}
+float on(float i){if(i<0.||i>${NL - .5})return 0.;float q=fract(sin(i*91.7)*437.5);return step(.06,q)*smoothstep(0.,.3,uCut-i)*(abs(i-uKl.x)<.5?uKl.y:uKl.z);}
 vec3 lampP(float i){return vec3(uZp.x,uZp.y,uZn.x-(i+.5)*uZp.z);}
 vec3 tunD(vec3 q,vec3 N){float i0=floor((uZn.x-q.z)/uZp.z);float s=0.,b=0.;
  for(int k=-2;k<=2;k++){float i=i0+float(k),o=on(i);if(o<=0.)continue;vec3 L=lampP(i)-q;float r2=dot(L,L);L/=sqrt(r2);float sh=.10+.90*smoothstep(-.12,.55,dot(-L,vec3(.60,-.80,0.)));s+=o*sh*max(0.,(dot(N,L)+.08)/1.08)/(r2+.5);b+=o*exp(-r2*.009);}
@@ -4946,7 +4961,7 @@ void main(){vec2 sc=vUv*2.-1.;vec3 d=normalize(uBas*vec3(sc*uTan,-1.));
  gl_FragColor=vec4(max(col,0.),gm);}`, Object.assign({uHp: {value: new THREE.Vector4()}, uAtkO: {value: 0}, uDoor: {value: 0}, uRad: {value: 1}, uNdl: {value: new THREE.Vector2(0, .09)}, uSpd: {value: 0}, uHaze: {value: 0}, tPap: {value: papT}, uPap: {value: META.him && META.him.papers ? 1 : 0}, tClk: {value: clkT}, tFM: {value: rtMO.texture}, uMP: {value: new THREE.Matrix4()}, tAtk: {value: null}, uAtkB: {value: new THREE.Matrix3()}, uAtk: {value: new THREE.Vector3(1, 1, 0)}, uAtkQ: {value: new THREE.Vector4(4, 3, 0, 0)}, uAtkC: {value: new THREE.Vector4(0, 0, 1, 1)}, uAtkF: {value: 0}, tHand: {value: handT}, uPale: {value: 0}, uStk: {value: 0}, uCold: {value: 0}, uBrt: {value: 0}, uHand: {value: 0}, uGone: {value: 0}, uDirt: {value: 0}, uBelt: {value: 0}, tO: {value: rtOut.texture}, tM: {value: rtM.texture}, tLive: {value: liveT}, uBas: {value: new THREE.Matrix3()}, uTan: {value: new THREE.Vector2()}, uPax: {value: 1}, uRain: {value: 0}, uTime: U.uTime, uLive: {value: .5}, uMirB: {value: 1}, uAsp: {value: 1}, uWipe: {value: 2.5}}, W, t4('p', pano), t4('s', seatT.woman)));
 const pDown = pass(`uniform sampler2D t;uniform vec2 px;uniform float th;varying vec2 vUv;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)c+=min(texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*px).rgb,vec3(12.));c/=16.;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,l-th)/max(l,1e-4),1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}, th: {value: .7}});
 const pBlur = pass(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.1964;c+=(texture2D(t,vUv+px*1.411).rgb+texture2D(t,vUv-px*1.411).rgb)*.2969;c+=(texture2D(t,vUv+px*3.294).rgb+texture2D(t,vUv-px*3.294).rgb)*.0945;c+=(texture2D(t,vUv+px*5.176).rgb+texture2D(t,vUv-px*5.176).rgb)*.0104;gl_FragColor=vec4(c,1.);}`, {t: {value: null}, px: {value: new THREE.Vector2()}});
-const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes,uYo;uniform vec3 uSunS;varying vec2 vUv;
+const pF = pass(`uniform sampler2D t,b0,b1,e0;uniform vec2 uTan,uMirA;uniform mat3 uBas;uniform float uPer,uExp,uTime,uNight,uGam,uGrn;uniform vec2 uRes,uYo;uniform vec3 uSunS,uPt;varying vec2 vUv;
 float vh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1.,0.)),f.x),mix(vh(i+vec2(0.,1.)),vh(i+vec2(1.,1.)),f.x),f.y);}
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233))+uTime)*43758.5453);}
 vec3 aces(vec3 x){x=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.);}
@@ -4965,11 +4980,11 @@ void main(){vec2 p=vUv-.5;vec4 c4=texture2D(t,vUv);vec3 c=c4.rgb;float gm=uPer<0
  if(gm>.01){vec3 vd=normalize(uBas*vec3((vUv*2.-1.)*uTan,-1.));vec2 g=vec2(atan(vd.x,-vd.z),vd.y);float du=smoothstep(.88,.99,vn(g*340.))*.30+smoothstep(.55,.9,vn(g*vec2(22.,70.)+3.))*.30+.10;c+=(B1*1.25+B0*.40)*du*gm*.45;}
  /* bright lamps at night streak sideways a little */
  if(uNight>.2){vec3 sk=vec3(0.);for(int i=1;i<7;i++){float o=float(i)*.016;sk+=(texture2D(b1,vUv+vec2(o,0.)).rgb+texture2D(b1,vUv-vec2(o,0.)).rgb)*(1.-float(i)/7.);}c+=sk*.030*uNight;}
-  c*=uExp;float v=dot(p,p);c*=1.-.75*v;
+  c*=uExp;float v=dot(p,p);c*=1.-.75*v;if(uPt.z>0.){vec2 q=(vUv-uPt.xy)*vec2(uRes.x/uRes.y,1.);c*=mix(1.,.22+.78*exp(-dot(q,q)*4.5),uPt.z);}
  /* v2.6 the dark that closes in from the edges while the radio calls */
  if(uYo.x>.001){float d=length(p)*1.42+(vn(p*5.+vec2(uYo.y*.21,-uYo.y*.13))-.5)*.20+(vn(p*13.-uYo.y*.31)-.5)*.07;float r=mix(1.28,.16,uYo.x);c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722)))*vec3(.96,1.,1.03),smoothstep(0.,.62,uYo.x)*.94);c*=(1.-smoothstep(r-.52,r,d))*(1.-.30*uYo.x);}
  float l=dot(c,vec3(.2126,.7152,.0722));float sh=exp(-l*7.);c=mix(c,vec3(l),.10);c*=mix(vec3(1.),mix(vec3(1.02,.99,.98),vec3(.86,1.02,1.08),uNight),sh*.8);
- c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uYo: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
+ c=aces(c*1.25);c=pow(c,vec3(uGam/2.2));float g=(hs(floor(vUv*uRes/1.25))-.5);c+=uGrn*g*(.014+.018*(1.-c.g))*(.8+.5*uNight);gl_FragColor=vec4(c,1.);}`, {e0: {value: rtP[1].texture}, uPt: {value: new THREE.Vector3()}, uPer: {value: 0}, uGam: {value: 1}, uGrn: {value: 1}, uTan: pC.u.uTan, uBas: pC.u.uBas, uMirA: {value: new THREE.Vector2()}, t: {value: rtC.texture}, b0: {value: rtB[1].texture}, b1: {value: rtB[3].texture}, uExp: {value: 1}, uTime: {value: 0}, uNight: {value: 0}, uRes: {value: new THREE.Vector2()}, uYo: {value: new THREE.Vector2()}, uSunS: {value: new THREE.Vector3()}});
 let RW = 4, RH = 4; const SUN_V = new THREE.Vector3();
 const sizeRT = (w, h) => { RW = w; RH = h; rtOut.setSize(w, h); rtC.setSize(w, h); rtB[0].setSize(w >> 2, h >> 2); rtB[1].setSize(w >> 2, h >> 2); rtB[2].setSize(w >> 4, h >> 4); rtB[3].setSize(w >> 4, h >> 4); for (const [i, s] of [[0, 2], [1, 2]]) rtP[i].setSize(Math.max(2, w >> s), Math.max(2, h >> s)); pF.u.uRes.value.set(w, h); pC.u.uAsp.value = w / h; };
 const drawAll = () => {
@@ -4988,20 +5003,20 @@ const drawAll = () => {
 /* ---------- v2.2 the one who gets in or out really walks ----------
    A light body on 18 bones (tools/walk22.py, tools/packwalk.py): one walking cycle of 24 steps plus standing still. It turns the way it goes, and its feet move as far as the ground does */
 const WK = {on: false, k: '', ph: 0, hd: 0, w: 0, fa: 0, fw: 0}, WKM = {}, WKV = {woman: 1.1, man: 1.2, boy: 1.22, granny: .7, worker: 1.0};
-const wkDrop = keep => { for (const k in WKM) if (k !== keep && !(WK.on && WK.k === k)) { const p = WKM[k]; delete WKM[k]; p.then(o => { if (!o) return; S.remove(o.m); o.m.geometry.dispose(); WKS.sc.remove(o.kd); o.kd.material.dispose(); o.m.material.uniforms.tx.value.dispose(); o.m.material.dispose(); }); } };
+const wkDrop = keep => { for (const k in WKM) if (k !== keep && !(KG && KG.k === k) && !(WK.on && WK.k === k)) { const p = WKM[k]; delete WKM[k]; p.then(o => { if (!o) return; S.remove(o.m); o.m.geometry.dispose(); WKS.sc.remove(o.kd); o.kd.material.dispose(); o.m.material.uniforms.tx.value.dispose(); o.m.material.dispose(); }); } };
 /* ---------- the shadows of the one who walks: his shape seen from the sun and from the two headlights, drawn once a frame before anything else ---------- */
 var WKS = {t: null, sc: new THREE.Scene(), cam: new THREE.Camera(), w: {value: 0}, c: new THREE.Color()};
 const wkMould = (m, g) => { const M = m.material, vs = M.vertexShader.slice(COMMON.length), un = {kW: WKS.w}; for (const k of ['uB', 'uPos', 'uHd', 'tx']) un[k] = M.uniforms[k];
   const v = vs.replace('void main(){', 'uniform float kW;varying float kd_;void main(){').replace(/gl_Position=[^;]*;\}\s*$/, 'vec3 k=kW<.5?kaS(q):kaL(q,kW-1.);kd_=k.z;gl_Position=vec4(k.xy*2.-1.,.5-(k.z-2.2)*.12,1.);}');
   const d = new THREE.Mesh(g, SM(v, `uniform sampler2D tx;varying vec2 uv_;varying float kd_;void main(){bool hr=uv_.x<.5&&uv_.y>.5||uv_.x>.5&&uv_.y>.5&&uv_.x<.75;if(hr&&texture2D(tx,uv_).a<.4)discard;gl_FragColor=vec4(max(kd_,.02),0.,0.,1.);}`, un, {side: THREE.DoubleSide})); d.frustumCulled = false; d.visible = false; WKS.sc.add(d); return d; };
-WKS.draw = () => { const K = WKS, o = WK.o, on = WK.on && o && o.kd && o.m.visible; if (!on) { U.kOn.value.set(0, 0, 0); return; }
+WKS.draw = () => { const K = WKS, wk = WK.on && WK.o && WK.o.kd && WK.o.m.visible, o = wk ? WK.o : KG && KG.f && KG.kd && KG.m.visible ? KG : null; kgView(); U.uKy.value.w = 0; if (!o) { U.kOn.value.set(0, 0, 0); return; }
   if (!K.t) { K.t = new THREE.WebGLRenderTarget(2048, 1024, {type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter}); U.kT.value = K.t.texture; }
-  const p = o.m.material.uniforms.uPos.value, L = U.uSunD.value, c = U.uSunC.value, h = U.uHead.value, sun = L.y > .03 && Math.max(c.r, c.g, c.b) > .004, hd = p.z < -2.9 && Math.max(h.r, h.g, h.b) > .0005 && p.z > -45;
-  U.kC.value.set(p.x, .88, p.z); U.kSl.value.copy(L); U.kSr.value.set(L.z, 0, -L.x).normalize(); U.kSu.value.crossVectors(L, U.kSr.value); if (!sun && !hd) { U.kOn.value.set(0, 0, 0); return; }
+  const p = o.m.material.uniforms.uPos.value, key = !wk && KG.ky > .02 && p.z > -100, L = key ? KG.L : U.uSunD.value, c = U.uSunC.value, h = U.uHead.value, sun = key || L.y > .03 && Math.max(c.r, c.g, c.b) > .004, hd = p.z < -2.9 && Math.max(h.r, h.g, h.b) > .0005 && p.z > -45;
+  U.kC.value.set(p.x, wk ? .88 : p.y + 1.02, p.z); U.kSl.value.copy(L); U.kSr.value.set(L.z, 0, -L.x).normalize(); U.kSu.value.crossVectors(L, U.kSr.value); if (!sun && !hd) { U.kOn.value.set(0, 0, 0); return; }
   const rt = R.getRenderTarget(), ac = R.autoClear, al = R.getClearAlpha(); R.getClearColor(K.c); R.setClearColor(0, 0); R.autoClear = false; for (const q of K.sc.children) q.visible = q === o.kd;
   K.t.viewport.set(0, 0, 2048, 1024); R.setRenderTarget(K.t); R.clear(); const one = (i, x, y, n) => { K.w.value = i; K.t.viewport.set(x, y, n, n); R.setRenderTarget(K.t); R.render(K.sc, K.cam); }; if (sun) one(0, 0, 0, 1024); if (hd) { one(1, 1024, 0, 512); one(2, 1024, 512, 512); }
-  R.setRenderTarget(rt); R.autoClear = ac; R.setClearColor(K.c, al); const f = WK.fa; U.kOn.value.set(sun ? f : 0, hd ? f : 0, 0); };
-const wkLoad = k => WKM[k] || (wkDrop(k), WKM[k] = (async () => { const get = async (f, t) => { for (let i = 0; i < 4; i++) { try { const r = await fetch('img/' + f); if (r.ok) return await r[t](); } catch (e) {} await new Promise(r => setTimeout(r, 500 * (i + 1))); } throw new Error(f); };
+  R.setRenderTarget(rt); R.autoClear = ac; R.setClearColor(K.c, al); const f = wk ? WK.fa : KG.fa; U.kOn.value.set(sun && !key ? f : 0, hd ? f : 0, 0); if (key) { const a = KG.ky * KG.kf * KGP.pool; U.uKy.value.set(KG.C.x * a, KG.C.y * a, KG.C.z * a, Math.min(1, KG.ky) * KGP.sh); } };
+const wkLoad = k => { if (!WKM[k]) wkDrop(k); return wkGet(k); }, wkGet = k => WKM[k] || (WKM[k] = (async () => { const get = async (f, t) => { for (let i = 0; i < 4; i++) { try { const r = await fetch('img/' + f); if (r.ok) return await r[t](); } catch (e) {} await new Promise(r => setTimeout(r, 500 * (i + 1))); } throw new Error(f); };
   const [H, bl] = await Promise.all([get(`php_wk_${k}.json`, 'json'), get(`wk_${k}.webp`, 'blob')]), im = new Image(), u = URL.createObjectURL(bl); await new Promise((ok, ng) => { im.onload = ok; im.onerror = ng; im.src = u; }); URL.revokeObjectURL(u);
   const t = new THREE.Texture(im); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true;
   const b = Uint8Array.from(atob(H.b), c => c.charCodeAt(0)).buffer, n = H.nv, g = new THREE.BufferGeometry(); let o = 0; const at = (nm, T, c, norm) => { const a = new T(b, o, n * c); g.setAttribute(nm, new THREE.BufferAttribute(a, c, norm)); o += a.byteLength; };
@@ -5067,8 +5082,8 @@ const doorStep = (dt, v) => { const w = G.door ? 1 : 0; if (w !== DR.want) { DR.
 /* where the one at the stop walks: past the front window, round the open door, to the doorway; and the other way, on along the road past the window, or just a few steps, to stand there and look */
 const DOORWAY = [-1.12, 1.72], walk = (p, end, hd, fa) => { const q = wkPath(p), P = DR.path = {q, L: q[q.length - 1][2], d: 0, v: 0, sp: WKV[st.kind], end}; DR.gz = 0; ghost.visible = true; wkOn(st.kind, hd, fa); return wkTime(P); };
 /* the seconds it takes are handed back */
-const outside = (inn, on) => { const o = ghost.material.uniforms.uObj.value; if (inn) { const x = o.x - 3.35, z = o.z + 1.25; return walk([[x, z], [-2.72, Math.min(.2, z + 1.5)], [-2.10, 1.25], DOORWAY], 'in', Math.atan2(EYE.x - x, EYE.z - z), 1); } if (on) return walk([DOORWAY, [-2.05, 1.45], [-2.55, .2], [-2.80, -2], [-2.95, -5], [-3.0, -11]], 'on', -Math.PI / 2, 0); return walk([DOORWAY, [-1.85, 1.55], [-2.55, .55]], 'look', -Math.PI / 2, 0); },
-  outsideOff = hide => { if (hide && DR.path && DR.path.end === 'in' && WK.on && WK.fw) { WK.fw = 0; DR.path.gone = 1; return; } if (!DR.path && !WK.on) return; DR.path = null; WK.fw = 0; wkOff(); const o = ghost.material.uniforms.uObj.value; o.x = o.y = 0; if (hide) ghost.visible = false; };
+const outside = (inn, on) => { const o = ghost.material.uniforms.uObj.value; if (inn) { const x = o.x - 3.35, z = o.z + 1.25; return walk([[x, z], [-2.44, Math.min(.2, z + 1.5)], [-2.02, 1.25], DOORWAY], 'in', Math.atan2(EYE.x - x, EYE.z - z), 1); } if (on) return walk([DOORWAY, [-1.92, 1.45], [-2.18, .2], [-2.20, -2], [-2.60, -5], [-3.0, -11]], 'on', -Math.PI / 2, 0); return walk(zone.def && zone.z > -6 && zone.z - zone.def.len < 6 && zone.name !== 'kado' ? /* a wall or a kerb beside the road */ [DOORWAY, [-1.36, 1.95], [-1.42, 2.5]] : [DOORWAY, [-1.78, 1.55], [-2.02, .75]], 'look', -Math.PI / 2, 0); },
+  outsideOff = hide => { if (hide && DR.path && DR.path.end === 'in' && WK.on && WK.fw) { WK.fw = 0; DR.path.gone = 1; return; } if (!DR.path && (!WK.on || WT.on)) return; DR.path = null; WK.fw = 0; wkOff(); const o = ghost.material.uniforms.uObj.value; o.x = o.y = 0; if (hide) ghost.visible = false; };
 /* he looks over his shoulder at the door, and back to the road. A hand on the screen, or the mirror button, takes over at once */
 const GL = {s: 0, t: 0, y: 0, p: 0}; const glance = (by = 0) => { GL.by = by; if (drag || st.mirror || G.atk) return; Object.assign(GL, {s: 1, t: 0, y: st.ty, p: st.tp}); }, glanceBack = () => { if (GL.s === 1) Object.assign(GL, {s: 2, t: 0, y: st.ty, p: st.tp}); };
 const glStep = dt => { if (!GL.s) return; if (drag || st.mirror || G.atk || !G.on) { GL.s = 0; return; } GL.t += dt; const e = x => x * x * (3 - 2 * x), k = e(clampD(GL.t / (GL.s === 1 ? .75 : .85))), b = GL.s === 2, far_ = cam.aspect < .8 ? 2.2 : 2.06; let to = b ? st.yaw0 : far_; if (!b && DR.path && ghost.visible && (GL.by || DR.path.end === 'in')) { const o = ghost.material.uniforms.uObj.value; to = Math.max(st.yaw0, Math.min(GL.by ? 1.32 : far_, Math.atan2(EYE.x - (o.x - 3.35), EYE.z - (o.z + 1.25)) + (GL.by ? -.10 : .12))); } /* his eyes go with the one who walks */ st.ty = mix(GL.y, to, k); st.tp = mix(GL.p, b ? -.06 : -.10, k); if (b && GL.t > .85 || GL.t > 9) GL.s = 0; };
@@ -5216,7 +5231,7 @@ const TALE = {
       ['眼鏡なしじゃ、困るでしょう', '車の下に潜る仕事なのに。昔からそうなんです'],
       ['整備の人なら、顔を知ってるかもしれません', '背の高い、左利きの人です。いつもお世話になってます', 'どうでしょう。事務の人なので、外には出ないんです'],
       ['いつもは、バスですか', '普段は届けないんです。今日はなんだか、気になって', 'ええ。昼間の勤めなので、普段は朝に寄るんです']],
-      done: '車庫の灰皿の横に、眼鏡の箱が置いてあった', freed: '記録では、三号車に女の客を乗せた夜が一度だけある。去年の、祭りの晩だ'},
+      done: '車庫の灰皿の横に、眼鏡の箱が置いてあった', freed: '去年の祭りの晩の記録に、三号車が女の客を一人乗せた、とある。降ろした記録は、無い'},
     shrine: {say: '水神さまの前まで、お願いします', bye: 'この鳥居の前で結構です。どうも', t: [
       ['水神さまに、お参りですか', 'お祭りの当番で。提灯の支度が、まだなんです'],
       ['今年も、夜店は出ますか', '去年より三つ減りました。金魚すくいは残りますよ'],
@@ -5234,10 +5249,10 @@ const TALE = {
       ['エレベーターは、無いんですか', '無いんです。荷物が多い日は、二回に分けて上がります'],
       ['団地の夜は、静かでしょう', '下の階のピアノが聞こえるんです。下手だけど、好きで', 'うちは一階なので、表の車の音が少し'],
       ['明かりのついてる部屋、減りましたね', 'うちの階段は、もう三軒だけです', 'エレベーターの前の電球も、切れたままなんです']],
-      done: '四階の窓の明かりは、走り出してから消えた', freed: '三号棟の四階は、去年の春からずっと空き部屋だという'},
+      done: '四階の窓の明かりは、走り出してから消えた', freed: '三号棟のその部屋は、去年の春からずっと空いているという'},
     school: {say: '月尾の、分校まで行けますか', bye: '門の前でいいです。助かりました', t: [
       ['分校、まだやってるんですか', '今は集会所なんです。会合の鍵当番で'],
-      ['分校の、ご出身ですか', '最後の卒業生です。同級生は、二人だけでした'],
+      ['分校の、ご出身ですか', 'ここの卒業生です。同級生は、二人だけでした'],
       ['校庭の桜、まだありますか', 'あります。毛虫がひどくて、今年は誰も近づきません', 'さあ……。あの学校には、入ったことがなくて'],
       ['懐かしいでしょう', '廊下の匂いだけは、ずっと同じなんです', 'ええ。同級生が四十人もいて、にぎやかでした']],
       done: '分校の窓に、電灯が一つついた', freed: '分校の黒板に、日直の名前が一つ。消した跡があった'},
@@ -5252,13 +5267,13 @@ const TALE = {
       ['お店は、長いんですか', '祖父の代からです。最近は、電池と洗剤ばかり売れて'],
       ['跡は、継がれるんですか', '兄が継ぎました。私は口を出すだけです', 'どうでしょう。お店の人とは、話したこともなくて'],
       ['棚卸しは、何時までかかるんです', '毎年、日付が変わります。アイスが出るので頑張れます', '棚卸し？ 電球を一つ、買うだけですよ']],
-      done: '店の奥で、数を読み上げる声がしていた', freed: 'あの店の二階は、物置だという。女の人が住んでいたことはない'},
+      done: '店の奥で、数を読み上げる声がしていた', freed: '店の人に聞いた。昨夜は、棚卸しはしていなかったという'},
     house: {say: '大沢の、神戸さんのお宅まで', bye: '門の明かり、つけてくれてる。ここで大丈夫です', t: [
       ['神戸さんの、お身内ですか', '友達の家なんです。赤ちゃんが生まれて、お祝いに'],
       ['それは、おめでたいですね', '女の子です。もう、首が据わったそうですよ'],
       ['お祝いは、何を', 'よだれ掛けを縫ったんです。不器用なので、曲がってます', 'お酒です。息子さんが、飲めるようになったらって'],
-      ['今夜は、お泊まりですか', '最終のバスで帰ります。夜泣きの邪魔になるので', 'ええ。あの家、いまは誰も住んでいないので、気楽です']],
-      done: '門の内側で、赤ん坊の泣き声と笑い声がした', freed: '神戸さんの家に、昨夜の客はなかった。赤ん坊もいないという'}
+      ['今夜は、お泊まりですか', 'いえ、友達のご主人が送ってくれます。夜泣きの邪魔になるので', 'ええ。あの家、いまは誰も住んでいないので、気楽です']],
+      done: '門の内側で、赤ん坊の泣き声と笑い声がした', freed: '神戸さんの家に電話をした。昨夜は、誰も来なかったという'}
   },
   man: {
     garage: {say: '上仁田の車庫前まで。……急ぎませんので', bye: 'ここですね。助かりました', t: [
@@ -5284,7 +5299,7 @@ const TALE = {
       ['お子さん、楽しみにしてるでしょう', '下の子がまだ五つで。起きててくれるといいんですが'],
       ['お土産は、何か', '駅で買った饅頭です。毎回同じで、怒られるんですよ', '毎日のことなので。土産なんて、買いませんよ'],
       ['お電話は、されましたか', '駅から。カレーを温めておくそうです', '一人暮らしなので。かける相手がいないんです']],
-      done: '四階のベランダから、小さい手が振られていた', freed: '三号棟の郵便受けは、テープで全部ふさがれていた'},
+      done: '四階のベランダから、小さい手が振られていた', freed: '三号棟のその部屋の郵便受けは、テープでふさがれていた'},
     school: {say: '月尾の分校まで。場所、わかりますか', bye: '門の前で結構です。もう、始まってる時間だな', t: [
       ['分校に、何のご用で', '同窓会です。集まるのは四人だけですが'],
       ['何年ぶりですか', '三十年です。担任がまだ元気で、それが一番怖い'],
@@ -5308,7 +5323,7 @@ const TALE = {
       ['どちらが、お強いんですか', '向こうです。八年やって、勝ったのは二回です'],
       ['今夜は、勝てそうですか', '駅で本を読んできました。……付け焼き刃です', '駒の動かし方も、知らないんです'],
       ['遅くまで、指すんですか', '奥さんが電気を消すまでです', 'いえ、玄関で荷物を渡して、すぐ帰ります']],
-      done: '縁側で、駒を打つ音が一つした', freed: '神戸さんは、将棋は指さないそうだ'}
+      done: '縁側で、駒を打つ音が一つした', freed: '神戸さんは、昨夜は誰とも将棋の約束をしていなかったという'}
   },
   boy: {
     garage: {say: 'えっと、上仁田の車庫前まで、お願いします', bye: 'あ、車庫の明かり、ついてる。ここでいいです。ありがとうございました', t: [
@@ -5434,7 +5449,7 @@ const TALE = {
       ['休みなしで、大変ですね', '水ってのは、休みの前に漏れるって決まってるんだ'],
       ['古い建物ですからね', '配管がもう寿命だ。だましだましだよ', '去年建ったばかりだろ、あそこは'],
       ['すぐ、直りそうですか', '元栓さえ閉まりゃな。まあ、三十分だ', '何がだ。俺は、寝に帰るだけだよ']],
-      done: '三号棟の三階で、懐中電灯が天井を照らしていた', freed: '三号棟の四階は、去年の夏から水道が止めてある'},
+      done: '三号棟の三階で、懐中電灯が天井を照らしていた', freed: '水が漏れたという部屋の、上の階は、去年の夏から水道が止めてある'},
     school: {say: '月尾の分校まで。……わかるだろ、沢の上のとこだ', bye: 'よし、ここで頼む。鍵当番は、もう来てるはずだ', t: [
       ['分校の、修理ですか', '集会所の時計が止まったってんでな。鳴らないと寂しいとさ'],
       ['時計も、直すんですか', '古いのは、油を差せば動くもんだ'],
@@ -5468,7 +5483,7 @@ const LATE = {woman: '遅くにすみません。', man: '夜分にどうも。'
 const TALK = [
   {q: '今日も暑かったですね', who: {woman: '本当に。日が傾いても、まだ蒸しますね', man: 'ええ。上着を着てきたのが間違いでした', boy: 'Tシャツ、これで三枚目です', granny: '朝顔がね、昼にはしおれちゃって', worker: '水を四リットル飲んだよ。それでも足りない'}},
   {q: 'ひと雨来そうですね', rain: 'よく降りますね', who: {woman: '洗濯物、出しっぱなしなんです', man: '傘、会社に置いてきました', boy: '自転車、駅に置きっぱなしなんですよ', granny: '朝から膝が痛むから、降ると思ってたのよ', worker: '明日の足場が心配だな'}},
-  {q: '前にも、お乗せしましたか', nw: 1, who: {woman: 'いえ、初めてです。……たぶん', man: 'いえ、こちらは初めてで', boy: 'タクシー自体、初めてです', granny: 'さあ、どうだったかしらねえ', worker: 'いや、いつもは仲間の車だよ'}},
+  {q: '前にも、お乗せしましたか', nw: 1, who: {woman: 'いえ、初めてです。……たぶん', man: 'さあ。タクシーは、たまにしか使わないので', boy: 'いえ。いつもは、自転車なので', granny: 'さあ、どうだったかしらねえ', worker: 'いや、いつもは仲間の車だよ'}},
   /* the festival: seven days, and what is said about them */
   {q: 'お祭りの間は、人が増えますね', who: {woman: 'この七日だけ、よそへ出た人も戻ってきますから', man: 'どこの宿も満室でしたよ。こんなに混むとは', boy: '普段は誰もいないのに、変な感じです', granny: 'みんな、帰ってくるのよ。七日だけね', worker: 'どこの誰だか、分からねえ顔が増えるな'}},
   {q: 'お祭りの言い伝え、ご存じですか', who: {woman: '亡くなった人が帰ってくる、って話ですよね。子供の頃は、信じてました', man: '迷信でしょう。でも母は毎年、お膳を一つ多く出すんです', boy: 'ばあちゃんは信じてます。夜は振り返るな、って', granny: '運転手さん、よその人ね。……そのうち、分かるわよ', worker: 'さあな。ただ、祭りの七日は、誰も川の仕事はやらねえよ'}},
@@ -5476,7 +5491,7 @@ const TALK = [
   {q: '冷房、寒くないですか', who: {woman: 'ちょうどいいです。生き返りました', man: '少しだけ弱めてもらえますか', boy: '最高です', granny: '膝掛けがあるから平気よ', worker: 'もっと強くてもいいぞ'}},
   {q: '窓、少し開けましょうか', dry: 1, who: {woman: '風、気持ちいいですね。草の匂いがします', man: 'ええ。山の空気は違いますね', boy: '虫が入りませんか', granny: '髪が乱れるから、少しだけね', worker: '煙草は我慢してるからな。助かるよ'}},
   /* the place: upland Joshu, stone-walled fields, charcoal, the pass to Shinshu */
-  {q: 'ねぎの時期には、まだ早いですね', who: {woman: 'お歳暮の頃ですよね。母が毎年送ってくれるんです', man: '取引先に、必ずねだられるんですよ', boy: 'すき焼きの時だけ、好きです', granny: '夏はこんにゃくだいね。刺身にして、酢味噌で', worker: '畑は今が一番、草がおっかねえんさ'}},
+  {q: 'ねぎの時期には、まだ早いですね', who: {woman: 'お歳暮の頃ですよね。親戚が、毎年送ってくれるんです', man: '取引先に、必ずねだられるんですよ', boy: 'すき焼きの時だけ、好きです', granny: '夏はこんにゃくだいね。刺身にして、酢味噌で', worker: '畑は今が一番、草がおっかねえんさ'}},
   {q: 'この時期は、雷がおっかないですね', who: {woman: '子供の頃は、蚊帳に逃げ込みました', man: '高前の支店は、先週それで停電しましたよ', boy: '部活、それで二回中止です', granny: 'お雷さまが鳴ると、涼しくなるんさ', worker: '足場の上で鳴られると、生きた心地がしねえ'}},
   {q: '石垣の畑、立派なもんですね', to: 105, who: {woman: '祖父が積んだって、よく自慢されました', man: 'あんな急な所を、よく耕しますね', boy: 'あそこの手伝い、お駄賃が西瓜なんです', granny: '転げ落ちないように、鍬を打つんだよ', worker: '積んだ奴の腕がいいんさ。百年は動かねえ'}},
   {q: '炭焼きの煙も、見なくなりましたね', to: 170, who: {woman: '祖母の家は、冬はまだ火鉢なんです', man: 'この奥が本場だったそうですね', boy: '分校の裏に、窯の跡がありますよ', granny: '主人も若い頃は焼いてたんさ。顔が真っ黒でね', worker: '窯を直せるのは、もう俺くらいだんべ'}},
@@ -5485,7 +5500,7 @@ const TALK = [
   {q: '日が長いですね', to: 95, who: {woman: 'まだこんなに明るいのに、もう夕飯の時間なんですね', man: '会社を出た時間を、間違えた気になります', boy: '部活、日が沈むまで終わらないんです', granny: 'ひぐらしが鳴いてるうちは、明るいのよ', worker: '明るいうちは、仕事が終わらん'}},
   {q: 'ひぐらし、鳴いてますね', to: 110, dry: 1, who: {woman: '子供の頃、あの声が帰る合図でした', man: '街じゃ聞きませんね。いい声です', boy: '夏休みって感じしますね', granny: '今年は少し、早いようね', worker: '虫も定時で上がりゃいいのにな'}},
   {q: '西日、まぶしくないですか', to: 80, dry: 1, who: {woman: '大丈夫です。帽子、持ってくればよかった', man: '少し。でも、久しぶりに夕日を見ました', boy: '大丈夫です。寝ちゃいそうですけど', granny: '平気よ。お日さまはありがたいの', worker: '一日浴びてんだ、今さらだよ'}},
-  {q: '夕方の放送、もう流れましたかね', to: 100, who: {woman: 'さっき聞こえました。あれ、少し寂しいですよね', man: '子供の頃から、同じ曲ですね', boy: 'あれ鳴ると、腹が減るんです', granny: 'あれが鳴ったら、帰らなきゃいけないの。昔からね', worker: '現場じゃ、あれが終わりの合図さ'}},
+  {q: '夕方の放送、もう流れましたかね', from: 62, to: 100, who: {woman: 'さっき聞こえました。あれ、少し寂しいですよね', man: '子供の頃から、同じ曲ですね', boy: 'あれ鳴ると、腹が減るんです', granny: 'あれが鳴ったら、帰らなきゃいけないの。昔からね', worker: '現場じゃ、あれが終わりの合図さ'}},
   /* dusk */
   {q: '一番星、出てますね', from: 110, to: 190, dry: 1, who: {woman: '本当だ。久しぶりに空を見ました', man: 'この辺は、星がよく見えますね', boy: 'あれ、金星らしいです。理科で習いました', granny: 'お願いごとは、もう間に合ってるの', worker: '明日も晴れか。参ったな'}},
   {q: '夕飯は、もう済みましたか', meal: 1, from: 90, to: 230, who: {woman: 'まだなんです。冷やし中華にしようかな', man: '駅で立ち食いそばを。……二杯', boy: 'まだです。腹、鳴ってるの聞こえました？', granny: 'お素麺をね。夏はそればっかり', worker: '飯より先に、冷たいのを一本だな'}},
@@ -5620,7 +5635,7 @@ const lostText = f => { const l = f.lost, n = l.t.split(/[がを]/)[0]; if (!l.o
   if (l.do === 1) return l.key ? ['持ち帰った。乾かすと、札の字が読めた。「三」とある', 0] : [`持ち帰った。朝、枕もとの畳が、${n}の形に濡れていた`, 0]; return l.do === 0 ? ['会社に届けた。朝、配車係は「何も預かっていない」と言った', 0] : ['窓から捨てた。朝、車庫の門の前に、同じ物が落ちていた', 0]; };
 
 /* ---------- asking the office: three times a night ---------- */
-const ASKQ = [['乗せた記録', '三号車です。いまのお客さまを、前に乗せた記録はありますか', ['先月、二号車がお乗せしています。普通の方です。どうぞ。', 'お電話をよくいただく方です。どうぞ。'], ['記録では、同じ方をいま、二号車がお乗せしています。どうぞ。', 'ありません。……その場所からは、三年、誰も乗っていません。どうぞ。'], '記録は、見当たりません。初めての方かと。どうぞ。'],
+const ASKQ = [['乗せた記録', '三号車です。いまのお客さまを、前に乗せた記録はありますか', ['先月、二号車がお乗せしています。普通の方です。どうぞ。', 'お電話をよくいただく方です。どうぞ。'], ['記録では、同じ方をいま、二号車がお乗せしています。どうぞ。', 'ありません。……三号車は、いま、空車のはずですが。どうぞ。'], '記録は、見当たりません。初めての方かと。どうぞ。'],
   ['行き先に電話', '三号車です。行き先に、電話を入れてもらえますか', ['つながりました。お待ちだそうです。どうぞ。', '話し中です。どなたかは、いらっしゃいますね。どうぞ。'], ['つながりました。……その方なら、もう着いているそうです。どうぞ。', 'お約束は、無いそうです。どうぞ。'], 'どなたも、お出になりません。どうぞ。'],
   ['尋ね人の届け', '三号車です。尋ね人の届けは、出ていますか', ['今夜は、一件も出ていません。どうぞ。', '出ていますが、小さいお子さんです。どうぞ。'], ['似た方の届けが、一件あります。日付は、去年の夏です。どうぞ。', '……似た方が、昨日、見つかっています。どうぞ。'], '似た方の届けが、一件あります。詳しくは、朝にならないと。どうぞ。']];
 const askUI = () => { const t = TT.tr(`無線 ${Math.max(0, G.q ?? 3)}`), e = $('gask'); if (e.textContent.replace(/\u2060|\u200b/g, '') !== t) e.textContent = t; e.disabled = G.busy || G.over || G.calling || !!G.talking || !(G.q > 0); };
@@ -5680,14 +5695,14 @@ const STUCK = {woman: '……いいえ。着くまで、乗っています', man
 
 /* ---------- the last fare ---------- */
 const FIN = {dest: {id: 'bridge', place: '下千原橋', stop: '下千原橋', len: 112}, tale: {say: '……下千原橋まで、お願いします', bye: 'ここです。……ここからは、二人で歩いて行けますから', t: [], done: '', freed: ''}};
-const finLines = () => { const s = (save.cl || []), L = [[.10, '運転手', '雨、降りませんでしたね'], [.16, '客', 'ええ。傘、要りませんでした。赤いの、持ってきたんですけど'], [.27, '客', s.includes('sister') ? '妹が、乗ったでしょう。お守りを置いていったって、聞きました' : '妹が、まだ捜しているんです。いつか、乗せてあげてください'], [.39, '運転手', '……去年の祭りの晩の、お客さんですね'], [.46, '客', '前の運転手さん、終わりの時間だったのに、乗せてくれて。嬉しかったんです'], [.58, '客', s.includes('son') ? '息子さんの太鼓、上手になりましたね。……あの人が、そう言っています' : '先にドアを、開けてくれたんです。ちゃんと、覚えています'], [.69, '客', 'あの人、まだこの車に乗っているつもりなんです。……一緒に、連れて帰りますね'], [.80, '無線', '三号車、三号車。……もう、上がっていいですよ。どうぞ。']]; return L; };
+const finLines = () => { const s = (save.cl || []), L = [[.10, '運転手', G.rained ? '雨、上がりましたね' : '雨、降りませんでしたね'], [.16, '客', G.rained ? 'ええ。傘、持ってきてよかった。……赤いの' : 'ええ。傘、要りませんでした。赤いの、持ってきたんですけど'], [.27, '客', s.includes('sister') ? '妹が、乗ったでしょう。お守りを置いていったって、聞きました' : '妹が、まだ捜しているんです。いつか、乗せてあげてください'], [.39, '運転手', '……去年の祭りの晩の、お客さんですね'], [.46, '客', '前の運転手さん、終わりの時間だったのに、乗せてくれて。嬉しかったんです'], [.58, '客', s.includes('son') ? '息子さんの太鼓、上手になりましたね。……あの人が、そう言っています' : '先にドアを、開けてくれたんです。ちゃんと、覚えています'], [.69, '客', 'あの人、まだこの車に乗っているつもりなんです。……一緒に、連れて帰りますね'], [.80, '無線', '三号車、三号車。……もう、上がっていいですよ。どうぞ。']]; return L; };
 const finStep = p => { const L = G.finL; if (L && L.length && p > L[0][0] && G.over === false) { const [, w, t] = L.shift(); if (w === '無線') { rx(); wire(3.4); } say(w, t, 5.4); } };
 const ends = k => { const e = save.ends || (save.ends = []); if (!e.includes(k)) e.push(k); };
 /* seven nights. The dead are only here for these */
 const DAYS = 7, fest = d => `七月${kan(19 + Math.min(d, DAYS))}日　夏祭り${kan(Math.min(d, DAYS))}日目`;
 /* what the radio lets slip on fixed mornings, whoever the passengers were */
-const MILE = {3: '「去年の夏祭りの最後の晩から行方が分からない、上仁田交通の運転手、真壁洋介さんについて、警察は、情報の提供を呼びかけています」', 5: '「下千原橋の下流で、タクシーの部品が見つかりました。去年の夏祭りの晩に、運転手ごと消えた車のものとみられます」'};
-const mile = () => { const k = [3, 5].find(d => save.day >= d && !(save.nw || []).includes(d)); if (!k) return ''; (save.nw = save.nw || []).push(k); return MILE[k]; };
+const MILE = {3: '「去年の夏祭りの最後の晩から行方が分からない、上仁田交通の運転手、真壁洋介さんについて、警察は、情報の提供を呼びかけています」', 5: '「下千原橋の下流で、タクシーの部品が見つかりました。去年の夏祭りの晩に、運転手ごと消えた車のものとみられます」', x: '「下千原橋の下で見つかったタクシーは、去年の夏祭りの晩に、運転手ごと消えた車と確かめられました」'};
+const mile = () => { const k = [3, 5].find(d => save.day >= d && !(save.nw || []).includes(d)); if (!k) return ''; (save.nw = save.nw || []).push(k); return k === 5 && (save.cl || []).includes('sister') ? MILE.x : MILE[k]; };
 /* the story he tells about himself, once for every new game. Nothing here about what became of the driver before him */
 const PRO = ['去年の秋、私は山あいにある上仁田という町に引っ越してきた。', '前任の運転手が突然いなくなったらしく、その欠員を埋める形で、上仁田交通に就職した。', 'この土地には、少し変わった言い伝えがある。', '毎年、夏祭りの時期になると、死者がこの世に帰ってくるのだという。', 'よそ者の私には、そんな話も田舎に残る古い迷信にしか思えなかった。', 'この町に来て、初めての夏を迎える。', '祭りの支度が進む町を眺めながら、私は今日もいつも通り、タクシーのハンドルを握った。'];
 let proT = 0; const proAll = () => { clearTimeout(proT); $('ptx').classList.add('all'); $('pgo').textContent = '出勤する'; $('pgo').className = 'go'; };
@@ -5709,16 +5724,16 @@ const goOn = () => { if (save.day > DAYS) endC(); else if (!save.pro) prologue()
 
 /* the last call: the office asks for the same thing as a year ago */
 const closing = async at => { if (isFin() && !G.finN) { lastCall(at); return; } G.endAt = Math.min(END, at);
-  if (!G.home && at < END && !G.old) { const id = run, s = $('say'); s.style.zIndex = 9; rx(); if (A) wire(2.8); say('無線', '三号車。今夜は、もう上がってください。どうぞ。', 4.6); await wait(5); s.hidden = true; s.style.zIndex = ''; if (id !== run) return; }
+  if (!G.home && at < END && !G.old && !ruleOn('do', 'lie')) { const id = run, s = $('say'); s.style.zIndex = 9; rx(); if (A) wire(2.8); say('無線', '三号車。今夜は、もう上がってください。どうぞ。', 4.6); await wait(5); s.hidden = true; s.style.zIndex = ''; if (id !== run) return; }
   report(); };
-const lastCall = async at => { const id = run; G.finN = 1; G.rule = null; $('say').hidden = true; rx(); if (A) wire(3.2); await card('無線', '車庫へ戻る道で、無線が鳴った。／「三号車、三号車。……もう一人だけ、乗せてくれ。／下千原橋まで。どうぞ」', ['迎えに行く']); if (id !== run) return; fare(Math.max(318, Math.min(at, 408)), {fin: 1, kind: 'woman', kaii: false, now: 1, land: 1}); };
+const lastCall = async at => { const id = run; G.finN = 1; G.rule = null; $('say').hidden = true; rx(); if (A) wire(3.2); await card('無線', '車庫へ戻る道で、無線が鳴った。／「三号車、三号車。……もう一人だけ、乗せてくれ。／下千原橋まで。どうぞ」', ['迎えに行く']); if (id !== run) return; fare(Math.max(396, Math.min(at, 408)), {fin: 1, kind: 'woman', kaii: false, now: 1, land: 1}); };
 /* after an ending: a new summer. What was learned is kept unless everything has been said */
 /* v2.6.1 the regulars begin again with each new run: the driver is meeting them for the first time. What was learned (cl) stays */
 const anew = all => { save = Object.assign(FRESH(), {seen: save.seen, ends: save.ends}, all ? {} : {cl: save.cl}); keep(); $('fade').className = ''; toFree(); titleText(); mode('title'); };
 const finEnd = async () => { shiftS = ''; const id = run, i = await card('下千原橋', '橋の向こうは、まだ暗い。時計は、午前零時を指している。／後ろの席には、もう誰もいない。赤い傘だけが、残っている。', ['傘を持って、橋を渡る', '車庫へ戻る']); if (id !== run) return; G.finN = 0;
   if (i === 0) { ends('a'); keep(); $('fade').className = 'dawn'; mode('ride'); await wait(4.5); if (id !== run) return; hush(); if (A) set(A.rb.gain, 0); await card('夜明け', '太鼓の音がやんだ。祭りが、終わった。／前の運転手の日報に、行き先を書き足した。「下千原橋の、向こう」。／橋のたもとに、軽トラックが停まっている。竿が二本。土曜の朝だった。', ['タイトルへ'], '結末一　夜明け　／　ゲームクリア'); if (id === run) anew(true); }
   else { ends('b'); keep(); await wait(1); if (id !== run) return; await card('乗務継続', '車庫の明かりは、ついていた。配車係が、顔を上げる。／「おかえりなさい」。見ていたのは、私の、少し後ろだった。／来年の祭りの当番表には、もう「三号車」と書いてある。', ['タイトルへ'], '結末二　乗務継続　／　ゲームクリア'); if (id === run) anew(); } };
-const endC = async () => { shiftS = ''; run++; const id = run, f = save.first, left = Object.keys(CL).length - (save.cl || []).length; ends('c'); keep(); $('fade').className = 'cut'; await card('祭りのあと', '七日間の祭りが終わった。皆勤の表彰状をもらった。上仁田交通、三号車。／名前の欄だけが、「真壁洋介」のままになっている。／' + (f ? `日報は、${kan(f)}日目の夜だけが、白紙だった。` : '誰も、そのことを言わない。'), ['タイトルへ'], '結末三　表彰状　／　ゲームクリア' + (left > 0 ? `　　前の運転手のことで、知らないままのことが、あと${kan(left)}つ` : '')); if (id === run) anew(); };
+const endC = async () => { shiftS = ''; run++; const id = run, f = save.first, left = Object.keys(CL).length - (save.cl || []).length; ends('c'); keep(); $('fade').className = 'cut'; await card('祭りのあと', '七日間の祭りが終わった。皆勤の表彰状をもらった。上仁田交通、三号車。／名前の欄だけが、「真壁洋介」のままになっている。／' + (f ? `日報は、${kan(f)}日目の夜が、白紙だった。` : '誰も、そのことを言わない。'), ['タイトルへ'], '結末三　表彰状　／　ゲームクリア' + (left > 0 ? `　　前の運転手のことで、知らないままのことが、あと${kan(left)}つ` : '')); if (id === run) anew(); };
 /* ---------- v0.6: one ride, lives, attacks ---------- */
 const G = {on: false, over: true, T: 0, len: 170, kaii: false, dread: 0, seen: 0, stare: 0, vk: 1, vt: 1, busy: false, topic: 0, talkCd: 0, fare: 730, said: {}, off: {}, hate: 0, signs: new Set(), tick: 0, speed: 1, late: 0};
 const clamp01 = x => Math.max(0, Math.min(1, x)), ramp = (x, a, b) => clamp01((x - a) / (b - a));
@@ -5838,7 +5853,7 @@ let sayT = 0;
 const say = (who, text, hold = 4.5) => { $('say').innerHTML = ''; const b = document.createElement('b'); b.textContent = who; $('say').append(who ? b : '', text); $('say').hidden = false; sayT = G.clock + hold * [1, 1.5, 2.2][SET.hold]; };
 const mode = m => { document.body.dataset.mode = m; };
 
-const nextTalk = () => { const L = TALK.filter(t => (!t.rad || SET.radio) && !(t.nw && G.reg) && !(t.onc && G.oncN) && !(t.meal && G.tale && G.tale.t.some(s => /夕飯|夜食|カレー|おにぎり|焼きそば/.test(s[0] + s[1])))).filter(t => !G.told.includes(t) && st.min >= (t.from || 0) && st.min <= (t.to || 999) && !(t.dry && st.rain) && (!t.late || G.T / G.len > .6)); if (!L.length) { G.told = []; return TALK[0]; } const near = L.filter(t => t.from || t.to), t = L.find(x => x.late) || pick2(near.length && Math.random() < .65 ? near : L); G.told.push(t); return t; };
+const nextTalk = () => { const L = TALK.filter(t => (!t.rad || SET.radio) && !(t.nw && G.reg) && !(t.onc && G.oncN) && !(t.meal && G.tale && G.tale.t.some(s => /夕飯|夜食|カレー|おにぎり|焼きそば/.test(s[0] + s[1])))).filter(t => !G.told.includes(t) && st.min >= (t.from || 0) && st.min <= (t.to || 999) && !(t.dry && st.rain) && (!t.late || G.T / G.len > .6)); if (!L.length) { G.told = []; const R0 = TALK.filter(t => !(t.from || t.to || t.late || t.dry || t.rain || t.nw || t.meal || t.rad || t.onc)); return R0.length ? pick2(R0) : TALK[0]; } const near = L.filter(t => t.from || t.to), t = L.find(x => x.late) || pick2(near.length && Math.random() < .65 ? near : L); G.told.push(t); return t; };
 /* where they want to go. A strange destination is not proof: people do go to graveyards */
 const DEST = [
   {id: 'garage', place: '車庫前', stop: '車庫前', len: 170}, {id: 'shrine', place: '水神社', stop: '水神前', len: 162}, {id: 'grave', place: '上仁田霊園', stop: '霊園前', len: 166},
@@ -5925,7 +5940,7 @@ const SPT = {
   phone: {at: '電話ボックス', see: '電話ボックスのそばに、人が立っている', ok: ['受話器を置いて、出てきたところのようだ'], odd: ['受話器が、外れたまま揺れている'], note: '乗せなかった。あの電話ボックスは、先月、撤去されたはずだという', k: '',
     who: {woman: '家にかけても、誰も出なくて。通りかかってくれて助かりました', man: 'ちょうど、会社に電話していたところです', boy: '母に電話したんですけど、話し中で', granny: '十円玉が、もう無くてねえ。助かったわ', worker: '迎えを頼んだんだが、誰も出やしねえ'}},
   shop: {at: '店の前', see: '閉まった商店の前に、人が立っている', ok: ['自動販売機の明かりで、小銭を数えている'], odd: ['店の奥の戸が、少しだけ開いている'], note: '乗せなかった。あの店の戸は、朝、内側から開いていたそうだ', k: '',
-    who: {woman: 'このお店、もう閉めちゃったんですね。子供の頃、よく来たのに', man: '冷たいものだけ、買えました。生き返りましたよ', boy: 'ジュース買ってたら、バスが行っちゃって', granny: 'ここの奥さんとは、長い付き合いだったのよ', worker: '煙草を切らしてな。店が閉まってるとは思わなかったよ'}},
+    who: {woman: 'このお店、今日はもう閉めちゃったんですね。子供の頃、よく来たんです', man: '冷たいものだけ、買えました。生き返りましたよ', boy: 'ジュース買ってたら、バスが行っちゃって', granny: 'ここの奥さんとは、長い付き合いなのよ', worker: '煙草を切らしてな。店が閉まってるとは思わなかったよ'}},
   house: {at: '門の前', see: '門の前に、人が立っている', ok: ['門灯がついている。家の人らしい'], odd: ['門灯が消えている。窓にも、明かりがない'], note: '乗せなかった。配車の控えを見た。あの家からの電話は、どこにも書かれていない', k: '',
     who: {woman: '電話した者です。早かったですね', man: 'お願いした者です。助かります', boy: 'ばあちゃんが、タクシー呼べって言うので', granny: 'まあ、早く来てくれたこと。電話してよかったわ', worker: '悪いな、呼びつけて。車検なんだよ、今日'}},
   car: {at: '故障車のそば', see: '停まった車のそばに、人が立っている', ok: ['ボンネットを開けて、困った顔をしている'], odd: ['車の屋根に、落ち葉が厚く積もっている'], note: '乗せなかった。朝には、車も無かった。届けも出ていないという', k: '',
@@ -5933,7 +5948,7 @@ const SPT = {
   trail: {at: '林道の入口', see: '林道の入口に、人が立っている', ok: ['靴が、泥だらけだ'], odd: ['道はぬかるんでいる。靴は、汚れていない'], note: '乗せなかった。あの林道は、去年の夏から、誰も通れない', k: '',
     who: {man: '沢の写真を撮りに入ったら、道に迷いまして', worker: '車を奥に置いてきちまった。道が崩れててな'}},
   clinic: {at: '診療所の前', see: '診療所の前に、人が立っている', ok: ['薬の袋を、提げている'], odd: ['玄関の札は「本日休診」のままだ'], note: '乗せなかった。診療所は、その日、休みだったという', k: '',
-    who: {woman: '母の付き添いだったんです。今夜は、泊まりだそうで', man: '薬をもらうだけのつもりが、ずいぶん待ちました', boy: '部活で、足首ひねっちゃって', granny: '先生の話が、長くてねえ', worker: '指を三針だ。大したことねえよ'}}};
+    who: {woman: '父の付き添いだったんです。今夜は、泊まりだそうで', man: '薬をもらうだけのつもりが、ずいぶん待ちました', boy: '部活で、足首ひねっちゃって', granny: '先生の話が、長くてねえ', worker: '指を三針だ。大したことねえよ'}}};
 /* people keep to places that suit them; the other kind does not always know */
 const spotPick = (kind, odd, again) => { const u = G.spq = (G.spq || []).slice(-2), rs = Object.keys(SPOT).find(k => ruleOn('spot', k)), near = G.dest && G.dest.stop === '大沢' ? ['shop', 'house'] : [G.dest && G.dest.spot], L = Object.keys(SPOT).filter(k => !u.includes(k) && k !== rs && !near.includes(k)), fit = L.filter(k => SPT[k].who[kind]), n = G.spn = (G.spn || 0) + 1; if (again === 3) return 'bus'; if (G.old) return pick2(['bus', 'car', 'trail'].filter(k => k === 'bus' || SPOT[k] && (odd || SPT[k].who[kind]))); if (rs && rs !== (G.dest && G.dest.spot) && (ruleOn('spot', rs) === 1) === odd && (odd || SPT[rs].who[kind]) && u[u.length - 1] !== rs && Math.random() < .6) { u.push(rs); return rs; } const bus = !u.includes('bus') && n > 1 && Math.random() < .28; const id = bus ? 'bus' : pick2(odd && Math.random() < .3 ? L : fit) || 'bus'; u.push(id); return id; };
 /* ---------- an empty taxi: somebody stands at the stop ahead. Stop for them, or drive past ---------- */
@@ -5962,7 +5977,7 @@ const lpStep = r => { const L = r.lp, z = stop.position.z; SCR.arm = null; SCR.c
   return r.s === 9; };
 const CLUE_AT = [-82, -50], roamOn = (again, z) => { if (!again && !(G.wf && G.wf.on) && (yoRoam() || kwRoam())) return; document.body.classList.add('empty'); const odd = G.kaii && Math.random() < .36, dark = st.min > 105, L = odd ? CLUE.odd.filter(c => !c[1] || dark) : Math.random() < (G.kaii ? .4 : .55) ? CLUE.ok[st.kind].map(c => [c]) : CLUE.any.filter(c => !c[1] || dark);
   const sid = G.forceSpot || spotPick(st.kind, G.kaii, again), sp = SPT[sid]; G.forceSpot = null; const here = sp.see ? (odd ? (Math.random() < .5 ? sp.odd : null) : sp.who[st.kind] && Math.random() < .45 ? sp.ok : null) : null, L2 = here ? here.map(c => [c]) : sp.see ? L.filter(c => !/バス|街灯|時刻表/.test(c[0])) : L;
-  G.roam = {again, sp, sid, s: 0, ans: '', clue: (l => pick2(l.length ? l : [['こちらを、じっと見ている']]))(G.old ? L2.filter(c => !/街灯|明かり|灯り|販売機/.test(c[0])) : L2)[0].replace(st.min > 125 ? '蝉の声' : '　　', '虫の声'), talk: Math.random() < .6 && !again}; if (G.reg && G.reg.c > 0 && !again) G.roam.clue = `見覚えのある顔だ。${REGN[st.kind]}。こちらに気づいて、会釈した`; G.vt = 1; stop.position.z = z; stopClear(); { let i = G.rn++ % WAY.length; if (G.dest && WAY[i] === G.dest.stop) i = G.rn++ % WAY.length; if (sid === 'house' || sid === 'shop') i = WAY.indexOf('大沢'); if (!again && G.wf && G.wf.on) i = G.wf.w; G.name = WAY[G.wayI = i]; } drawStop(G.name); stopVend.visible = !G.old && G.rn % 3 === 1; stopJizo.visible = G.rn % 3 === 2; if (SPOT.house) SPOT.house.dead = odd && sid === 'house'; spotShow(sid); if (sid === 'house' && !again) { G.roam.talk = false; const r = G.roam; G.timers.push({at: G.clock + 2.2, r: () => { if (G.roam === r) { wire(2.6); buzz('radio'); say('無線', `${G.name}の神戸様、お迎え願います。どうぞ。`, 5.5); } }}); } ghost.visible = again < 3; ghost.material.uniforms.uObj.value.x = [.95, 1.3, 1.85, 0][again]; ghost.material.uniforms.uSc.value.copy(scOf(st.kind)).multiplyScalar(mix(1.25, 2.6, nf)); };
+  G.roam = {again, sp, sid, s: 0, ans: '', clue: (l => pick2(l.length ? l : [['こちらを、じっと見ている']]))(G.old ? L2.filter(c => !/街灯|明かり|灯り|販売機/.test(c[0])) : L2)[0].replace(st.min > 125 ? '蝉の声' : '　　', '虫の声'), talk: Math.random() < .6 && !again}; if (G.reg && G.reg.c > 0 && !again) G.roam.clue = `見覚えのある顔だ。${REGN[st.kind]}。こちらに気づいて、会釈した`; G.vt = 1; stop.position.z = z; stopClear(); { let i = G.rn++ % WAY.length; if (G.dest && WAY[i] === G.dest.stop) i = G.rn++ % WAY.length; if (sid === 'house' || sid === 'shop') i = WAY.indexOf('大沢'); if (!again && G.wf && G.wf.on) i = G.wf.w; G.name = WAY[G.wayI = i]; } drawStop(G.name); stopVend.visible = !G.old && G.rn % 3 === 1; stopJizo.visible = G.rn % 3 === 2; if (SPOT.house) SPOT.house.dead = odd && sid === 'house'; spotShow(sid); if (sid === 'house' && !again) { G.roam.talk = false; const r = G.roam; G.timers.push({at: G.clock + 2.2, r: () => { if (G.roam === r && !ruleOn('do', 'lie')) { wire(2.6); buzz('radio'); say('無線', `${G.name}の神戸様、お迎え願います。どうぞ。`, 5.5); } }}); } ghost.visible = again < 3; ghost.material.uniforms.uObj.value.x = [.95, 1.3, 1.85, 0][again]; ghost.material.uniforms.uSc.value.copy(scOf(st.kind)).multiplyScalar(mix(1.25, 2.6, nf)); };
 const scOf = k => ghosts[k].sc || (ghosts[k].sc = ghosts[k].material.uniforms.uSc.value.clone());
 const letGo = () => { const r = G.roam; r.ans = 'no'; G.vt = 1.1; $('pick').hidden = true; const p = G.passed.find(f => f.id && f.id === G.fl); if (!p) G.passed.push({id: G.fl = {}, who: st.kind, kaii: G.kaii, at: Math.round(st.min), place: G.roam.sp.at, note: G.roam.sp.note && Math.random() < .7 ? G.roam.sp.note : pick2(GONE.filter(t => !G.roam.sp.see || !t.includes('停留所')))}); $('say').hidden = true; };
 /* the song is only spoken of while one is playing */
@@ -6010,7 +6025,7 @@ const roamStep = dt => { const r = G.roam, z = stop.position.z, id = run; pC.u.u
     st.ty = on ? Math.atan2(EYE.x - gx, d + EYE.z) : st.yaw0; st.tp = on ? Math.max(-.07, gy / d + .01) : -.06; st.fovT = on ? Math.max(b * .28, Math.min(b, Math.atan(6.1 / d) * 360 / Math.PI)) : 0; if (!on) r.look = false; }
   if (!r.ans && r.s === 2 && z > -13) letGo();
   if (r.ans === 'yes' && r.s < 3 && z > -(3.5 + st.v * G.vk / 1.1)) { r.s = 3; G.vt = 0; }
-  if (r.s === 3 && G.vk < .05 && !wfAt(r) && !kwNone(r)) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on || G.old) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。……了解しました。どうぞ。`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
+  if (r.s === 3 && G.vk < .05 && !wfAt(r) && !kwNone(r)) { r.s = 4; doorOpen(); const ok = () => id === run && G.roam === r; (async () => { await wait(.1); if (!ok()) return; const tw = outside(true); glance(); await wait(.7); if (!ok()) return; say('運転手', 'どうぞ、お乗りください', 2.6); await wait(Math.max(1.6, tw - .55)); if (!ok()) return; glanceBack(); await wait(.75); if (!ok()) return; outsideOff(true); pax.visible = true; DR.dip = 1; await wait(.55); if (!ok()) return; drawMeter(730, true); click(2100, .05, .006); await wait(.6); if (!ok()) return; doorShut(); await wait(1.3); if (ok()) { const w = r.sp.who, hm1 = w && w[st.kind]; getIn({first: w && hm1 || null}); if (r.sid === 'house') { const k = G.kaii, n = G.name; G.timers.push({at: G.clock + 50 + Math.random() * 14, r: () => whenQuiet(() => { if (!G.on || G.old || ruleOn('do', 'lie')) return; wire(2.6); buzz('radio'); say('無線', k ? `${n}の神戸様から、お電話です。車が、まだ来ないそうです。どうぞ。` : `${n}の神戸様、お乗せになりましたか。……了解しました。どうぞ。`, 6); if (k) G.signs.add('呼んだ本人は、まだ待っている'); })}); } } })(); }
   if (r.ans === 'no' && r.s < 5 && z > 3) { r.s = 5; if (!r.lp && G.kaii && Math.random() < .5) say('', `ミラーを見た。${r.sp.at}には、もう誰もいなかった`, 3.6); }
 };
 const pick2 = a => a[Math.floor(Math.random() * a.length)];
@@ -6057,7 +6072,7 @@ const finish = async kind => {
 };
 const report = () => { shiftS = ''; parkSnd();
   G.on = true; $('memo').hidden = true; const F = G.fares, sum = sales(), qn = quota(), yen = n => n.toLocaleString('ja-JP') + '円', did = f => f.kind === 'done' ? `お送りした。${f.tale.done}` : f.kind === 'left' ? `途中で降りていただいた。${f.reg ? REGN[f.who] + 'は、しばらく、この道に立たなかった' : leftOf(f)}` : `途中で降りていただいた。後部座席が濡れていた。${f.tale.freed}`, has = k => F.some(f => f.kind === k);
-  const fix = mile(), news = fix || pick2((has('freed') ? MORNING.freed : has('left') && Math.random() < .7 ? MORNING.left : MORNING.done).filter(x => x !== G.morning && !(G.rained && x.includes('雨は、降っていません')) && !(save.day >= DAYS && x.includes('二十六日まで')))); G.morning = news;
+  const fix = mile(), news = fix || pick2((has('freed') ? MORNING.freed : has('left') && Math.random() < .7 ? MORNING.left : MORNING.done).filter(x => x !== G.morning && !(x.includes('古い車の部品') && ((save.nw || []).includes(5) || (save.cl || []).includes('sister'))) && !(G.rained && x.includes('雨は、降っていません')) && !(save.day >= DAYS && x.includes('二十六日まで')))); G.morning = news;
   const note = f => f.kaii ? f.note : SKIP[f.who].replace('停留所', f.place || '停留所'), Q = G.passed.filter((f, i, a) => a.findIndex(g => note(g) === note(f)) === i).slice(0, 4), rest = G.passed.length - Q.length; const rows = [...[...F.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, `${f.dest.place}　${yen(f.yen)}`, did(f)]), ...G.blank.map(f => [f.from, `${hms(f.from)}〜${hms(f.to)}`, '（白紙）', '何も書かれていない。この間のことは、覚えていない']), ...Q.map(f => [f.at, hms(f.at), '見送った客', note(f)]), ...(G.yoL || []).filter(f => !f.hit).map(f => [f.at, hms(f.at), 'ラジオを消した', `雑音に、${f.g === 'w' ? '女' : '男'}の声が混じっていた`]), ...wfRow(), ...(rest > 0 ? [[END - 1, '', `ほか${kan(rest)}人を見送った`, '']] : [])].sort((a, b) => a[0] - b[0]).map(r => r.slice(1)), ...F.filter(f => f.gift).map(f => ['お守り', '水神社のお守りを、いただいた', 'ミラーに吊るした']), ...F.filter(f => f.lost).map(f => ['忘れ物', f.lost.t, lostText(f)[0]]), ...(G.brkN ? [['通達', '守れなかった', `配車係は、何も言わずに${yenS(500 * G.brkN)}を引いた`]] : []), ['売上', yen(sum), sum >= qn ? `ノルマ ${yen(qn)} を達成` : `ノルマ ${yen(qn)} に届かず。配車係の赤鉛筆。「${save.day >= DAYS ? '不足分は、結構です。お疲れさまでした' : '不足分は、明日に'}」`], ['終業', `${jtime(G.endAt ?? END)}　車庫に戻る`, !G.home && G.endAt < END ? '配車係から、上がるように言われた' : ''], ...(G.newCl.length ? [['前の運転手のこと', G.newCl.map(k => CL[k]).join('。')]] : []), ['翌朝のラジオ', news]];
   $('rday').textContent = `${fest(save.day)}　${mamS()}`; save.day++; /* v1.9.9 only what was missing goes over to the next night. A surplus used to be taken off the next quota, and off the one after that, so one good night made the whole week easy */ save.carry = Math.max(-2000, Math.min(0, sum - qn)) + F.reduce((a, f) => a + (f.lost ? lostText(f)[1] : 0), 0) + (save.wfC = wfYen()); keep(); $('again').textContent = save.day > DAYS ? '祭りの翌朝へ' : '次の日へ';
   $('rows').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}${r[2] ? `<small>${r[2]}</small>` : ''}</dd>`).join('');
@@ -6078,7 +6093,7 @@ const tellNew = force => { tellOff(); if (!G.kaii) return; const last = G.lastTe
   G.off = {radio: T.radio ?? 9, loop: T.loop ?? 9, belt: T.belt ?? 9, call: T.call ?? 9};
   G.tv = {face: pick2(['seat', 'seat', 'mir']), clock: pick2(['stop', 'back', 'over']), scene: pick2(st.min < 150 ? ['dry', 'far', 'sky'] : ['dry', 'far', 'far', 'sky'])};
   if (T.face != null && G.tv.face === 'seat') seat2Load(st.kind); if (T.near != null) { mirLoad(st.kind, 'n1'); mirLoad(st.kind, 'n2'); } if (T.face != null && G.tv.face === 'mir') mirLoad(st.kind, 'e00'); if (T.two != null || T.glass != null) otherLoad(); if (T.glass != null) mirLoad('none', 'd00'); if (T.card != null) cardLoad(); if (T.sign != null) signLoad(); };
-const tellOff = () => { G.tell = null; G.mf = ''; G.nearAt = 0; G.two = null; G.seat2 = false; st.clkO = null; st.clkB = false; st.skew = 0; pM.u.uPale.value = pM.u.uTwo.value = pC.u.uCold.value = pC.u.uBrt.value = 0; U.uDry.value = 0; cardSet(0); for (const k of ['kuma', 'onsen', 'missing']) signSet(k, false); for (const k in far) far[k].visible = false; };
+const tellOff = () => { G.tell = null; G.mf = ''; G.nearAt = 0; G.two = null; G.seat2 = false; st.clkO = null; st.clkB = false; st.skew = 0; pM.u.uPale.value = pM.u.uTwo.value = pC.u.uCold.value = pC.u.uBrt.value = 0; U.uDry.value = 0; cardSet(0); for (const k of ['kuma', 'onsen', 'missing']) signSet(k, false); for (const k in far) far[k].visible = false; if (G.farP && KG.f === G.farP) kgOff(); };
 /* once the rider is out, the car becomes itself again: the cold goes, the clock jumps back */
 const tellOut = () => { const c = pC.u.uCold.value, b = pC.u.uBrt.value, y = U.uDry.value, s = st.skew || 0; tellOff(); let k = 1; const id = run, f = () => { if (id !== run || k <= 0) { pC.u.uCold.value = pC.u.uBrt.value = U.uDry.value = 0; st.skew = 0; return; } k -= .04; pC.u.uCold.value = c * Math.max(0, k); pC.u.uBrt.value = b * Math.max(0, k * 2 - 1); U.uDry.value = y * Math.max(0, k); st.skew = s * Math.max(0, k); setTime(st.min); setTimeout(f, 120); }; f(); };
 const seatPut = two => { const k = st.kind, v = two === true ? '2' : two || ''; if (two === true && G.seatV > '2') return; const a = v === '2' ? seat2T[k] : v ? seatXLoad(k, v) : seatT[k]; if (a && a.every(t => t.image)) { seatSet(a); G.seatV = v; G.seat2 = v === '2' || v === '4'; } };
@@ -6100,7 +6115,7 @@ const tellStep = (dt, looking) => { const T = G.tell; if (!T) return; const d = 
   if (on('sign')) for (const k of ['kuma', 'onsen', 'missing']) { const z = SGRP[k] ? SGRP[k].position.z : 0, s = SWAP[k]; if (!s) continue; const odd = s.b.material.uniforms.map.value === s.o && s.ok; if (!odd && (z > 6 || z < -210)) signSet(k, true); if (odd && z > -22 && z < 0) G.signs.add({kuma: '熊の看板の文字が違う', onsen: '温泉の看板の行き先がない', missing: '尋ね人の写真が、乗務員証の人になっている'}[k]); }
   if (on('scene')) { const v = G.tv.scene, k = t0('scene'); if (v === 'dry') { U.uDry.value = Math.min(1, k / .34); if (k > .12) G.signs.add('真夏なのに、山の木が枯れていく'); }
     if (v === 'sky') { st.skew = (T.c1 ?? (T.c1 = st.min)) < 165 ? Math.min(70, k * 210) : -Math.min(st.min - 118, k * 420); if (k > .14) G.signs.add(T.c1 < 165 ? '外だけ、暗くなるのが早すぎる' : '夜なのに、空が明るくなる'); }
-    if (v === 'far') { const f = G.farP || (G.farP = {z: 1, at: 0}), m = far[st.kind]; if (f.z > 0 && G.clock > f.at && (!zone.def || zone.z < -145 || zone.z - zone.def.len > -112) && !(stop.position.z < -108 && stop.position.z > -148)) { f.z = -128; } if (f.z <= 0) { f.z += st.v0 * dt || 0; m.visible = f.z < -33; m.material.uniforms.uObj.value.z = f.z; if (f.z > -80) G.signs.add('後ろにいるはずの客が、道の先に立っている'); if (f.z >= -33) { f.z = 1; f.at = G.clock + 13 + Math.random() * 10; m.visible = false; } } } } };
+    if (v === 'far') { const f = G.farP || (G.farP = {z: 1, at: 0}), m = far[st.kind]; if (f.z > 0 && G.clock > f.at && (!zone.def || zone.z < -145 || zone.z - zone.def.len > -112) && !(stop.position.z < -108 && stop.position.z > -148) && gtRoad()) { f.lp = f.on0 = f.lo = f.hd = undefined; Object.assign(f, kgPut([-2.02], -128)); } if (f.z <= 0) { f.z += st.v0 * dt || 0; m.visible = !kgFar(f, dt, f.z < -13) && f.z < -33; m.material.uniforms.uObj.value.z = f.z; if (f.z > -80) G.signs.add('後ろにいるはずの客が、道の先に立っている'); if (f.z >= (KG.f === f ? -13 : -33)) { if (KG.f === f && !SET.calm) KW.dark = .12; f.z = 1; f.hd = null; f.at = G.clock + 13 + Math.random() * 10; m.visible = false; kgFar(f, 0, false); } } } } };
 
 
 dressStop = () => {
@@ -6325,7 +6340,7 @@ const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) =>
     if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
     if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
     if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); B.append(mk('p', 'sp', 'コントローラーでは、Yでミラー、Xで話しかける、LTで途中で降ろす、RBで無線、LBでラジオ、Viewで日報、Menuで設定、右スティックの押し込みで前を向きます。十字キーで選び、Aで決めて、Bで戻ります。')); continue; }
-    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.5版')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.11版')); continue; }
     const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
     const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
     if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
@@ -6391,8 +6406,124 @@ const SC_LAMP = new THREE.Color(.62, 1, .86), SC_RED = new THREE.Color(1, .10, .
 const scFigs = {}; for (const k of KINDS) { const m = cards([['p_' + k, 0, 0, 1, 0, 0, .9]], true), u = m.material.uniforms;
   m.material = SM(CARD_VS(true), CARD_FS.replace('uniform vec3 uSc;', 'uniform vec3 uSc;uniform float uA,uGh,uWt,uNt;').replace('vec3 fg=fogged(c,P);', 'c+=A*(uHead*headAt(P)*(.55+.5*uGh)+vec3(.05,.06,.075)*uGh)+ch*.012*uGh;vec3 fg=fogged(c,P);').replace('gl_FragColor=vec4(mix(fg', 'fg=mix(fg,vec3(dot(fg,vec3(.3,.6,.1)))*vec3(.78,.88,1.)+vec3(.010,.012,.016)*uA,uGh);c=mix(c,vec3(dot(c,vec3(.3,.6,.1)))*vec3(.78,.88,1.),uGh);{float w=.30+1.5*sqrt(max(0.,dot(A,vec3(.3,.6,.1))));vec3 q=vec3(.90,.96,1.)*w*mix(.5,.085,uNt);c=mix(c,q,uWt);fg=mix(fg,q*1.39,uWt);}gl_FragColor=vec4(mix(fg').replace('clamp(a,0.,1.))', 'clamp(a,0.,1.)*uA)'),
     Object.assign({}, u, {uA: {value: 0}, uGh: {value: 0}, uWt: {value: 0}, uNt: {value: 0}}), {side: THREE.DoubleSide, transparent: true, depthWrite: false}); m.visible = false; m.renderOrder = 3; S.add(m); scFigs[k] = m; }
-for (const k of KINDS) shadowFor(() => SCR.fig && SCR.fig.k === k && SCR.fig.gh < .5 && scFigs[k].visible, () => [SCR.fig.x, SCR.fig.z, scFigs[k].material.uniforms.uA.value]);
-const scFigOff = () => { for (const k in scFigs) scFigs[k].visible = false; SCR.fig = null; };
+for (const k of KINDS) shadowFor(() => SCR.fig && SCR.fig.k === k && SCR.fig.gh < .5 && !SCR.fig.y && (scFigs[k].visible || SCR.fig.kg), () => [SCR.fig.x, SCR.fig.z, SCR.fig.kg ? KG.fa : scFigs[k].material.uniforms.uA.value]);
+const scFigOff = () => { for (const k in scFigs) scFigs[k].visible = false; if (SCR.fig) KG.sw = G.clock + 3; SCR.fig = null; kgOff(); U.uKl.value.set(-99, 1, 1); };
+/* ---------- the ones who stand where nobody should have a body now (render/debug1223/kaii.js) ----------
+   The same bodies as the riders who walk, pulled out of proportion on their own bones: too tall, too thin, the head hanging to one side.
+   One hard light falls on them from above and from one side, and nothing else to speak of: what it does not reach is black. It throws their shadow over their own face and body, along the road and up the wall.
+   They stand still and only the head follows the car, in jerks, further round than a neck goes. If the body is not loaded yet, the old picture stands there instead */
+var KG = {k: '', o: null, m: null, kd: null, f: null, fa: 0, ac: 0, sw: 0, pin: 0, run: -1, s: 1, hy: 0, hp: 0, hr: 0, nj: 0, bz: 0, ky: 0, kf: 1, ka: 0, L: new THREE.Vector3(.60, .74, .62).normalize(), C: new THREE.Vector3(1, .93, .78)};
+/* joints at rest: root, chest, neck, head, hip, collar bone, shoulder, elbow, wrist (left side; the right one is its mirror image) */
+const KGJ = {man: [[0, .854, -.069], [0, 1.193, -.061], [0, 1.388, .002], [0, 1.477, .04], [.105, .852, -.015], [.021, 1.317, .013], [.174, 1.289, .006], [.33, 1.114, .009], [.45, 1.001, .178]],
+  woman: [[0, .857, -.06], [0, 1.229, .011], [0, 1.373, .004], [0, 1.477, .045], [.095, .845, .016], [.022, 1.305, .023], [.154, 1.29, .024], [.316, 1.112, .031], [.428, .992, .171]],
+  granny: [[0, .727, -.05], [0, 1.047, .019], [0, 1.175, .036], [0, 1.257, .066], [.095, .72, .018], [.02, 1.11, .044], [.139, 1.104, .05], [.271, .964, .063], [.367, .87, .183]],
+  boy: [[0, .874, -.071], [0, 1.219, -.056], [0, 1.415, .005], [0, 1.508, .047], [.103, .878, -.013], [.021, 1.345, .017], [.182, 1.315, .011], [.343, 1.131, .01], [.468, 1.012, .188]],
+  worker: [[0, .832, -.069], [0, 1.162, -.069], [0, 1.353, 0], [0, 1.436, .031], [.11, .82, -.015], [.021, 1.281, .012], [.163, 1.256, -.001], [.314, 1.093, .011], [.423, .989, .165]]};
+const kgOff = () => { KG.f = null; KG.fa = 0; if (KG.m) KG.m.visible = false; };
+const kgWant = k => { if (!k || KG.k === k) return; kgOff(); KG.k = k; KG.o = null; KG.sw = 0; wkGet(k).then(o => { if (KG.k !== k) return; if (o) kgBody(o); else KG.k = ''; }); };
+/* one mesh for all of them: only the shape and the pictures change */
+const kgBody = o => { const g = o.m.geometry, M = o.m.material, P = g.attributes.position, V = g.attributes.tv, e = [new THREE.Vector3(), new THREE.Vector3()], n = [0, 0];
+  for (let i = 0; i < P.count; i++) { const u = V.getX(i), v = V.getY(i); if (u > .75 && v > .5 && v < .75) { const s = P.getX(i) > 0 ? 0 : 1; e[s].x += P.getX(i) * 2; e[s].y += P.getY(i) * 2; e[s].z += P.getZ(i) * 2; n[s]++; } } e.forEach((v, i) => n[i] && v.divideScalar(n[i]));
+  if (!KG.m) {
+    const vs = M.vertexShader.replace('varying float ao_;', 'varying float ao_,ky_;varying vec3 bp_;').replace('ao_=aoV;', 'ao_=aoV;ky_=q.y-uPos.y;bp_=position.xyz*2.;'),
+      fs = M.fragmentShader.replace('varying float ao_;', 'varying float ao_,ky_;varying vec3 bp_;uniform float uKg,uKb;uniform vec3 uE0,uE1,uKc;')
+      .replace('vec3 a=pow(t.rgb,vec3(2.2));', `vec3 a=pow(t.rgb,vec3(2.2));{bool s_=uv_.x<.5&&uv_.y<.5,e_=uv_.x>.75&&uv_.y>.5&&uv_.y<.75;float l=dot(a,vec3(.3,.6,.1)),ed=min(length((bp_-uE0)*vec3(1.12,1.15,.5)),length((bp_-uE1)*vec3(1.12,1.15,.5)))+.008*(ns(bp_.xy*160.)-.5);
+ vec3 w=s_?mix(vec3(l),a,.22)*vec3(.74,.84,.79)*.52*(.55+.45*ns(bp_.xy*vec2(31.,17.))):hr?a*.40:mix(vec3(.085+l*1.25),a,.25)*(.40+.80*ns(vec2(bp_.x*24.,bp_.y*3.)))*(.55+.60*ns(bp_.xy*vec2(9.,7.)+1.))*(1.-.72*smoothstep(.45,.75,ns(bp_.xy*vec2(5.,3.)+3.)+.35*(.9-ky_)))*mix(.10,1.,smoothstep(.25,1.30,ky_));
+ if(s_){w*=mix(1.,smoothstep(.006,.036,ed),.97);w*=mix(1.,smoothstep(.005,.026,length((bp_-(uE0+uE1)*.5-vec3(0.,-.068,.012))*vec3(.60,1.5,.5))),.88);}if(!s_&&!hr)w/=1.+max(dot(w,vec3(.33))-.34,0.)*4.5;w*=uKb;if(e_)w=vec3(.0012);a=mix(a,w,uKg);}`)
+      .replace('vec3 V=normalize(uCam-P);', `vec3 V=normalize(uCam-P);if(uKg>0.&&!hr){bool s_=uv_.x<.5&&uv_.y<.5;/* folds and skin that the hard light can catch on */vec2 w=s_?bp_.xy*vec2(95.,70.):vec2(bp_.x*30.,bp_.y*3.2);N=normalize(N+uKg*(s_?.22:.62)*vec3(ns(w)-.5,(ns(w*1.3+4.)-.5)*.5,ns(w+9.)-.5));}`)
+      .replace('float fr=pow(1.-abs(dot(N,V)),4.);', `if(uKg>0.){float nk=dot(N,kSl),ks=uKy.w>0.?kSoft(kaS(kp),0.,.0020,hr?.05:.018):0.,kv=smoothstep(.03,.26,nk)*(.25+.75*max(nk,0.))*(1.-ks);vec3 kc=a*(li*.10+uKc*kv);bool s_=uv_.x<.5&&uv_.y<.5;if(s_)kc+=uKc*(1.-ks)*(pow(max(dot(N,normalize(kSl+V)),0.),e2_?160.:26.)*(e2_?1.6:.045));c=mix(c,kc,uKg);}float fr=pow(1.-abs(dot(N,V)),4.);`).replace(/e2_/g, '(uv_.x>.75&&uv_.y>.5&&uv_.y<.75)')
+      .replace('vec3 hl=uHead*headAt0(P);', 'vec3 hl=uHead*headAt0(P)*mix(1.,.10+.90*smoothstep(1.80,.40,ky_),uKg);');
+    const m = KG.m = new THREE.Mesh(g, new THREE.ShaderMaterial({vertexShader: vs, fragmentShader: '#define KGB\n' + fs, defines: M.defines, extensions: M.extensions, side: M.side, alphaToCoverage: true}));
+    m.material.uniforms = Object.assign({}, M.uniforms, {tx: {value: null}, uB: {value: new Float32Array(o.nb * 12)}, uPos: {value: new THREE.Vector3(0, -60, 0)}, uHd: {value: 0}, uFa: {value: 1}, uKg: {value: 1}, uKb: {value: 1}, uKc: {value: new THREE.Vector3()}, uE0: {value: new THREE.Vector3()}, uE1: {value: new THREE.Vector3()}});
+    m.frustumCulled = false; S.add(m); KG.kd = wkMould(m, g); m.visible = true; setTimeout(() => { if (!KG.f) m.visible = false; }, 400); }
+  const u = KG.m.material.uniforms; KG.m.geometry = KG.kd.geometry = g; u.tx.value = M.uniforms.tx.value; u.uE0.value.copy(e[0]); u.uE1.value.copy(e[1]); KG.o = o; };
+const kgT = (p, s = 1) => new THREE.Matrix4().makeTranslation(p.x * s, p.y * s, p.z * s), kgR = (x, y, z) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(x, y, z, 'YXZ')), kgSc = (x, y, z) => new THREE.Matrix4().makeScale(x, y, z);
+/* turn (and stretch) everything from this joint outward */
+const kgAt = (T, p, x, y, z, sy = 1) => T.clone().multiply(kgT(p)).multiply(kgR(x, y, z)).multiply(kgSc(1, sy, 1)).multiply(kgT(p, -1));
+const kgPose = g => { const o = KG.o, J = KGJ[KG.k], F = o.F, q0 = o.nf * o.nb * 12, B = KG.m.material.uniforms.uB.value, s = KG.s, M = j => { const a = q0 + j * 12; return new THREE.Matrix4().set(F[a], F[a + 1], F[a + 2], F[a + 3], F[a + 4], F[a + 5], F[a + 6], F[a + 7], F[a + 8], F[a + 9], F[a + 10], F[a + 11], 0, 0, 0, 1); };
+  const P = (j, i, m = 1) => new THREE.Vector3(J[i][0] * m, J[i][1], J[i][2]).applyMatrix4(M(j)), n = a => KG.bz > 0 ? (Math.random() * 2 - 1) * a * (SET.calm ? .5 : 1) : 0, T = [], old = KG.k === 'granny' ? 1.22 : 1.13;
+  const G0 = kgSc(mix(1, .80, g), mix(1, old, g), mix(1, .86, g)); for (const j of [0, 1, 2, 6, 7, 8, 13, 14, 15, 20, 21]) T[j] = G0;
+  T[3] = kgAt(G0, P(3, 1), .15 * g + n(.03), n(.03), s * .08 * g + n(.03)); T[4] = kgAt(T[3], P(4, 2), .24 * g + KG.hp * .3, KG.hy * .32, KG.hr * .45, 1 + .10 * g);
+  const h = P(5, 3); T[5] = kgT(h.clone().applyMatrix4(T[4])).multiply(kgR(KG.hp + n(.05), KG.hy + n(.10), KG.hr + n(.12))).multiply(kgSc(.93, 1, .93)).multiply(kgT(h, -1));
+  for (const [a, m] of [[9, 1], [16, -1]]) { const d = m === s ? .20 : .05; T[a] = kgAt(T[3], P(a, 5, m), 0, 0, -m * d * g + n(.05)); T[a + 1] = kgAt(T[a], P(a + 1, 6, m), .05 * g, 0, -m * (.03 - d * .6) * g, 1 + .15 * g); T[a + 2] = kgAt(T[a + 1], P(a + 2, 7, m), .10 * g + n(.05), 0, 0, 1 + .13 * g); T[a + 3] = kgAt(T[a + 2], P(a + 3, 8, m), (m === s ? .55 : .15) * g, 0, m * .12 * g); }
+  for (let j = 0; j < o.nb; j++) { const e = T[j].clone().multiply(M(j)).elements; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) B[j * 12 + r * 4 + c] = e[c * 4 + r]; } };
+/* f: the one standing there. al: how much of it is there yet */
+const kgDraw = (f, dt, al) => { const u = KG.m.material.uniforms, g = f.g ?? 1, near = f.z > -58, R0 = (a, b) => a + Math.random() * (b - a), sd = f.x < EYE.x ? 1 : -1;
+  if (KG.f !== f) { KG.f = f; f.hd ??= Math.atan2(EYE.x - f.x, 70) - sd * .32 * g; Object.assign(KG, {s: Math.random() < .5 ? 1 : -1, ac: 9, nj: R0(.4, 1), bz: 0}); KG.hy = sd * .1; KG.hp = .34 * g; KG.hr = KG.s * .34 * g; }
+  KG.ac += dt; if (KG.ac > 1 / 15) { const d = Math.min(.1, KG.ac); KG.ac = 0; KG.nj -= d; KG.bz -= d;
+    const w = Math.max(-1.95, Math.min(1.95, Math.atan2(EYE.x - f.x, Math.max(.01, EYE.z - f.z) + (f.z > EYE.z ? EYE.z - f.z : 0)) - f.hd));
+    if (f.z > -26) { KG.hy += (w - KG.hy) * .5; KG.hp += (-.02 - KG.hp) * .18; } else if (KG.nj <= 0) { KG.nj = R0(.35, 1.25); KG.hy += near ? (w - KG.hy) * R0(.4, .9) : R0(-.12, .12); KG.hp = near ? R0(.06, .20) * g : R0(.26, .42) * g; KG.hr = KG.s * R0(.26, .60) * g; if (Math.random() < (near ? .7 : .35)) KG.bz = R0(.15, .45); }
+    kgPose(g); }
+  u.uPos.value.set(f.x, f.y || 0, f.z); u.uHd.value = f.hd; u.uFa.value = KG.fa = al; u.uKg.value = g * mix(.4, 1, nf); KG.m.visible = al > .01;
+  /* the hard light: the lamp it stands under, or by the open road a colder one that comes from nowhere in particular */
+  const tn = !!(zone.def && zone.def.tunnel && zone.z > f.z), near2 = sst(f.z, -46, -10), k = u.uKg.value * (tn ? 1 : sst(nf, .25, .6)); KG.L.fromArray(tn ? KGP.lt : KGP.lr).normalize(); { const r = U.uKr.value; if (tn) r.set(1, 0, KG.L.y / Math.hypot(KG.L.x, KG.L.z) - KGP.wt); else { const a = Math.atan2(-KG.L.z, -KG.L.x) - Math.atan2(KGP.sz, KGP.sx); r.set(Math.cos(a) / KGP.sl, Math.sin(a) / KGP.sl, 0); } }
+  if (f.lp >= 0) KG.kf = GT_V[f.lp]; else if (f.li == null) { if (G.clock > (f.lt || 0)) { const on = KG.kf > .6; KG.kf = SET.calm ? 1 : on ? .12 + Math.random() * .4 : .8 + Math.random() * .2; f.lt = G.clock + (on ? .03 + Math.random() * .08 : .10 + Math.random() * 1.3); } } else KG.kf = U.uKl.value.y;
+  KG.ky = k * al; KG.C.set(1, tn ? .92 : .97, tn ? .74 : .90); u.uKc.value.copy(KG.C).multiplyScalar(KG.kf * KGP.body * mix(.75, 1, near2)); };
+/* how strong it all is */
+const KGP = {body: 3.4, pool: 2, sh: .97, /* on the open road its shadow lies toward the car: direction on the ground, and how much longer than the light would make it */ sx: -.42, sz: .91, sl: 1.9, /* in the tunnel it climbs the wall: the slope it falls with */ wt: .22, edge: .8, head: .62, /* where it comes from: in the tunnel, on the road */ lt: [.86, .98, .22], lr: [.90, .90, .16]};
+/* who it will be next time: got ready while nothing is going on. Never the one in the back seat, and not the same one twice */
+const kgStep = () => { if (!G.on || SET.sc < 1 || SCR.fig || KG.f || !st.kind || /* the one in the back seat is about to stand by the road */ G.farP && G.farP.z <= 0 && G.kaii && pax.visible) return; if (KG.run !== run) { KG.run = run; KG.pin = 0; KG.sw = 0; } if (G.clock < KG.pin) return;
+  if (save.day === 1 && !G.fares.length && !G.kaii && pax.visible && D1.n < 2) { if (KG.k !== d1Kind()) kgWant(d1Kind()); return; }
+  if (KG.k && !(KG.k === st.kind && pax.visible) && !(KG.sw && G.clock > KG.sw)) return;
+  const L = ['woman', ...KINDS].filter(k => k !== st.kind && k !== KG.k); KG.sw = 0; kgWant(pick2(L)); };
+/* he cannot look away from it. zm: metres of road that fill his view */
+const kgEye = zm => { const f = SCR.fig; if (f && !drag && !st.mirror && !GL.s && KG.o && KG.k === f.k) { f.zm = SET.calm ? zm * 1.6 : zm; D1.f = f; } };
+const kgPick = L => KG.o && L.includes(KG.k) ? KG.k : pick2(L);
+/* ---------- the street lamps, one by one ----------
+   Whoever stands by the road at night stands under a street lamp. That lamp goes out for a blink, and when it is back somebody is there; the others stutter and die, one after another, and come back when nobody is left */
+const GT = {t: 0, k: -1, T: [-9, -9, -9, -9, -9, -9], L: {y: 1}};
+const gtZ = i => ((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372, gtId = z => ((Math.round((st.dist - z) / LAMP_P) % 6) + 6) % 6, gtNight = () => lampsOn() && nf > .45;
+/* the lamp that stands at z, -1: none */
+const gtAt = (z, r = 9) => { if (!gtNight()) return -1; for (let i = 0; i < 6; i++) if (Math.abs(gtZ(i) - z) < r && !zoneDark(gtZ(i))) return i; return -1; };
+/* the lamp far ahead under which the next one will stand */
+const gtFar = () => { if (gtNight()) for (let i = 0; i < 6; i++) if (gtZ(i) > -166.6 && gtZ(i) <= -86.6 && !zoneDark(gtZ(i))) return i; return -1; };
+const gtRoad = () => !gtNight() || gtFar() >= 0;
+/* seconds to wait so that, t seconds after that, a lamp is at z */
+const gtIn = (z, t) => { const v = st.v0 || 0; return v < 3 || !gtNight() ? 0 : (((z - t * v - gtZ(0)) % LAMP_P) + LAMP_P) % LAMP_P / v; };
+/* will there be a lamp for it then */
+const gtOk = (z, t) => !gtNight() || !zoneDark(z - (st.v0 || 0) * (t + gtIn(z, t)));
+/* no lamp there after all: nobody comes */
+const gtHas = z => !gtNight() || gtAt(z + 1.4, 12) >= 0;
+const gtUnder = z => { const i = gtAt(z + 1.4, 12); return i < 0 ? z : gtZ(i) - 1.4; };
+/* where to stand: under the lamp, clear of a car that is about to come by. By day, or where there are no lamps: xs, z */
+const kgPut = (xs, z) => { const i = gtFar(); if (i < 0) return {x: pick2(xs), z, lp: -1}; return {x: onc.visible && onc.position.z > -200 && onc.position.z < 4 ? 1.5 : pick2([1.5, 1.75, 2.0]), z: gtZ(i) - 1.4, lp: i}; };
+const gtStep = dt => { GT.t += dt; const v = st.v0 || 0, h = BK.hp, f = SCR.fig || (G.farP && KG.f === G.farP ? G.farP : null); let k = -1;
+  if (f) { if (f.lp === undefined) f.lp = gtAt(f.z); k = f.lp; }
+  /* the headlights are gone, and one lamp is left ahead with nobody under it */
+  else if (SCR.hl > 0 && SCR.hl <= 1.7) k = GT.k >= 0 ? GT.k : gtAt(-22.6 - v * SCR.hl, 12); else if (h && h.n < -3 && h.t >= 0) k = GT.k >= 0 ? GT.k : gtAt(-23.6 - v * (HPT[1] - h.t), 12);
+  if (f && f.on0 == null) { f.on0 = k >= 0 && GT.k !== k && !SET.calm ? GT.t + .3 : GT.t; if (k >= 0) GT.L.y = 1; }
+  if (k !== GT.k) { GT.k = k; for (let i = 0; i < 6; i++) GT.T[i] = GT.t + (k >= 0 ? .35 + Math.random() * 1.5 : .1 + Math.random() * .9); if (k >= 0) { GT.L.y = 1; if (!SET.calm) click(180, .12, .025); } }
+  if (f && f === G.farP) kgLamp(f);
+  for (let i = 0; i < 6; i++) { let a = GT_V[i]; const r = GT.T[i] - GT.t, z = gtZ(i), near = z > -120 && z < 10;
+    if (i === k) a = f && GT.t < f.on0 ? 0 : GT.L.y;
+    else if (SET.calm) a = Math.max(0, Math.min(1, a + (k >= 0 ? -dt : dt) / 1.4));
+    else if (k >= 0) { if (r <= 0) { if (a > 0 && near) click(120 + Math.random() * 80, .09, .02); a = 0; } else if (Math.random() < dt * 16) a = Math.random() < .5 ? .04 + Math.random() * .2 : .6 + Math.random() * .4; }
+    else if (a < 1 || r > -.5) { if (r <= -.5) a = 1; else if (r <= 0 && Math.random() < dt * 18) { a = Math.random() < .45 ? .05 : .5 + Math.random() * .5; if (near && a > .4) click(240, .04, .010); } }
+    GT_V[i] = a; } };
+/* what there is to stand on: the kerb in the tunnel, the footway of the bridge */
+const standY = (x, z) => { const d = zone.def; if (!d || z > zone.z || z < zone.z - d.len) return 0; return zone.name === 'tunnel' && (x < -1.72 || x > 4.53) ? .30 : zone.name === 'bridge' && (x < -1.55 || x > 4.38) ? .20 : 0; };
+/* the lamp under which it stands, in the tunnel or by the road: it falters as the car comes. Then the dark, for as long as a breath; and when the light is back the face has turned */
+const kgLamp = f => { const rd = f.li == null, L = rd ? GT.L : U.uKl.value; if (rd && !(f.lp >= 0)) return; if (!rd && L.x !== f.li) L.set(f.li, 1, 1); const z = f.z;
+  /* every other lamp in the tunnel gives up, and this one stays */ if (!rd && z > -66) { const b = sst(z, -66, -50); L.z = SET.calm ? mix(1, .35, b) : b >= 1 ? .03 : Math.random() < .12 ? Math.random() * (1 - b) : L.z > .5 ? mix(1, .25, b) : L.z; if (!f.od && b > .3) { f.od = 1; click(120, .16, .03); } }
+  if (z < -72) L.y = 1; else if (SET.calm) L.y = 1;
+  else if (z > -30 && !f.lo) { f.lo = G.clock + .55; L.y = 0; click(180, .10, .03); } else if (f.lo > 0 && G.clock < f.lo) L.y = 0; else if (f.lo > 0) { f.lo = -1; L.y = 1; f.lt = G.clock + .5; KG.s = -KG.s; KG.hr = KG.s * .5; KG.hy = Math.max(-1.95, Math.min(1.95, Math.atan2(EYE.x - f.x, EYE.z - f.z) - f.hd)); KG.hp = .02; KG.ac = 9; click(240, .05, .02); }
+  else if (G.clock > (f.lt || 0)) { const on = L.y > .5; L.y = on ? .05 + Math.random() * .3 : .75 + Math.random() * .25; f.lt = G.clock + (on ? .04 + Math.random() * .10 : rd ? .15 + Math.random() * 1.2 : .05 + Math.random() * .42 * (1 - sst(z, -72, -24))); if (on) click(240, .03, .012); } };
+/* the light around it draws in: once a frame, just before the picture is finished */
+const kgView = () => { const q = pF.u.uPt.value, f = KG.f, V = KG.V || (KG.V = new THREE.Vector3()), t = f && KG.m.visible ? KG.ky * sst(f.z, -80, -34) * KGP.edge : 0; KG.ka += (t - KG.ka) * (t > KG.ka ? .05 : .10); if (KG.ka < .003) KG.ka = 0; q.z = KG.ka;
+  if (t > 0) { const z = Math.min(f.z, 0); V.set(f.x + U.uBend.value * z * z, 1.25 + (f.y || 0) + U.uHill.value * z * z, f.z).project(cam); if (V.z < 1) q.set(.5 + .5 * Math.max(-1.4, Math.min(1.4, V.x)), .5 + .5 * Math.max(-1, Math.min(1, V.y)), KG.ka); } };
+/* whoever waits at a stop, human or not, stands there in the same body that will walk to the car: nothing in it tells one from the other.
+   Only one who has been driven past and stands there again, or who stands at the same stop of a road that repeats, is out of shape. When the car stops for him he goes back into it */
+const WT = {on: 0, p: null, o: null, f: null, g: 0};
+const wtOff = () => { if (WT.on === 1 && !DR.path) wkOff(); if (WT.f) { if (KG.f === WT.f) kgOff(); WT.f = null; } WT.on = 0; };
+const wtStep = (dt, v) => { const r = G.roam, k = st.kind; if (!ghost.visible || DR.path || !G.on) { wtOff(); return; }
+  if (WT.p !== WKM[k]) { const p = WT.p = WKM[k]; wtOff(); WT.o = null; if (p) p.then(o => { if (WT.p === p) WT.o = o; }); } if (!WT.o) { if (!WKM[k]) wkLoad(k); return; }
+  const u = ghost.material.uniforms.uObj.value, x = u.x - 3.35, z = u.z + 1.25, hd = Math.atan2(EYE.x - x, Math.max(.6, EYE.z - z)), g1 = SET.sc < 1 ? 0 : r ? r.s >= 3 && r.s < 5 ? 0 : r.lp ? [0, 0, .7, .85, 1, 1][r.lp.n] || 0 : [0, .45, .75, 1][r.again] || 0 : [0, .6, .8, 1][Math.min(3, G.loops)];
+  if (!WT.on) WT.g = g1; else WT.g += Math.max(-dt * .7, Math.min(dt * .7, g1 - WT.g));
+  if (WT.g > .02 && !SCR.fig) { if (KG.k !== k) kgWant(k); if (KG.o && KG.k === k) { if (WT.on === 1) { wkOff(); WT.on = 0; } const f = WT.f = WT.f || {}; Object.assign(f, {x, z, y: 0, g: WT.g, hd: hd - .30 * WT.g}); WT.on = 2; ghost.material.visible = false; kgDraw(f, dt, 1); return; } }
+  if (WT.f) { if (KG.f === WT.f) kgOff(); WT.f = null; WT.on = 0; }
+  if (WT.on !== 1 || WK.o !== WT.o) { wkOff(); Object.assign(WK, {k, o: WT.o, on: true, fw: 1, fa: 1, hd, ph: 0, w: 0}); WT.on = 1; ghost.material.visible = false; } wkDraw(dt, v, x, z, hd, 0); };
+/* the one in the back seat, standing by the road ahead */
+const kgFar = (f, dt, vis) => { const k = st.kind; if (!vis || SCR.fig || SET.sc < 1) { if (KG.f === f) kgOff(); return false; } if (KG.k !== k) kgWant(k); if (!KG.o || KG.k !== k) return false; f.x ??= -2.02; f.g = .7; kgDraw(f, dt, f.lp >= 0 ? GT.t >= f.on0 ? 1 : 0 : sst(f.z, -120, -98)); return true; };
 /* outside sounds come through the glass: low, dull, and much louder only with the door open */
 const scOut = () => { if (!A) return null; if (!A.out) { const f = A.ctx.createBiquadFilter(), g = A.ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 1500; f.Q.value = .5; g.gain.value = .05; f.connect(g).connect(A.env); A.out = {f, g}; } return A.out; };
 const scBell = (f, t, g, pan, dec, out) => { const c = A.ctx, p = c.createStereoPanner(), v = c.createGain(); p.pan.value = pan; v.connect(p).connect(out.f);
@@ -6407,12 +6538,15 @@ const scMoji = s => [...s].map(c => /[\s、。「」]/.test(c) ? c : MOJI[Math.f
 /* the radio and the dispatcher, only while the back seat is empty */
 const SC_WIRE = ['上仁田交通から、各車。……白い服のお客様を、もうお乗せの車は、応答願います', '月尾のバス停で、お客様がお待ちです。……失礼、取り消します。そこには、もう誰もいないはずでした', '……後ろのお客様に、代わっていただけますか', '各車へ。今夜、旧道に入った車はありませんね。……では、いま走っているのは'];
 const SC_AIR = [`……続いて、車の、お知らせです。${SC_PLATE}。白い、タクシーです`, `……${SC_PLATE}の、運転手さん。後ろを、見ないでください`, `……ナンバー、${SC_PLATE}。この車は、去年の夏から`];
-/* v1.9.9 white and half transparent, standing against the wall a long way ahead; it is gone before you reach it */
-const scTunnel = () => { SCR.fig = {k: pick2(['man', 'woman', 'worker', 'boy']), x: -2.55, z: Math.max(zone.z - zone.def.len + 14, -165), a: .5, gh: 1, wt: 1, far: 1, gone: -9}; };
+/* a long way ahead, at the edge of the road, just beyond a lamp that lights it from above. The lamp falters, goes out, comes back, and it is still there as the car passes */
+const scTunnel = () => { const d = zone.def, p = d.lamp ? d.lamp.period : 16, i0 = Math.ceil((zone.z + 106) / p - .5); let li = null; for (let i = Math.max(1, i0); i < i0 + 3 && li == null; i++) { const q = Math.sin(i * 91.7) * 437.5; if ((i + .5) * p < d.len - 10 && q - Math.floor(q) >= .06) li = i; }
+  SCR.fig = {k: kgPick(KINDS), x: -1.40, z: li == null ? Math.max(zone.z - d.len + 14, -165) : zone.z - (li + .5) * p - 1.4, li: lampsOn() ? li : null, a: .95, gh: .1, far: 1, gone: -4}; kgEye(3.3); };
+/* no set piece where the crowd is to stand */
+const scOpen = () => !(zone.def && zone.z > -66 && zone.z - zone.def.len < 6);
 const SC = {
   face:   {c: () => !G.old,                      go: () => { SCR.onc = 'face'; }},
   vanish: {c: () => !G.old && nf > .45,                  go: () => { SCR.onc = 'vanish'; }},
-  road:   {c: () => !(zone.def && zone.def.tunnel), go: () => { const k = pick2(['woman', 'granny', 'boy', 'man']); SCR.fig = {k, x: pick2([-1.75, 1.45, -1.9]), z: -95, a: .5, gh: 1, gone: -16}; }},
+  road:   {c: () => !(zone.def && zone.def.tunnel) && gtRoad(), go: () => { SCR.fig = {k: kgPick(KINDS), ...kgPut([-1.75, 1.45, -1.9], -104), a: .95, gh: .1, gone: -5}; kgEye(3.3); }},
   tunnel: {wait: () => zone.def && zone.def.tunnel && zone.z > -60 && zone.z - zone.def.len < -110, go: () => scTunnel()},
   lamps:  {c: () => !G.old && nf > .5,          go: () => { SCR.lamp = 24 + Math.random() * 14; }},
   cross:  {c: () => true,                      go: () => scCrossing()},
@@ -6438,14 +6572,14 @@ const SC = {
   /* v2.8.3 a woman's voice right behind him in the empty car: 'うしろ……'. Look in the mirror and she is there, leaning forward, until she has been seen */
   usiro:  {e: 1, wait: () => nf > .3 && !st.mirror && !G.calling && $('say').hidden && mirLoad('woman', 'n2').every(t => t.image), arm: () => { mirLoad('woman', 'n2'); clip('usiro'); }, go: () => usGo()},
   /* the headlights die on a dark road; when they come back, someone is standing in it */
-  dark:   {c: () => nf > .6 && !G.old && !(zone.def && zone.def.tunnel) && (st.v0 || 0) > 5, go: () => { SCR.hl = 1.7; click(240, .14, .02); }},
+  dark:   {c: () => nf > .6 && gtOk(-22.6, 1.7) && !G.old && !(zone.def && zone.def.tunnel) && (st.v0 || 0) > 5, go: () => { SCR.hl = 1.7 + gtIn(-22.6, 1.7); }},
 };
 const usGo = () => { SCR.us = 8; SCR.usS = 0; SCR.usV = 0; if (!A) return; const id = run; clip('usiro').then(b => { if (!b || id !== run || G.atk || G.cut) return; const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 5200; v.gain.value = 1.5; p.pan.value = .12; s.connect(f).connect(v).connect(p).connect(A.fear); s.start(); }); say('', '「……うしろ」', 3); };
 const SC_WHIS = ['……まだ、着きませんか', '……運転手さん。そこを、左です', '……ここで、いいです。……ここで', '……ねえ。……ねえ', '……どうして、止まってくれなかったの'];
 const scareOff = () => { scFigOff(); SCR.dome = SCR.hl = 0; SCR.onc = null; SCR.arm = null; SCR.lamp = 0; SCR.rep = 0; SCR.ring = 0; SCR.mir = null; SCR.us = 0; SCR.memo = false; SCR.win = 0; LAMP_NOW.copy(SC_LAMP); if (SCR.clk) { SCR.clk = 0; st.clkO = null; } SCR.belt = SCR.met = 0; };
 /* v1.9.7 while something plainly wrong is going on outside (red lamps, a figure on the road, the phone box, the meter or clock acting up), the radio loses the station: only noise */
 const scLoud = () => SCR.lamp > 0 || !!SCR.fig || (onc.visible && onc.position.z > -190 && (oncU.uFace.value > 0 || onc.vz < 0)) || SCR.ring === 3 || SCR.met > 0 || SCR.clk > 0 || SCR.belt > 0 || SCR.dome > 0 || SCR.hl > 0 || !!G.flick || bkOn();
-const scNoise = (tune, hiss) => { if (YO.on) return yoNoise(); if (!scLoud()) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
+const scNoise = (tune, hiss) => { if (YO.on) return yoNoise(); if (!scLoud() || SCR.hl > 1.7 || BK.hp && BK.hp.t < 0) return [tune, hiss]; const w = .5 + .5 * Math.sin(G.clock * 1.3) * Math.sin(G.clock * 3.1); return [Math.min(tune, .06 + .16 * w), Math.max(hiss, .16 + .2 * (1 - w))]; };
 const scareStep = dt => {
   if (SCR.run !== run) { scareOff(); SCR.run = run; SCR.m0 = st.min; }
   if (SCR.day !== save.day || st.min < SCR.m0 - 30) { Object.assign(SCR, {day: save.day, n: 0, cd: 0, used: []}); SCR.m0 = st.min; }
@@ -6455,11 +6589,12 @@ const scareStep = dt => {
   if (SCR.onc) { SCR.oncT = (SCR.oncT || 0) + dt; if (SCR.oncT > 30) SCR.onc = null; } else SCR.oncT = 0;
   /* what is already happening */
   const v = st.v0 || 0, f = SCR.fig;
-  if (f) { f.z += v * dt; const m = scFigs[f.k]; m.visible = true; m.material.uniforms.uObj.value.set(f.x, 0, f.z); m.material.uniforms.uGh.value = f.gh; m.material.uniforms.uWt.value = f.wt || 0; m.material.uniforms.uNt.value = nf; if (f.far) f.in = Math.min(1, (f.in || 0) + dt / 2.5); if (!f.snd && !quiet && (f.far || f.z > -78)) { f.snd = 1; accent(); } m.material.uniforms.uA.value = f.a * (f.far ? f.in : sst(f.z, -110, -80)) * (1 - sst(f.z, f.gone - 6, f.gone)); if (f.z > f.gone || quiet) scFigOff(); }
+  if (f) { f.z += v * dt; if (f.kg == null) { f.kg = !!(KG.o && KG.k === f.k); f.y = standY(f.x, f.z); } const kg = f.kg && KG.k === f.k, m = scFigs[f.k], gone = kg ? f.gk ?? Math.max(f.gone, 1.6) : f.gone; m.visible = !kg; m.material.uniforms.uObj.value.set(f.x, 0, f.z); m.geometry.attributes.aI.setW(0, f.y); m.geometry.attributes.aI.needsUpdate = true; m.material.uniforms.uGh.value = f.gh; m.material.uniforms.uWt.value = f.wt || 0; m.material.uniforms.uNt.value = nf; if (f.far) f.in = Math.min(1, (f.in || 0) + dt / 2.5); if (!f.snd && !quiet && (f.far || f.z > -78)) { f.snd = 1; accent(); }
+    const al = f.far ? f.in : f.lp >= 0 ? (SET.calm ? Math.min(1, (GT.t - (f.on0 ?? GT.t)) / .8) : GT.t >= f.on0 ? 1 : 0) : sst(f.z, -112, -88); m.material.uniforms.uA.value = f.a * al * (1 - sst(f.z, f.gone - 6, f.gone)); if (kg) { kgDraw(f, dt, al); kgLamp(f); } if (f.z > gone || quiet) { /* gone in the blink of the headlights */ if (kg && f.gk != null && !quiet && !SET.calm) KW.dark = .16; scFigOff(); } } else kgStep();
   if (SCR.lamp > 0) { SCR.lamp -= dt; const k = sst(SCR.lamp, 0, 2) * (1 - sst(SCR.lamp, 30, 38)) * (SET.calm || Math.sin(G.clock * 37) + Math.sin(G.clock * 23) > -1.2 ? 1 : .35); LAMP_NOW.copy(SC_LAMP).lerp(SC_RED, k); if (SCR.lamp <= 0) LAMP_NOW.copy(SC_LAMP); }
   if (SCR.belt > 0) { const ph = Math.floor(SCR.belt / .92); SCR.belt -= dt; const on = (SCR.belt % .92) > .42; if (Math.floor(SCR.belt / .92) !== ph && SCR.belt > 0) chime(); pC.u.uBelt.value = SCR.belt > 0 && pax.visible === false ? (on ? 1.5 : .15) : 0; }
   if (SCR.dome > 0) { SCR.dome -= dt; if (SCR.dome <= 0 || pax.visible) { SCR.dome = 0; click(1500, .08, .008); } }
-  if (SCR.hl > 0) { SCR.hl -= dt; if (SCR.hl < .6 && SCR.hl + dt >= .6 && !quiet) accent(); if (SCR.hl <= 0) { SCR.hl = 0; if (!quiet) SCR.fig = {k: pick2(['woman', 'granny', 'boy', 'man', 'worker']), x: -.35, z: -24, a: .95, gh: .15, gone: -6, snd: 1}; } }
+  if (SCR.hl > 0) { const h0 = SCR.hl; SCR.hl -= dt; if (h0 >= 1.7 && SCR.hl < 1.7) click(240, .14, .02); if (SCR.hl < .6 && SCR.hl + dt >= .6 && !quiet) accent(); if (SCR.hl <= 0) { SCR.hl = 0; if (!quiet && gtHas(-24)) SCR.fig = {k: kgPick(KINDS), x: -.35, z: gtUnder(-24), lo: -1, a: .95, gh: .15, gone: -6, gk: -5.2, snd: 1}; } }
   if (SCR.met > 0) { SCR.met -= dt; if (SCR.met <= 0 && !pax.visible) drawMeter('', false); }
   if (SCR.clk > 0) { SCR.clk -= dt; if (SCR.clk <= 0) st.clkO = null; }
   if (SCR.ring === 3 && stop.position.z > -75 && stop.position.z < 0) { SCR.ring = 0; scRing(); }
@@ -6536,14 +6671,14 @@ const kwOff = () => { if (KW.pose) poseOff(); if (KW.look) G.hold = false; Objec
 /* an empty stretch of road: nobody waits anywhere and the clock stands still */
 const kwRoad = (k, s) => { document.body.classList.add('empty'); G.roam = {wait: s, again: 0, sid: 'bus', sp: SPT.bus, s: 9, ans: '', clue: '', talk: false, kw: k}; G.vt = 1; stop.position.z = -600; ghost.visible = false; stopVend.visible = stopJizo.visible = false; spotShow('bus'); };
 const kwTake = k => { if (self.KWLOG) KWLOG.push([k, save.day, hms(st.min)]); kwOff(); KW.n++; KW.skip = run; Object.assign(SCR, {arm: null, mir: null, cd: Math.max(SCR.cd, 22)}); if (!CK.on) kwS()[k] = save.day; };
-const kwFig = (k, x, z) => { SCR.fig = {k, x, z, a: 1, gh: .25, gone: 5, snd: 1}; };
+const kwFig = (k, x, z) => { SCR.fig = {k, ...kgPut([x], z), a: 1, g: .75, gh: .25, gone: 5, snd: 1}; };
 const kwKinds = a => KINDS.filter(k => META.atk9[k + '_' + a]), kwMir = on => { st.mirror = on; tog($('gm'), on); if (on) { drag = null; aimMirror(); } else { st.ty = st.yaw0; st.tp = -.06; } };
 /* far enough round to see the open door and the empty seat behind it */
 const kwBack = on => { if (drag) return; if (st.mirror) kwMir(false); GL.s = 0; st.ty = on ? 2.46 : st.yaw0; st.tp = on ? -.12 : -.06; };
 const KWE = {
   /* the one who was put down stands by the road ahead; then again, closer; and then not by the road any more */
-  back: {s: 36, go(k) { const L = kwLine(); mirLoad(k, 's4'); mirLoad(k, 's5');
-    L.at(1, () => kwFig(k, -2.3, -118)); L.at(1.05, () => { if (!drag && !st.mirror) D1.f = SCR.fig; });
+  back: {s: 36, go(k) { const L = kwLine(); kgWant(k); KG.pin = G.clock + 30; mirLoad(k, 's4'); mirLoad(k, 's5');
+    L.at(1, () => kwFig(k, -2.02, -118)); L.at(1.05, () => { if (!drag && !st.mirror) D1.f = SCR.fig; });
     L.at(13, () => { kwFig(k, -1.6, -118); if (!drag && !st.mirror) D1.f = SCR.fig; }); 
     L.at(29, () => { KW.hush = 1.5; }); L.at(30, () => { KW.mir = {k, f: 's4'}; kwMir(true); accent(); buzz('heart'); }); L.at(30.45, () => { SCR.dome = 2.2; W.dome.value = .24; click(1500, .10, .008); });
     L.at(32.65, () => { KW.mir = null; W.dome.value = 0; }); L.at(33.5, () => kwMir(false)); }},
@@ -6579,15 +6714,15 @@ const kwNone = r => { if (!CK.on) { if (r.kwn != null) return false; r.kwn = 0; 
     say('', '料金皿に、濡れた小銭が残っている', 4.4); G.vt = 1; if (!await w(5)) return; if (!CK.on) { G.fl = null; deal({}); r.wait = .05; } })(); return true; };
 /* the first night. Somebody stands by the road while the first fare is in the car; further on the same one again, nearer to the road. Not a word is said about it.
    When that one waits at the next stop, every sound goes for a moment */
-const D1 = {run: -1, n: 0, h: 0, f: null}, D1X = [-2.35, -1.95];
+const D1 = {run: -1, n: 0, h: 0, f: null}, D1X = [-2.02, -1.74];
 const d1Look = () => { if (!D1.f) return;
   const f = SCR.fig; if (!f || f !== D1.f || drag || st.mirror) { if (!drag && !st.mirror) { st.ty = st.yaw0; st.tp = -.06; } st.fovT = 0; D1.f = null; }
-  if (D1.f && f.z > -84) { const on = f.z < -11, d = -f.z, b = st.baseFov, gx = f.x + U.uBend.value * d * d, gy = .95 + U.uHill.value * d * d - EYE.y; if (on) { st.ty = Math.atan2(EYE.x - gx, d + EYE.z); st.tp = Math.max(-.07, gy / d + .01); st.fovT = mix(b, Math.max(b * .40, Math.min(b, Math.atan(8 / d) * 360 / Math.PI)), sst(f.z, -84, -46)); } else { st.ty = st.yaw0; st.tp = -.06; st.fovT = 0; D1.f = null; } } };
+  if (D1.f && f.z > -84) { const on = f.z < (f.zm ? -7 : -11), d = -f.z, b = st.baseFov, gx = f.x + U.uBend.value * d * d, gy = .95 + U.uHill.value * d * d - EYE.y; if (on) { st.ty = Math.atan2(EYE.x - gx, d + EYE.z); st.tp = Math.max(-.07, gy / d + .01); st.fovT = mix(b, Math.max(b * (f.zm ? .29 : .40), Math.min(b, Math.atan((f.zm || 8) / d) * 360 / Math.PI)), sst(f.z, -84, -46)); } else { st.ty = st.yaw0; st.tp = -.06; st.fovT = 0; D1.f = null; } } };
 const d1Step = () => { d1Look(); if (save.day !== 1 || CK.on || G.watch || !G.on || G.over || SET.sc < 1) return; if (D1.run !== run) Object.assign(D1, {run, n: 0, h: 0, f: null}); const r = G.roam;
   if (r) { if (!D1.h && G.kaii && !r.again && !r.wait && r.s === 0 && stop.position.z > -168) { D1.h = 1; KW.hush = 3.6; } return; }
   if (D1.n > 1 || G.fares.length || G.kaii || !pax.visible || G.out || G.arr || G.busy || G.vk < .8 || SCR.fig || bkOn() || !bkOpen() || G.T < [13, Math.max(48, G.len * .4)][D1.n]) return;
   if (zone.def && !(zone.z < -145 || zone.z - zone.def.len > -112) || stop.position.z < -100 && stop.position.z > -150) return;
-  SCR.arm = null; SCR.cd = Math.max(SCR.cd, 22); SCR.fig = {k: d1Kind(), x: D1X[D1.n++], z: -118, a: 1, gh: 0, gone: 5, snd: 1}; if (!drag && !st.mirror) D1.f = SCR.fig; };
+  SCR.arm = null; SCR.cd = Math.max(SCR.cd, 22); SCR.fig = {k: d1Kind(), x: D1X[D1.n++], z: -118, a: 1, g: .55, gh: 0, gone: 5, snd: 1}; if (!drag && !st.mirror) D1.f = SCR.fig; };
 /* ---------- the slow and the sudden (render/kowa35/kankyu.js). After dark the frights of scare.js no longer come at random: rest, then a long damp stretch, then stillness, then one that is sudden.
    rest: nothing at all. damp: the engine and the road sink away, the dark comes in a little from the edges, one or two small wrong things without a sound of their own.
    still: 2-3 seconds. In an empty car every sound goes; with somebody in the back only the car does, because a radio that fails is a sign of its own.
@@ -6600,11 +6735,11 @@ const kkMax = () => SET.sc < 2 ? 2 : save.day > 6 ? 5 : save.day > 3 ? 4 : 3;
 /* a slow one that still waits for its moment is given up */
 const kkDis = () => { if (!SCR.arm) return; SCR.arm = null; SCR.mir = null; SCR.memo = false; if (SCR.win === 1) SCR.win = 0; if (SCR.ring < 3) SCR.ring = 0; };
 const kkBusy = () => G.busy || G.out || G.arr || G.talking || G.calling || !$('say').hidden || G.fork && G.fork.s === 1 && stop.position.z > -120 || G.belt > 0;
-const kkRoad = () => bkOpen() && !(zone.def && !(zone.z < -145 || zone.z - zone.def.len > -112)) && !(stop.position.z < -92 && stop.position.z > -150);
+const kkRoad = () => gtRoad() && bkOpen() && !(zone.def && !(zone.z < -145 || zone.z - zone.def.len > -112)) && !(stop.position.z < -92 && stop.position.z > -150);
 /* the right moment for a sudden one: moving, nobody speaking, nothing else going on, no stop just ahead */
 const kkOk = () => (st.v0 || 0) > 5 && !kkBusy() && !scLoud() && !SCR.us && bkOpen() && !st.mirror && !(G.roam && !G.roam.wait && stop.position.z > -95 && stop.position.z < 6);
-const kkSlow = () => { const e = !pax.visible, L = KK_S.filter(k => k === 'stand' ? kkRoad() : (!SC[k].e || e) && (SC[k].wait || SC[k].c())); let P = L.filter(k => !KK.us.includes(k)); if (!P.length) { KK.us = []; P = L; } if (!P.length) return false; const k = pick2(P); KK.us.push(k); kkLog('slow', k);
-  if (k === 'stand') SCR.fig = {k: pick2(KINDS.filter(x => x !== st.kind)), x: pick2([-2.3, -2.05]), z: -118, a: .9, gh: .2, gone: 4, snd: 1};
+const kkSlow = () => { const e = !pax.visible, L = KK_S.filter(k => k === 'stand' ? kkRoad() : k === 'tunnel' ? SC.tunnel.wait() : (!SC[k].e || e) && (SC[k].wait || SC[k].c())); let P = L.filter(k => !KK.us.includes(k)); if (!P.length) { KK.us = []; P = L; } if (!P.length) return false; const k = pick2(P); KK.us.push(k); kkLog('slow', k);
+  if (k === 'stand') SCR.fig = {k: kgPick(KINDS.filter(x => x !== st.kind)), ...kgPut([-2.04, -1.9], -118), a: .95, gh: .1, gone: 4, snd: 1};
   else if (SC[k].wait) { SCR.arm = {k, until: G.clock + 45}; if (SC[k].arm) SC[k].arm(); } else SC[k].go(); return true; };
 /* the bare one with the headlights comes only after the palms have been seen: the same beginning, another end */
 const kkPick = () => { const e = !pax.visible, L = KK_F.filter(k => (!SC[k].e || e) && (k !== 'dark' || KK.hs) && (k === 'usiro' ? SC[k].wait() : SC[k].c())); let P = L.filter(k => !KK.uf.includes(k)); if (!P.length) { KK.uf = KK.uf.slice(-1); P = L.filter(k => !KK.uf.includes(k)); } return self.KKF && P.includes(KKF) ? KKF : P.length ? bkPick(P) : ''; };
@@ -6619,6 +6754,7 @@ const kkStep = dt => { if (KK.day !== save.day || st.min < KK.m - 30) Object.ass
   if (ext) { if (KK.my) { KW.hush = 0; KK.my = 0; } if (KK.s !== 'rest') { kkDis(); KK.sv = KK.s === 'damp' && KK.p !== 'early' ? Math.min(.75, KK.t / KK.L) : 0; kkTo('rest', 0); } const big = G.atk || G.cut || YO.on || KW.look || KW.mir || r && (r.kw || r.lp); KK.t = Math.max(KK.t, big ? 24 : 8); if (big) KK.sv = 0; return; }
   if (KK.s === 'rest') { KK.t -= dt; if (KK.t > 0 || SCR.cd > 0 || scLoud()) return; const x = kkLate() ? .5 : Math.random(); KK.p = KK.n >= kkMax() ? 'none' : KK.n && !KK.fe && x < .24 ? 'none' : x > .78 ? 'early' : 'still'; KK.fe = KK.p === 'none' ? 1 : 0; KK.sl = 0; mirLoad('woman', 'n2'); if (A) { clip('usiro'); clip('accent'); } { const L = (40 + Math.random() * 28) * (kkLate() ? .5 : 1); kkTo('damp', (KK.sv || 0) * L, L); KK.sv = 0; } return; }
   if (KK.s === 'damp') { KK.t += dt * (r ? 1 : .3 + .7 * G.vk); const T = KK.L * (KK.p === 'early' ? .62 : 1);
+    if (KK.sl < 2 && !KK.us.includes('tunnel') && KK.t < T - 7 && !SCR.arm && !scLoud() && !SCR.us && !kkBusy() && SC.tunnel.wait()) { KK.sl++; KK.us.push('tunnel'); kkLog('slow', 'tunnel'); SC.tunnel.go(); return; }
     if (KK.sl < 2 && KK.t > KK.L * [.22, .6][KK.sl] && KK.t < T - 7 && !SCR.arm && !scLoud() && !SCR.us && !kkBusy()) { KK.sl++; kkSlow(); return; }
     if (KK.t < T) return; if (KK.t > T + 45) { kkDis(); kkTo('rest', 6); return; }
     if (r && KK.p !== 'none' && !KK.uf.includes('window') && !r.wait && !r.again && r.s === 0 && stop.position.z < -100 && !scLoud() && Math.random() < .5) { kkDis(); KK.uf.push('window'); SCR.arm = {k: 'window', until: G.clock + 50}; SC.window.arm(); kkTo('arm', 0); return; }
@@ -6654,20 +6790,21 @@ const kwHand = () => { const e = $('kwh'), s = kwS(), d = save.day - 1; e.classN
 /* ---------- v2.6 four big frights that can be seen in the dark: palms slammed on the windscreen, a car that comes up behind with its lights on, lightning with a crowd in it, a face at the driver's window.
    They count for nothing and end nothing, like everything in scare.js ---------- */
 const BK = {run: -1, hp: null, tg: null, bl: null, wf: null, big: []};
-const bkOff = () => { if (BK.wf) { G.hold = false; poseOff(); } Object.assign(BK, {run, hp: null, tg: null, bl: null, wf: null}); pC.u.uHp.value.set(0, 0, 0, 0); pC.u.uAtkO.value = 0; pM.u.uGlr.value = 0; U.uBolt.value = 0; for (const c of CROWD) c.m.visible = false; };
+const bkOff = () => { if (BK.wf) { G.hold = false; poseOff(); } Object.assign(BK, {run, hp: null, tg: null, bl: null, wf: null}); pC.u.uHp.value.set(0, 0, 0, 0); pC.u.uAtkO.value = 0; pM.u.uGlr.value = 0; U.uBolt.value = 0; for (const c of CROWD) { c.m.visible = false; if (c.b) c.b.visible = false; } };
 const bkOpen = () => !(zone.def && zone.def.tunnel) && !(zone.cover > .05) && U.uZc.value < .05;
 /* something heavy against the car: the recording of the door, slowed down and dull */
 const bkThump = (pan, g, rate = .62) => { if (!A || muted) return; clip('door_cl').then(b => { if (!b) return; const s = A.ctx.createBufferSource(), f = A.ctx.createBiquadFilter(), v = A.ctx.createGain(), p = A.ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = rate; f.type = 'lowpass'; f.frequency.value = 1500; v.gain.value = g; p.pan.value = pan; s.connect(f).connect(v).connect(p).connect(A.sfx); s.start(); (A.live = A.live || new Set()).add(s); s.onended = () => A.live.delete(s); }); };
 /* 1. the palms */
 /* before them the headlights fail and go out; when they come back somebody stands in the road; they blink, and nobody does; every sound goes; then the palms */
 const HPT = [1.7, 2.9, 4.15, 4.6, 7.4];
-const hpGo = () => { BK.hp = {t: 0, n: -5, w: 0, on: 1}; click(240, .10, .02); };
+const hpGo = () => { BK.hp = {t: -gtIn(-23.6, HPT[1]) - 1e-6, n: -5, w: 0, on: 1}; };
 /* what is left of the headlights while that goes on */
-const hpHl = () => { const h = BK.hp; if (!h || h.n >= 0) return 1; const t = h.t; if (t >= HPT[3]) return 1; if (t >= HPT[2]) return 0; if (t >= HPT[1]) return SET.calm ? sst(t, HPT[1], HPT[1] + .4) : t < HPT[1] + .07 ? .7 : t < HPT[1] + .15 ? 0 : 1; if (t >= HPT[0]) return 0; return SET.calm ? 1 - sst(t, 0, HPT[0]) : h.on; };
+const hpHl = () => { const h = BK.hp; if (!h || h.n >= 0 || h.t < 0) return 1; const t = h.t; if (t >= HPT[3]) return 1; if (t >= HPT[2]) return 0; if (t >= HPT[1]) return SET.calm ? sst(t, HPT[1], HPT[1] + .4) : t < HPT[1] + .07 ? .7 : t < HPT[1] + .15 ? 0 : 1; if (t >= HPT[0]) return 0; return SET.calm ? 1 - sst(t, 0, HPT[0]) : h.on; };
 const hpPre = (h, dt) => { h.t += dt; const t = h.t;
   if (G.out || G.arr || CK.on === false && G.busy || !bkOpen()) { if (h.n > -4 && h.n < -2) scFigOff(); if (h.n === -2) KW.hush = 0; BK.hp = null; return; }
+  if (t < 0) return; if (t - dt < 0) click(240, .10, .02);
   if (h.n === -5) { if ((h.w -= dt) <= 0) { h.on = h.on > .5 ? (Math.random() < .4 + .4 * t / HPT[0] ? .04 : .35) : 1 - .35 * Math.random(); h.w = h.on < .5 ? .05 + Math.random() * .09 : .06 + Math.random() * mix(.34, .10, t / HPT[0]); if (h.on < .1) click(240, .05, .015); } if (t >= HPT[0]) { h.n = -4; click(180, .16, .03); } }
-  else if (h.n === -4) { if (t >= HPT[1]) { h.n = -3; click(240, .10, .02); SCR.fig = {k: pick2(KINDS.filter(k => k !== st.kind)), x: -.40, z: -25, a: 1, gh: .10, gone: 5, snd: 1}; } }
+  else if (h.n === -4) { if (t >= HPT[1]) { h.n = -3; click(240, .10, .02); if (gtHas(-25)) SCR.fig = {k: kgPick(KINDS.filter(k => k !== st.kind)), x: -.40, z: gtUnder(-25), lo: -1, a: 1, gh: .10, gone: 5, snd: 1}; } }
   else if (h.n === -3) { if (t >= HPT[2]) { h.n = -2; scFigOff(); click(180, .16, .03); } }
   else { if (t >= HPT[3] - .1) KW.hush = .2; if (t >= HPT[4]) { KW.hush = 0; h.n = 0; h.t = 0; } } };
 const hpStep = dt => { const h = BK.hp; if (!h) return; if (h.n < 0) { hpPre(h, dt); return; } const u = pC.u.uHp.value; h.t += dt;
@@ -6689,14 +6826,18 @@ const tgGl = gl => { const g = BK.tg; if (!g || g.n === 2) return; const s = 1.1
 const tgLit = w2 => { const g = BK.tg; if (!g || g.n === 2) return; const k = g.k * 22 / (g.z * g.z + 60) * mix(.3, 1, nf); w2.z += k * .85; w2.y += k * .42; w2.x += k * .24; };
 /* 3. lightning. The first time a crowd stands on both sides of the road, the second time nobody does */
 const CROWD = []; for (const [i, z] of [-7.5, -10, -13, -16.5, -20, -25, -31, -38, -47, -58].entries()) for (const s of [-1, 1]) { const k = KINDS[(i * 2 + (s > 0 ? 3 : 0)) % 5], o = scFigs[k], m = o.clone(), om = o.material, u = om.uniforms, q = new THREE.ShaderMaterial({vertexShader: om.vertexShader, fragmentShader: om.fragmentShader, defines: om.defines, extensions: om.extensions, side: om.side, transparent: true, depthWrite: false});
-  q.uniforms = Object.assign({}, u, {uObj: {value: new THREE.Vector3()}, uA: {value: 1}, uGh: {value: .22}, uWt: {value: 0}, uNt: {value: 0}}); m.material = q; m.visible = false; m.renderOrder = 3; S.add(m); CROWD.push({m, x: s < 0 ? -2.35 - .25 * (i % 3) : 4.25 + .3 * (i % 2), z: z - (s > 0 ? 2.5 : 0)}); }
-const blGo = () => { BK.bl = {t: 0, n: 0, d: st.dist}; };
+  q.uniforms = Object.assign({}, u, {uObj: {value: new THREE.Vector3()}, uA: {value: 1}, uGh: {value: .22}, uWt: {value: 0}, uNt: {value: 0}}); m.material = q; m.visible = false; m.renderOrder = 3; S.add(m); CROWD.push({m, x: s < 0 ? [-2.0, -2.99, -3.16][i % 3] : 4.25 + .3 * (i % 2), z: z - (s > 0 ? 2.5 : 0)}); }
+const crowdBody = () => { if (!KG.o || SCR.fig || KG.f) return 0; let n = 0;
+  for (const c of CROWD) { c.b = null; if (n >= (PHONE ? 6 : 12)) continue; const M = KG.m.material, u = M.uniforms, i = n++; if (!c.q) { const m = c.q = new THREE.Mesh(KG.m.geometry, new THREE.ShaderMaterial({vertexShader: M.vertexShader, fragmentShader: M.fragmentShader, defines: M.defines, extensions: M.extensions, side: M.side, alphaToCoverage: true})); m.frustumCulled = false; m.visible = false; S.add(m); m.material.uniforms = Object.assign({}, u, {uB: {value: new Float32Array(u.uB.value.length)}, uPos: {value: new THREE.Vector3()}, uHd: {value: 0}, uFa: {value: 1}, uKg: {value: 1}, uKb: {value: 1}, uKc: {value: new THREE.Vector3()}}); }
+    /* each of them holds the head another way */ KG.s = Math.random() < .5 ? 1 : -1; KG.hr = KG.s * (.2 + Math.random() * .45); KG.hp = Math.random() * .3; KG.hy = 0; KG.bz = 0; kgPose(.9); const q = c.q, v = q.material.uniforms; q.geometry = KG.m.geometry; v.tx.value = u.tx.value; v.uB.value.set(u.uB.value); v.uHd.value = Math.atan2(EYE.x - c.x, -c.z); v.uKg.value = mix(.5, 1, nf); c.b = q; }
+  return n; };
+const blGo = () => { crowdBody(); U.kSl.value.copy(KG.L); BK.bl = {t: 0, n: 0, d: st.dist}; };
 const bkThunder = (g, d) => { if (!A) return; const v = A.ctx.createGain(); v.gain.value = g; v.connect(A.env); const o = A.to; A.to = v; nz('lowpass', 900, .5, .55, .02, .5, 160, d); nz('lowpass', 210, .6, 1.2, .10, 1.9, 70, d + .06); nz('lowpass', 120, .6, 1.1, .5, 4.2, 45, d + .5); nz('lowpass', 170, .6, .6, .3, 2.6, 50, d + 1.7); A.to = o; };
 const blEnv = t => SET.calm ? .55 * sst(t, 0, .12) * (1 - sst(t, .35, .9)) : Math.max(t < .09 ? 1 : 0, t > .17 && t < .30 ? .8 : 0, t >= .30 ? .8 * Math.exp(-(t - .30) * 7) : 0);
 const blStep = dt => { const b = BK.bl; if (!b) return; b.t += dt; const two = b.t > 4.3, t = two ? b.t - 4.3 : b.t, f = blEnv(t); U.uBolt.value = f < .01 ? 0 : f;
   if (b.n === 0) { b.n = 1; accent(); bkThunder(.60, .9); buzz('heart'); } if (b.n === 1 && two) { b.n = 2; bkThunder(.38, 1.3); }
-  for (const c of CROWD) { c.m.visible = !two && t < .62; if (c.m.visible) { const u = c.m.material.uniforms; u.uObj.value.set(c.x, 0, c.z + (st.dist - b.d) * .999); u.uA.value = SET.calm ? 1 - sst(t, .4, .62) : 1; u.uNt.value = nf * .4; } }
-  if (b.t > 6) { BK.bl = null; U.uBolt.value = 0; for (const c of CROWD) c.m.visible = false; } };
+  for (const c of CROWD) { const on = !two && t < .62; c.m.visible = on && !c.b; if (c.b) { c.b.visible = on; c.b.material.uniforms.uKc.value.set(.62, .74, 1).multiplyScalar(U.uBolt.value * KGP.body * 1.4); c.b.material.uniforms.uPos.value.set(c.x, 0, c.z + (st.dist - b.d) * .999); } if (c.m.visible) { const u = c.m.material.uniforms; u.uObj.value.set(c.x, 0, c.z + (st.dist - b.d) * .999); u.uA.value = SET.calm ? 1 - sst(t, .4, .62) : 1; u.uNt.value = nf * .4; } }
+  if (b.t > 6) { BK.bl = null; U.uBolt.value = 0; for (const c of CROWD) { c.m.visible = false; if (c.b) c.b.visible = false; } } };
 /* what the flash lights up, on top of the night */
 const blLit = () => { const f = U.uBolt.value; if (!f) return; U.uAmb.value.r += .30 * f; U.uAmb.value.g += .36 * f; U.uAmb.value.b += .50 * f; U.uSunC.value.r += .9 * f; U.uSunC.value.g += 1.05 * f; U.uSunC.value.b += 1.4 * f; };
 /* 4. the driver's window, while he waits for somebody to get in on the other side. true: it has the moment to itself */
@@ -6710,9 +6851,9 @@ const wfGo = done => { const id = run, ok = () => id === run && BK.wf; BK.wf = {
   st.ty = st.yaw0; st.tp = -.06; G.hold = false; BK.wf = null; await wait(.9); if (id === run) done(); })(); };
 const wfStep = dt => { const w = BK.wf; if (!w) return; if (w.s === 1) { w.p = Math.min(1, w.p + dt * .5); wfPose(w.p, 1); } if (w.s === 2) { w.t += dt; w.p = Math.min(4.3, w.p + dt * (w.p < 4 ? 15 : .3)); wfPose(w.p, 1); } };
 Object.assign(SC, {
-  hands:  {c: () => bkOpen() && nf > .45 && (st.v0 || 0) > 5 && !KW.look && !G.out && !G.arr && (G.roam ? !G.old && (G.roam.wait > 9 || !G.roam.wait && (stop.position.z < -205 || stop.position.z > 6)) : G.T < G.len - 14), go: hpGo},
+  hands:  {c: () => bkOpen() && gtOk(-23.6, HPT[1]) && nf > .45 && (st.v0 || 0) > 5 && !KW.look && !G.out && !G.arr && (G.roam ? !G.old && (G.roam.wait > 9 || !G.roam.wait && (stop.position.z < -205 || stop.position.z > 6)) : G.T < G.len - 14), go: hpGo},
   tail:   {c: () => nf > .4 && (st.v0 || 0) > 8 && !G.out && !G.arr && !(G.roam && G.roam.s > 0 && G.roam.s < 5), go: tgGo},
-  flash:  {c: () => bkOpen() && nf > .6 && (st.v0 || 0) > 5, go: blGo},
+  flash:  {c: () => bkOpen() && scOpen() && nf > .6 && (st.v0 || 0) > 5, go: blGo},
   window: {e: 1, wait: () => SCR.win === 2, arm: () => { SCR.win = 1; SCR.wk = ''; }, go: () => {}}});
 /* half of all frights are one of these, until each has been seen */
 const BIG = ['hands', 'tail', 'flash', 'window'], bkPick = ok => { const L = ok.filter(k => BIG.includes(k) && !BK.big.includes(k)); if (!L.length || Math.random() < .4) return pick2(ok); const k = pick2(L); BK.big.push(k); if (BK.big.length >= 4) BK.big = []; return k; };
@@ -6944,7 +7085,7 @@ const step = dt => {
   time += dt; U.uTime.value = time; if (G.on) rideStep(dt); else { titleSnd(dt); higStep(); if (G.demo) demoStep(dt); pC.u.uDirt.value = pC.u.uBelt.value = pM.u.uHand.value = 0; }
   const v = (st.moving ? st.v : 0) * G.vk; st.v0 = v; st.dist += v * dt; distNow = st.dist; U.uDist.value = st.dist % (LOOP * 20);
   for (const m of movers) { m.o.position.z += v * dt; if (m.o.position.z > m.lim) { m.o.position.z -= m.len; if (m.re) m.re(); m.bk = null; } }
-  zoneStep(dt, v); roadStep(v * dt, nf); U.uStopZ.value = stop.position.z; ghost.material.uniforms.uObj.value.z = stop.position.z + (G.roam ? .9 : 0); doorStep(dt, v); mamStep(dt, v); strStep(dt, v); if (!G.on) { ghost.visible = false; if (SCR.fig || SCR.lamp) scareOff(); }
+  zoneStep(dt, v); roadStep(v * dt, nf); U.uStopZ.value = stop.position.z; ghost.material.uniforms.uObj.value.z = stop.position.z + (G.roam ? .9 : 0); doorStep(dt, v); wtStep(dt, v); mamStep(dt, v); strStep(dt, v); if (!G.on) { ghost.visible = false; if (SCR.fig || SCR.lamp) scareOff(); }
   U.uBend.value = .0011 * Math.sin(st.dist * .0021) + .0005 * Math.sin(st.dist * .0063 + 1); U.uHill.value = .00012 * Math.sin(st.dist * .0031 + 2);
   st.pan = (st.pan || 0) + U.uBend.value * v * dt * .16; sky.material.uniforms.uPan.value = st.pan;
   st.wet += ((st.rain ? 1 : 0) - st.wet) * Math.min(1, dt * .5); const w = st.wet, n = nf; U.uWet.value = w; U.uCov.value = Math.max(w, .35 * n); U.uFog.value = mix(.0017, .0080, w) * mix(1, 1.5, n * (1 - w)); rain.material.uniforms.uV.value = v;
@@ -6953,11 +7094,11 @@ const step = dt => {
   const tt0 = Math.max(0, st.t), sunk = Math.max(0, 1 - tt0 / .42) * (1 + 1.1 * st.day); U.uSunC.value.copy(dayMix(C3(0xffb47c, 0xff8a58, 0x000000, Math.min(1, tt0 * 1.7)), 0xffe6c2, st.day)).multiplyScalar(3.4 * sunk * (1 - w * .95));
   blLit(); if (U.uBolt.value) avg.add(new THREE.Color(.10, .12, .17).multiplyScalar(U.uBolt.value));
   /* v1.9.3 headlights on through a tunnel, day or not: switched on just before the mouth, off a little after the exit */
-  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 ? (SCR.hl > 1.45 && !SET.calm && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1) * yoHl(dt) * hpHl(); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
+  const tun = zone.def && zone.def.tunnel && zone.z > -30 && zone.z < zone.def.len + 15 ? 1 : 0; st.hlT = (st.hlT || 0) + (tun - (st.hlT || 0)) * Math.min(1, dt * 4); const hl = Math.max(sst(st.t, .10, .34), st.hlT) * (SCR.hl > 0 && SCR.hl <= 1.7 ? (SCR.hl > 1.45 && !SET.calm && Math.sin(time * 70) > 0 ? .5 : SCR.hl < .12 ? .4 : 0) : 1) * (KW.dark > 0 && KW.run === run ? 0 : 1) * yoHl(dt) * hpHl() * (1 - KGP.head * KG.ka); U.uHead.value.setRGB(1, .86, .64).multiplyScalar(mix(120, 640, n) * hl); U.uTail.value = .10 * hl;
   /* street lamps: the four nearest, and their sweep through the cabin */
-  const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 && !SET.calm ? .4 : 1) * hl; lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
+  gtStep(dt); const lo = lampsOn(), li = lo * 40 * n * (time % 23.7 < .06 && !SET.calm ? .4 : 1); lampEm.value = lo ? .25 + 34 * n : .02; vendEm.value = mix(.8, 2.1, n); markEm.value = lo * mix(.5, 1.5, n); const near = [], nearOn = [];
   for (let i = 0; i < 6; i++) near.push(((-i * LAMP_P + st.dist + 372) % LOOP + LOOP) % LOOP - 372); near.sort((a, b) => Math.abs(a + 12) - Math.abs(b + 12));
-  let lf = 0, lt = 0, lr = 0; const gs = (a, s) => Math.exp(-a * a / (2 * s * s)); for (let i = 0; i < 4; i++) { const z = near[i]; const lit = zoneDark(z) ? 0 : lo; nearOn[i] = lit; U.uLamp.value[i].set(3.46, 6.7, z, li * lit); if (lit) { lf += gs(z + 8.5, 4.2); lt += gs(z + .4, 3.6); lr += gs(z - 6.5, 5.2); } }
+  let lf = 0, lt = 0, lr = 0; const gs = (a, s) => Math.exp(-a * a / (2 * s * s)); for (let i = 0; i < 4; i++) { const z = near[i]; const lit = zoneDark(z) ? 0 : lo; const q = gtId(z), a = GT_V[q]; nearOn[i] = lit * a; /* the one that is left does not go out with the headlights */ U.uLamp.value[i].set(3.46, 6.7, z, li * lit * a * (q === GT.k ? Math.max(hl, .85 * sst(st.t, .10, .34)) : hl)); if (lit) { lf += a * gs(z + 8.5, 4.2); lt += a * gs(z + .4, 3.6); lr += a * gs(z - 6.5, 5.2); } }
   W.w2.value.set(lf, lt, lr).multiplyScalar(.062 * n * hl); const inn = zoneLight(gs, n);
   spotStep(n, time); const sl = G.spot && !G.spot.dead && G.spot.light, vz = stop.position.z + (sl ? sl[2] : stopVend.position.z - 4.2); if (sl) { U.uVend.value.set(sl[0], sl[1], vz, mix(sl[3], sl[4], n)); U.uVendC.value.set(sl[5]); } else { U.uVend.value.set(-2.65, 1.15, vz + .45, stopVend.visible ? mix(.30, 1.15, n) : 0); U.uVendC.value.setRGB(.85, .94, 1); }
   /* v1.9.9 passing a lamp, a vending machine or a lit house, the light falls on the back seat for a moment, enough to see who sits there */
@@ -6968,13 +7109,13 @@ const step = dt => {
   /* v2.2 the speedometer (0-180 km/h) and the tachometer (0-8000) follow the car; a worn needle trembles a little. The radio's own display goes out with the radio */
   { const u = pC.u.uNdl.value, v = st.v0 || 0, j = v > .5 ? Math.sin(st.dist * 2.1) * .5 + Math.sin(st.dist * 5.3) * .3 : 0, k = Math.min(1, dt * 7); u.x += (v * 3.6 / 180 + j * .0009 - u.x) * k; u.y += ((720 + 1180 * Math.min(1.4, v / 14)) / 8000 + (v > .5 ? 0 : Math.sin(performance.now() * .021) * .0008) - u.y) * k; const r = pC.u.uRad; r.value += ((radioDead() ? 0 : 1) - r.value) * Math.min(1, dt * 14); }
   /* oncoming */
-  if (G.old) oncWait = Math.max(oncWait, 3); const oh = self.ONCH; if (oh) { oncWait = 0; if (oh.k && onc.k !== oh.k) { onc.k = oh.k; for (const q in onR) onR[q].visible = q === oh.k; } } if (oncWait > 0) { oncWait -= dt; onc.visible = false; U.uOnc.value.w = 0; onc.position.z = -400; } else { onc.visible = true; if (SCR.onc && onc.position.z < -230) { if (SCR.onc === 'vanish') onc.vz = -(24 + Math.random() * 22); else oncU.uFace.value = 1; SCR.onc = null; } if (oncU.uFace.value && onc.position.z < -42 && onc.position.z + (v + 14) * dt >= -42) accent(); onc.position.z += (v + 14) * dt; if (onc.position.z > -250) G.oncN = 1; oncSpin(14 * dt); if (oh) onc.position.z = oh.z; U.uOnc.value.set(2.95, .68, onc.position.z, mix(6, 46, n)); if (onc.position.z > 60 || onc.vz && onc.position.z > onc.vz) { const gone = onc.position.z <= 60; oncWait = gone ? 7 + Math.random() * 9 : 9 + Math.random() * 17; oncPick(); onc.vz = 0; oncU.uFace.value = 0; if (SCR.onc) oncWait = Math.min(oncWait, 2.5); if (gone) { onc.visible = false; onc.position.z = -400; U.uOnc.value.w = 0; } } }
+  if (G.old || GT.k >= 0 && (!onc.visible || onc.position.z < -200)) oncWait = Math.max(oncWait, 3); const oh = self.ONCH; if (oh) { oncWait = 0; if (oh.k && onc.k !== oh.k) { onc.k = oh.k; for (const q in onR) onR[q].visible = q === oh.k; } } if (oncWait > 0) { oncWait -= dt; onc.visible = false; U.uOnc.value.w = 0; onc.position.z = -400; } else { onc.visible = true; if (SCR.onc && onc.position.z < -230) { if (SCR.onc === 'vanish') onc.vz = -(24 + Math.random() * 22); else oncU.uFace.value = 1; SCR.onc = null; } if (oncU.uFace.value && onc.position.z < -42 && onc.position.z + (v + 14) * dt >= -42) accent(); onc.position.z += (v + 14) * dt; if (onc.position.z > -250) G.oncN = 1; oncSpin(14 * dt); if (oh) onc.position.z = oh.z; U.uOnc.value.set(2.95, .68, onc.position.z, mix(6, 46, n)); if (onc.position.z > 60 || onc.vz && onc.position.z > onc.vz) { const gone = onc.position.z <= 60; oncWait = gone ? 7 + Math.random() * 9 : 9 + Math.random() * 17; oncPick(); onc.vz = 0; oncU.uFace.value = 0; if (SCR.onc) oncWait = Math.min(oncWait, 2.5); if (gone) { onc.visible = false; onc.position.z = -400; U.uOnc.value.w = 0; } } }
   onc.position.x = 2.95; oncEm.value = mix(6, 34, n); const oz = -onc.position.z, on = onc.visible && oz > 1.5 ? mix(.12, 1, n) * 150 / (oz * oz + 150) * sst(oz, 1.5, 7) : 0;
   W.w1.value.set(1.15 * sunk * (1 - w * .95) * (1 - inn), on * .34, mix(.35, .72, n)); W.amb.value.copy(avg).multiplyScalar(2.1 * (1 - .96 * inn)).add(new THREE.Color(.010, .0088, .0066).multiplyScalar(n * hl)); dayMix(W.cs.value.set(0xffb47c).lerp(new THREE.Color(0xff9560), Math.min(1, tt0 * 2.4)), 0xffe6c2, st.day);
   { const c = st.clkO || hm(st.min); drawClock(c[0], c[1], st.clkO && !st.clkB ? true : time % 1 < .55); }
   W.dome.value += ((G.on && G.flick ? .16 * (SET.calm ? .6 : Math.sin(time * 47) + Math.sin(time * 71) > -.3 ? 1 : 0) : G.on && doorAjar() ? .20 : SCR.dome > 0 ? (SCR.dome < .25 ? .08 : .21) : 0) - W.dome.value) * Math.min(1, dt * (doorAjar() ? 9 : 2.2)); pC.u.uLive.value = mix(.75, .42, n) * (1 + .5 * st.day);
   let gi = 0; const gl = (x, y, z, s, r, g, b) => { if (gi >= GL_N) return; glPos.set([x, y, z, s], gi * 4); glCol.set([r, g, b], gi * 3); gi++; };
-  for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * n, lc.g * n, lc.b * n); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } tgGl(gl); if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
+  for (let i = 0; i < 4; i++) { const z = near[i]; if (nearOn[i]) { const lc = U.uLampC.value; const a = n * nearOn[i]; gl(3.46, 6.72, z, 2.6 + 1.6 * w, lc.r * a, lc.g * a, lc.b * a); } } if (onc.visible) { const k = mix(.16, 2.1, n * n * (3 - 2 * n)) * (oz > 0 ? 1 : 0), s = mix(.7, 1.6, n) + Math.min(4.5, oz * .035) + 1.2 * w; const ol = OLAMP[onc.k]; gl(2.95 - ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); gl(2.95 + ol[0], ol[1], onc.position.z + .1, s, k, k * .93, k * .78); } tgGl(gl); if (stopVend.visible) gl(-3.5, 1.2, vz, 2.4, .10 * n, .11 * n, .12 * n); while (gi < GL_N) gl(0, -99, 0, 0, 0, 0, 0);
   glG.attributes.aI.needsUpdate = glG.attributes.aK.needsUpdate = true;
   /* eyes */
   glStep(dt);

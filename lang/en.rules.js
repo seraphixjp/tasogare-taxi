@@ -78,7 +78,7 @@
     [new RegExp('^前の運転手のことで、知らないままのことが、あと' + N + 'つ$'), function (m) { var n = K(m[1]); return n + (n === 1 ? ' thing' : ' things') + ' about the previous driver you never learned'; }],
     [new RegExp('^(結末三　表彰状　／　ゲームクリア)　　前の運転手のことで、知らないままのことが、あと' + N + 'つ$'), function (m, tr) { var n = K(m[2]); return tr(m[1]).replace(/\s*／\s*/, ' / ') + '   ' + n + (n === 1 ? ' thing' : ' things') + ' about the previous driver you never learned'; }],
     [/^見た結末 (.+)$/, function (m) { return 'Endings seen: ' + m[1].split('・').map(function (k) { return K(k); }).join(', '); }],
-    [new RegExp('^日報は、' + N + '日目の夜だけが、白紙だった。$'), function (m) { return 'In the log, only the night of day ' + K(m[1]) + ' was blank.'; }],
+    [new RegExp('^日報は、' + N + '日目の夜が、白紙だった。$'), function (m) { return 'In the log, the night of day ' + K(m[1]) + ' was blank.'; }],
     [new RegExp('^(七日間|' + N + '日目まで)の乗務の記録が、残っている。$'), function (m) { return m[2] ? 'Your record of shifts up to day ' + K(m[2]) + ' is still here.' : 'Your record of all seven nights is still here.'; }],
     [new RegExp('^(七日間|' + N + '日目まで)の乗務の記録が、残っている。／はじめから乗務すると、その記録は消える。$'), function (m) { return (m[2] ? 'Your record of shifts up to day ' + K(m[2]) + ' is still here.' : 'Your record of all seven nights is still here.') + '／Starting from the beginning will erase it.'; }],
     [new RegExp('^三号車の運転手は、' + N + '日目の夜に亡くなっていた。$'), function (m) { return 'The driver of Car 3 died on the night of day ' + K(m[1]) + '.'; }],
