@@ -6722,7 +6722,7 @@ const setDraw = () => { const B = $('sbody'), y = B.scrollTop, mk = (t, c, x) =>
     if (k === '!try') { const r = mk('div', 'sr'), q = mk('div', 'row'); for (const [a, n] of [['heart', '心音'], ['door', 'ドア'], ['radio', '無線']]) { const b = mk('button', '', n); b.addEventListener('click', () => setTry(a)); q.append(b); } r.append(mk('span', 'sn', '音と振動を試す'), q); if (atTitle()) B.append(r); continue; }
     if (k === '!sample') { const p = mk('p', '', ''); p.id = 'ssmp'; p.append(mk('b', '', '客'), '……水神社まで、お願いします'); B.append(p); continue; }
     if (k === '!keys') { if (!PCM()) continue; B.append(mk('h3', '', 'キーの割り当て')); for (const [a, n] of KACT) { const r = mk('div', 'sr'), b = mk('button', 'key', kcap === a ? 'キーを押す' : keyName(keyOf(a))); if (kcap === a) b.classList.add('on'); b.setAttribute('aria-label', n + 'のキー'); b.addEventListener('click', () => { kcap = kcap === a ? null : a; setDraw(); }); r.append(mk('span', 'sn', n), b); B.append(r); } B.append(mk('p', 'sp', '数字の1〜4で答えを選び、矢印で見回し、Enterで次へ進みます。')); B.append(mk('p', 'sp', 'コントローラーでは、Yでミラー、Xで話しかける、LTで途中で降ろす、RBで無線、LBでラジオ、Viewで日報、Menuで設定、右スティックの押し込みで前を向きます。十字キーで選び、Aで決めて、Bで戻ります。')); continue; }
-    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.22版')); continue; }
+    if (k === '!data') { const b = mk('button', '', '設定を初めの状態に戻す'); let t = 0; b.addEventListener('click', () => { if (!t) { b.textContent = 'もう一度押すと、戻ります'; t = setTimeout(() => { t = 0; b.textContent = '設定を初めの状態に戻す'; }, 4000); return; } clearTimeout(t); setReset(); setDraw(); }); const r = mk('div', 'row'); r.append(b); B.append(r, $('setx'), mk('p', 'sp', '乗務の記録と設定は、この端末のブラウザーに残ります。')); B.append(mk('p', 'sp', '黄昏タクシー　第2.23版')); continue; }
     const q = SROW[k]; if (q.w && !q.w()) continue; const r = mk('div', 'sr' + (q.t === 'r' ? ' wide' : '')), n = mk('div', 'sn', q.n), id = 's_' + k, d = k === 'vib' ? vibNote() : typeof q.d === 'function' ? q.d() : q.d; n.id = id; if (d) { const s = mk('small', '', d); if (k === 'vib') s.id = 'snote'; n.append(s); } r.append(n);
     const get = q.get || (() => SET[k]), put = q.set || (v => { SET[k] = v; }), ch = v => { put(v); setKeep(); if (q.f) q.f(); };
     if (q.t === 's') { const b = mk('button', 'sw'); b.setAttribute('role', 'switch'); b.setAttribute('aria-labelledby', id); const s = () => b.setAttribute('aria-checked', !!get()); s(); b.addEventListener('click', () => { initAudio(); ch(!get()); s(); if (k === 'vib' || k === 'eco') setDraw(); }); r.append(b); }
@@ -7541,7 +7541,7 @@ const step = dt => {
   kuStep(dt);
   const want = (1 + .85 * (st.hlT || 0) * (1 - n)) * mix(mix(1.75, 1.62, st.day), 2.3, n) * mix(1, 1.22, w * (1 - n)) / (1 + on * .5) * (1 + 1.5 * KUU.a); expo += (want - expo) * Math.min(1, dt * (want > expo ? .55 : 2.2)); /* v1.9.8 the eye opens up slowly in the dark of a tunnel, and is dazzled for a moment coming out */ pC.u.uSpd.value = Math.min(1.4, (st.v0 || 0) / 17); pF.u.uExp.value = expo; pF.u.uNight.value = n; pF.u.uTime.value = (time * 7.13) % 10;
 };
-const clock = new THREE.Clock(); let fpsT = 0, fmT = 0, fmN = 0;
+const clock = new THREE.Clock(); let ttlW = false, fpsT = 0, fmT = 0, fmN = 0;
 /* ---------- オートプレイ（?auto=1）: 触らなくても、七日間を最後まで進める。記録は別の名前（tt-save-auto）に置く ---------- */
 const AUTO = !/[?&]auto=1/.test(location.search) ? null : (() => {
   const q = /[?&]speed=(\d+)/.exec(location.search), S = {sp: q ? +q[1] : 0, m: '', t: 0, hold: 0, talk: 9, gm: 14, gmOff: 0, back: 26, plan: null, dropAt: 9, rad: 0, snap: null, done: 0, fk: 0, bitten: 0, log: [], n: 1, off: 0};
@@ -7578,7 +7578,8 @@ const AUTO = !/[?&]auto=1/.test(location.search) ? null : (() => {
     if (!S.rad && G.fares.length && !vis('say') && G.q > 0 && !G.calling) { S.rad = 1; note('無線'); askRadio((save.cl || []).length >= 2 && !save.cl.includes('radio') ? 3 : save.day % 3); }
   };
   return S; })();
-const loop = now => { if (FQ.busy()) { requestAnimationFrame(loop); return; } now = now || performance.now(); const lim = SET.eco && !PCM() ? 30 : PCM() ? SET.fps : 0, fixed = SET.q !== 'auto' || SET.eco && !PCM();
+const loop = now => { if (FQ.busy()) { requestAnimationFrame(loop); return; } now = now || performance.now(); /* v2.23 the title is painted thirty times a second on a telephone: it lay there getting hot before the first ride. Leaving it, the watch on the speed starts afresh, or it would take the thirty for a slow machine */
+  const ttl = !window.T30_OFF && atTitle() && !PCM(); if (ttl !== ttlW) { ttlW = ttl; slow = .016; fineT = 0; lagN = 0; } const lim = (SET.eco || ttl) && !PCM() ? 30 : PCM() ? SET.fps : 0, fixed = SET.q !== 'auto' || SET.eco && !PCM();
   if (lim) { const q = 1000 / lim; if (now - fpsT < q - 2) { requestAnimationFrame(loop); return; } fpsT += q; if (now - fpsT > q) fpsT = now; }
   const dt = clock.getDelta(); if (glGone) { requestAnimationFrame(loop); return; } padStep(Math.min(dt, .05)); if (setPaused()) aimNow(); else { keyLook(Math.min(dt, .05)); if (AUTO) { AUTO.tick(Math.min(dt, .05)); for (let n = AUTO.steps(); n-- > 0;) step(Math.min(dt, .05)); } else step(Math.min(dt, .05)); } if (qRe) { /* just before drawing: done after it, the screen went black for one frame */ qRe = 0; resize(); } drawAll(); FQ.mark(); frames++;
   fmN++; if (now - fmT > 500) { if (!$('fm').hidden) $('fm').textContent = Math.round(fmN * 1000 / (now - fmT)) + ' fps'; fmT = now; fmN = 0; }
@@ -7586,7 +7587,7 @@ const loop = now => { if (FQ.busy()) { requestAnimationFrame(loop); return; } no
   if (dt > .15 && ++lagN < 6) slow = .016; /* one long frame is something being loaded; six in a row is a slow machine */ else if (frames > 60 && !document.hidden) { if (dt > .15) slow = .15; else lagN = 0; slow = slow * .97 + Math.min(dt, .2) * .03; const t = clock.elapsedTime;
     if (!fixed && slow > (lim === 30 ? .043 : .030) && quality > .62 && t - qAt > 1.5) { if (t - qUp < 40) qTop = Math.max(.6, quality * .85); quality = Math.max(.6, quality * .85); qAt = t; fineT = 0; lagN = 0; qRe = 1; slow = .016; }
     /* v2.2.1 and back up after twenty easy seconds. A step that could not be held is not tried again */
-    fineT = !fixed && slow < (lim === 30 ? .036 : .0185) ? fineT + dt : 0; if (fineT > 20 && quality < qTop - .01 && !G.atk) { quality = Math.min(qTop, quality / .85); qAt = qUp = t; fineT = 0; qRe = 1; } } else slow = .016;
+    fineT = !fixed && !ttl && slow < (lim === 30 ? .036 : .0185) ? fineT + dt : 0; if (fineT > 20 && quality < qTop - .01 && !G.atk) { quality = Math.min(qTop, quality / .85); qAt = qUp = t; fineT = 0; qRe = 1; } } else slow = .016;
   requestAnimationFrame(loop); };
 setAll(); applyTime(); expo = 1.2; progress();
 await Promise.all([document.fonts ? document.fonts.load(`bold 20px "Noto Sans JP"`, '賃走空車円').catch(() => 0) : 0, ...Object.values(T).map(t => t.ready), U.sky0.value.ready, U.sky1.value.ready, ...pano.map(t => t.ready), ...seatT.woman.map(t => t.ready), ...mirLoad('none', 'd00').map(t => t.ready), ...mirLoad('woman', 'd00').map(t => t.ready)]);
