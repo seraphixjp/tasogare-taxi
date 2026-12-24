@@ -17,7 +17,7 @@
   /* who they are, for he / she */
   var HE = function (x) { return /woman|lady|girl|grandma|old woman|granny/i.test(x) ? 'She' : /man|boy|student|grandpa/i.test(x) ? 'He' : 'They'; };
   /* the first words of a thing left in the car, as the game cuts them (before が / を) */
-  var THING = {'刺繍のハンカチ': 'an embroidered handkerchief', '折り畳みの傘': 'a folding umbrella', '生徒手帳': 'a student handbook', '老眼鏡': 'a pair of reading glasses', '古い腕時計': 'an old wristwatch',
+  var THING = {'刺繍のハンカチ': 'an embroidered handkerchief', '名刺入れ': 'a card case', '生徒手帳': 'a student handbook', '老眼鏡': 'a pair of reading glasses', '古い腕時計': 'an old wristwatch',
     '止まった腕時計': 'a stopped wristwatch', '川の石': 'a river stone', '白い花': 'a white flower', '車の鍵': 'a car key'};
   var thing = function (s) { return THING[s] || s; };
   /* where they were standing */
@@ -43,16 +43,18 @@
     [/^乗せなかった。朝、(.+)に煙草の吸い殻が十本、並んでいた$/, function (m, tr) { return "Didn't pick them up. In the morning, ten cigarette butts lay in a row " + (AT[m[1]] || 'there') + '.'; }],
     [/^(ラジオが、ひとりでに鳴っている|ラジオは、止まっている)(。うしろの客も、いない)$/, function (m, tr) { return end(tr(m[1])) + ' The passenger in the back is gone, too.'; }],
     [new RegExp('^' + YEN + '$'), function (m) { return Y(m[1]); }],
-    [new RegExp('^今夜のノルマ　' + YEN + '（昨日の不足分 ' + YEN + ' を足した額）$'), function (m) { return "Tonight's quota: " + Y(m[1]) + ' (plus ' + Y(m[2]) + ' short from last night)'; }],
+    [new RegExp('^今夜のノルマ　' + YEN + '（昨日の不足分など、' + YEN + ' を足した額）$'), function (m) { return "Tonight's quota: " + Y(m[1]) + ' (plus ' + Y(m[2]) + ' short from last night and the like)'; }],
     [new RegExp('^今夜のノルマ　' + YEN + '（忘れ物のお礼 ' + YEN + ' を引いた額）$'), function (m) { return "Tonight's quota: " + Y(m[1]) + ' (less ' + Y(m[2]) + ', the reward for a lost item)'; }],
     /* 2026-12-23: the call for one more, and what it does to the next quota */
     [new RegExp('^今夜のノルマ　' + YEN + '（昨日の無線の配車などの分、' + YEN + ' を(引いた|足した)額）$'), function (m) { return "Tonight's quota: " + Y(m[1]) + ' (' + (m[3] === '引いた' ? 'less ' : 'plus ') + Y(m[2]) + " from last night's radio dispatch and the like)"; }],
     [new RegExp('^会社の配車を断ると、明日のノルマに' + YEN + 'が足されます$'), function (m) { return "Turn down a dispatch from the office and " + Y(m[1]) + " is added to tomorrow's quota."; }],
     [new RegExp('^迎えに行った。明日のノルマから' + YEN + 'を引く$'), function (m) { return 'Went to the pickup. ' + Y(m[1]) + " off tomorrow's quota."; }],
     [new RegExp('^断った。明日のノルマに' + YEN + 'を足す$'), function (m) { return 'Turned it down. ' + Y(m[1]) + " added to tomorrow's quota."; }],
-    [/^(.+?)で、お客さまがお待ちです。(どうぞ。)?(」?)$/, function (m, tr) { return 'A passenger is waiting at ' + tr(m[1]) + '.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
-    [/^(.+?)に、お一人いらっしゃいます。お迎え願います。(どうぞ。)?(」?)$/, function (m, tr) { return "There's one person at " + tr(m[1]) + '. Please pick them up.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
-    [/^(.+?)まで、お迎えをお願いします。(どうぞ。)?(」?)$/, function (m, tr) { return 'Please go to ' + tr(m[1]) + ' for a pickup.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
+    [/^([^／]+?)で、お客さまがお待ちです。(どうぞ。)?(」?)$/, function (m, tr) { return 'A passenger is waiting at ' + tr(m[1]) + '.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
+    [/^([^／]+?)に、お一人いらっしゃいます。お迎え願います。(どうぞ。)?(」?)$/, function (m, tr) { return "There's one person at " + tr(m[1]) + '. Please pick them up.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
+    [new RegExp('^ノルマの' + YEN + 'に、届いた。$'), function (m) { return 'You made the ' + Y(m[1]) + ' quota.'; }],
+    [/^無線が鳴った。$/, function () { return 'The radio crackled.'; }],
+    [/^([^／]+?)まで、お迎えをお願いします。(どうぞ。)?(」?)$/, function (m, tr) { return 'Please go to ' + tr(m[1]) + ' for a pickup.' + (m[2] ? ' Over.' : '') + (m[3] ? '”' : ''); }],
     [/^(.+?)の神戸様、お迎え願います。どうぞ。$/, function (m, tr) { return 'A pickup at ' + tr(m[1]) + ', for Mr. Kanbe, please. Over.'; }],
     [/^(.+?)の神戸様、お乗せになりましたか。……了解しました。どうぞ。$/, function (m, tr) { return 'Have you picked up Mr. Kanbe at ' + tr(m[1]) + '? …Understood. Over.'; }],
     [/^「(三号車(?:、三号車)?。(?:もう一人だけ、お願いします|上がる前に、すみません|いま、お電話がありました)。)$/, function (m, tr) { return '“' + tr(m[1]); }],
@@ -60,7 +62,7 @@
     [/^(.+?)は、この先だ$/, function (m, tr) { return cap1(tr(m[1])) + ' is up ahead.'; }],
     [new RegExp('^今夜のノルマ　' + YEN + '$'), function (m) { return "Tonight's quota: " + Y(m[1]); }],
     [new RegExp('^（忘れ物のお礼 ' + YEN + ' を引いた額）$'), function (m) { return '(less ' + Y(m[1]) + ', the reward for a lost item)'; }],
-    [new RegExp('^（昨日の不足分 ' + YEN + ' を足した額）$'), function (m) { return "(plus " + Y(m[1]) + " short from last night)"; }],
+    [new RegExp('^（昨日の不足分など、' + YEN + ' を足した額）$'), function (m) { return "(plus " + Y(m[1]) + " short from last night and the like)"; }],
     [new RegExp('^' + YEN + '　／　ノルマ ' + YEN + '$'), function (m) { return 'Takings ' + Y(m[1]) + '  /  Quota ' + Y(m[2]); }],
     [new RegExp('^本日の売上　' + YEN + '／ノルマの' + YEN + 'に、届いた。$'), function (m) { return "Today's takings: " + Y(m[1]) + '／You made the ' + Y(m[2]) + ' quota.'; }],
     [new RegExp('^配車係は、何も言わずに' + YEN + 'を引いた$'), function (m) { return 'The dispatcher docked ' + Y(m[1]) + ' without a word'; }],
@@ -81,6 +83,7 @@
     [new RegExp('^日報は、' + N + '日目の夜が、白紙だった。$'), function (m) { return 'In the log, the night of day ' + K(m[1]) + ' was blank.'; }],
     [new RegExp('^(七日間|' + N + '日目まで)の乗務の記録が、残っている。$'), function (m) { return m[2] ? 'Your record of shifts up to day ' + K(m[2]) + ' is still here.' : 'Your record of all seven nights is still here.'; }],
     [new RegExp('^(七日間|' + N + '日目まで)の乗務の記録が、残っている。／はじめから乗務すると、その記録は消える。$'), function (m) { return (m[2] ? 'Your record of shifts up to day ' + K(m[2]) + ' is still here.' : 'Your record of all seven nights is still here.') + '／Starting from the beginning will erase it.'; }],
+    [/^心得まで進んだ記録が、残っている。／はじめから乗務すると、その記録は消える。$/, function () { return 'You have read as far as the rules; that is still on record.／Starting from the beginning will erase it.'; }],
     [new RegExp('^三号車の運転手は、' + N + '日目の夜に亡くなっていた。$'), function (m) { return 'The driver of Car 3 died on the night of day ' + K(m[1]) + '.'; }],
     [new RegExp('^「車内に残されていた乗務日報は、(?:' + N + '日目の夜で|ある夜を最後に)、途切れていました」$'), function (m) { return m[1] ? '“The driver\'s log left in the car stops on the night of day ' + K(m[1]) + '.”' : '“The driver\'s log left in the car stops after one particular night.”'; }],
     [/^「車は、ガードレールを突き破って転落したとみられています。カーラジオは、(切られたまま|雑音を流したまま)だったということです」$/, function (m) { return '“The car is believed to have gone through the guardrail and over the edge. The car radio was ' + (m[1] === '切られたまま' ? 'reportedly switched off.”' : 'reportedly still playing static.”'); }],
@@ -122,9 +125,12 @@
     [new RegExp('^……' + PLATE + 'の、運転手さん。後ろを、見ないでください$'), function () { return '…To the driver of ' + PLATE_EN + '. Please, do not look behind you.'; }],
     [new RegExp('^……ナンバー、' + PLATE + '。この車は、去年の夏から$'), function () { return '…Plate number ' + PLATE_EN + '. This car, since last summer,'; }],
     /* settings, tools */
-    [/^(.+)のキー$/, function (m) { return m[1] + ' key'; }],
+    [/^(.+)のキー$/, function (m, tr) { return tr(m[1]) + ' key'; }],
+    [/^(\d+)度$/, function (m) { return m[1] + '°'; }],
     [/^画像を読み込めませんでした (.+)$/, function (m) { return 'Could not load an image: ' + m[1]; }],
     [/^(\d+ \/ \d+)　(.+)$/, function (m, tr) { return m[1] + '  ' + tr(m[2]); }],
+    /* v2.26 the driver's own words, given back to him */
+    [/^(.+[^。？…])……$/, function (m, tr) { var t = tr(m[1]); return t === m[1] ? null : t.replace(/[.?]$/, '') + '…'; }],
     /* last: two pieces the dictionary knows, put one after the other (。 or 」 between them) */
     [/^.+[。」、]\s*.+$/, function (m) { var s = m[0], d = D(), i, a, b; for (i = 1; i < s.length; i++) { if ('。」、'.indexOf(s.charAt(i - 1)) < 0) continue; a = s.slice(0, i).trim(); b = s.slice(i).trim(); if (d[a] && d[b]) return d[a] + ' ' + d[b]; } return null; }]
   ];
